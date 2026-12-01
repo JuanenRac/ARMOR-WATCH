@@ -4,6 +4,9 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **What the watch keeps is said as it is:** the Wear OS app keeps one thing, the choice to listen to one phone (`bindSender`), and no alert, session or key; the Apple Watch app keeps nothing.
+- **Known limit:** a confirmation sent from a watch does not consult the option of the phone of confirming only with it unlocked.
+
 - **The shared tools read the output of processes as UTF-8:** `tools/status_lights.py`, `tools/sync_manifests.py` and `tools/universal_readme_check.py` are the current copies; on Windows a character outside the code page no longer breaks a check.
 - **The shared project tool is the current one:** the copy follows the shared repository, which now knows the new solar panel node.
 
