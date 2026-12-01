@@ -133,7 +133,7 @@ jobs:
           "${tools}zipalign" -c -p 4 "out/ARMOR-WATCH-release-unsigned.apk"
           "${tools}aapt2" dump badging "out/ARMOR-WATCH-release-unsigned.apk" > badging-full.txt
           head -n 1 badging-full.txt | tee badging.txt
-          grep -q "name='es.electrohobby3d.armor.watch'" badging.txt || { echo "::error::unexpected application id"; exit 1; }
+          grep -q "name='es.electrohobby3d.armor'" badging.txt || { echo "::error::unexpected application id"; exit 1; }
           grep -q "versionName='$VERSION'" badging.txt || { echo "::error::the APK does not carry version $VERSION (raise the version BEFORE the build)"; exit 1; }
           if python3 - "out/ARMOR-WATCH-release-unsigned.apk" <<'PY'
           import re, sys, zipfile

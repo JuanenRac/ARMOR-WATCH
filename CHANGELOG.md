@@ -4,6 +4,7 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **Reinstall the app on the watch:** its application identifier is now the one of the phone app (`es.electrohobby3d.armor`), which Wear OS requires for the two to exchange messages. It does not update the former app: uninstall that one from the watch, install the new one and switch the watch option on again on the phone. Both must be signed with the same key. Not tried on a watch.
 - **The shared tools read the output of processes as UTF-8:** `tools/status_lights.py`, `tools/sync_manifests.py` and `tools/universal_readme_check.py` are the current copies; on Windows a character outside the code page no longer breaks a check.
 - **The shared project tool is the current one:** the copy follows the shared repository, which now knows the new solar panel node.
 
