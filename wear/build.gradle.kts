@@ -14,7 +14,8 @@ android {
     namespace = "es.electrohobby3d.armor.watch"
     compileSdk = 37
     defaultConfig {
-        applicationId = "es.electrohobby3d.armor.watch"
+        // The Data Layer only joins apps with the same application identifier and signature: this is the one of ARMOR-ANDROID-CONTROL (the namespace stays our own).
+        applicationId = "es.electrohobby3d.armor"
         minSdk = 30
         targetSdk = 36
         versionCode = 3
