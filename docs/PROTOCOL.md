@@ -22,7 +22,7 @@ Every message also carries `protocolVersion` (1). The phone writes `title` and `
 * Keeps up to eight alerts in memory, the most serious first; a critical alert is never dropped to make room for a lesser one.
 * Removes an alert when its `ttlSeconds` run out or the phone clears it.
 * Lets the person confirm an alert with `needsAck`; the confirmation goes out once. The alert stays, marked, until the phone clears it.
-* Adds no sound or vibration of its own beyond the standard notification of the system, and writes nothing to storage.
+* Adds no sound or vibration of its own beyond the standard notification of the system, and writes no alert to storage: the only thing kept is, on Wear OS, the choice `bindSender` of the person (in the private preferences of the app); the Apple Watch app keeps nothing.
 
 ## What the phone does
 

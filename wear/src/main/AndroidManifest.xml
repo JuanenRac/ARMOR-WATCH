@@ -6,7 +6,7 @@
         android:label="@string/app_name"
         android:allowBackup="false"
         android:theme="@android:style/Theme.DeviceDefault">
-        <!-- The watch works with the phone that has the app of A.R.M.O.R.; it has no login and no network of its own, and nothing is written to its storage. -->
+        <!-- The watch works with the phone that has the app of A.R.M.O.R.; it has no login and no network of its own, and the only thing kept on it is the choice to listen to one phone (bindSender). -->
         <meta-data android:name="com.google.android.wearable.standalone" android:value="false" />
 
         <activity android:name=".MainActivity" android:exported="true">
