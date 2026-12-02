@@ -67,7 +67,7 @@ Jede Zeile ist ein Teil dieses Repositorys, und die Ampel sagt, wie weit er heut
 * **Nur das Telefon spricht mit ARMOR-SERVER.** Die Uhr hält keine Sitzung, kein Passwort und keinen Schlüssel und speichert nichts auf der Uhr: Was sie zeigt, liegt im Speicher und wird beim Schließen der App vergessen.
 * **Standardmäßig aus.** Nichts erreicht die Uhr, bis die Person die Option der Uhr-Alarme in der Telefon-App einschaltet; solange das Telefon es nicht sagt, verwirft die Uhr jeden empfangenen Alarm.
 * **Vier kleine Nachrichten** (`relay`, `alert`, `alert_clear`, `alert_ack`) mit Grenzen sowie angenommenen und abgelehnten Beispielen in `docs/watch_alert_contract.json`; das Telefon schreibt die Texte in der Sprache der Person, die Uhr muss nichts übersetzen.
-* **Kein eigener Ton und keine eigene Vibration:** Die Uhr fügt über die Standardbenachrichtigung des Systems hinaus nichts hinzu.
+* **Keine eigene Benachrichtigung, kein eigener Ton und keine eigene Vibration:** Die App zeigt eine Meldung auf ihrem Bildschirm, solange sie offen und erreichbar ist; was am Handgelenk vibriert, kommt vom System, das die Benachrichtigung des Telefons spiegelt. Ist die App geschlossen oder außer Reichweite, wird nichts angezeigt, und eine nicht live zugestellte Meldung wird nicht für später aufbewahrt.
 
 ## 🧩 Rolle in A.R.M.O.R.
 

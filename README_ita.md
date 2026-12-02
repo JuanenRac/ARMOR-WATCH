@@ -67,7 +67,7 @@ Ogni riga è una parte di questo repository e il semaforo dice a che punto è og
 * **Solo il telefono parla con ARMOR-SERVER.** L'orologio non ha sessione, password né chiave e non conserva nulla sull'orologio: ciò che mostra è in memoria e si dimentica alla chiusura dell'app.
 * **Spento per impostazione predefinita.** Nulla arriva all'orologio finché la persona non attiva l'opzione degli avvisi dell'orologio nell'app del telefono; finché il telefono non lo dice, l'orologio scarta ogni avviso ricevuto.
 * **Quattro piccoli messaggi** (`relay`, `alert`, `alert_clear`, `alert_ack`) con limiti ed esempi accettati e rifiutati in `docs/watch_alert_contract.json`; il telefono scrive i testi nella lingua della persona, l'orologio non ha nulla da tradurre.
-* **Nessun suono o vibrazione propri:** l'orologio non ne aggiunge oltre alla notifica standard del sistema.
+* **Nessuna notifica, suono o vibrazione propri:** l'app mostra l'avviso sul suo schermo finché è aperta e a portata; ciò che vibra al polso viene dal sistema, che replica la notifica del telefono. Con l'app chiusa o fuori portata non si mostra nulla, e un avviso non consegnato in diretta non viene conservato per dopo.
 
 ## 🧩 Ruolo in A.R.M.O.R.
 
