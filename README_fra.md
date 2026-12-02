@@ -67,7 +67,7 @@ Chaque ligne est une partie de ce dépôt et le feu dit où elle en est aujourd'
 * **Seul le téléphone parle à ARMOR-SERVER.** La montre ne détient ni session, ni mot de passe, ni clé, et ne garde rien sur la montre : ce qu'elle montre est en mémoire et s'oublie à la fermeture de l'app.
 * **Désactivé par défaut.** Rien n'arrive sur la montre tant que la personne n'active pas l'option des alertes de la montre dans l'app du téléphone ; tant que le téléphone ne le dit pas, la montre jette toute alerte reçue.
 * **Quatre petits messages** (`relay`, `alert`, `alert_clear`, `alert_ack`) avec limites et exemples acceptés et refusés dans `docs/watch_alert_contract.json` ; le téléphone écrit les textes dans la langue de la personne, la montre n'a rien à traduire.
-* **Aucun son ni vibration propres :** la montre n'en ajoute pas au-delà de la notification standard du système.
+* **Aucune notification, aucun son ni vibration propres :** l'app affiche l'alerte sur son écran tant qu'elle est ouverte et à portée ; ce qui vibre au poignet vient du système, qui reprend la notification du téléphone. App fermée ou hors de portée, rien n'est affiché, et une alerte non livrée en direct n'est pas gardée pour plus tard.
 
 ## 🧩 Rôle dans A.R.M.O.R.
 

@@ -67,7 +67,7 @@ Cada línea es una parte de este repositorio y la luz dice hasta dónde llega ho
 * **El móvil es el único que habla con ARMOR-SERVER.** El reloj no guarda sesión, contraseña ni clave, y no guarda nada en el reloj: lo que muestra está en memoria y se olvida al cerrar la app.
 * **Apagado por defecto.** Nada llega al reloj hasta que la persona activa la opción de alertas del reloj en la app del móvil; mientras el móvil no lo diga, el reloj descarta toda alerta que reciba.
 * **Cuatro mensajes pequeños** (`relay`, `alert`, `alert_clear`, `alert_ack`) con límites y ejemplos aceptados y rechazados en `docs/watch_alert_contract.json`; el móvil escribe los textos en el idioma de la persona, así que el reloj no tiene nada que traducir.
-* **Sin sonido ni vibración propios:** el reloj no añade ninguno más allá de la notificación estándar del sistema.
+* **Sin notificación, sonido ni vibración propios:** la app muestra el aviso en su pantalla mientras está abierta y al alcance; lo que vibre en la muñeca viene del sistema, que copia la notificación del móvil. Con la app cerrada o fuera de alcance no se muestra nada, y un aviso que no llegó en directo no se guarda para después.
 
 ## 🧩 Papel en A.R.M.O.R.
 

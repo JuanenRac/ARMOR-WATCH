@@ -67,7 +67,7 @@ Each line is one part of this repository and the light says how far it is today.
 * **The phone is the only side that talks to ARMOR-SERVER.** The watch holds no session, no password and no key, and keeps nothing on the watch: what it shows is in memory and is forgotten when the app closes.
 * **Off by default.** Nothing reaches the watch until the person turns on the option of the watch alerts in the phone app; until the phone says so, the watch drops every alert it receives.
 * **Four small messages** (`relay`, `alert`, `alert_clear`, `alert_ack`) with limits and accepted and rejected examples in `docs/watch_alert_contract.json`; the phone writes the texts in the language of the person, so the watch has nothing to translate.
-* **No sound or vibration of its own:** the watch adds none beyond the standard notification of the system.
+* **No notification, sound or vibration of its own:** the app shows an alert on its screen while it is open and reachable; whatever buzzes on the wrist comes from the system copying the notification of the phone. With the app closed or out of reach nothing is shown, and an alert that was not delivered live is not kept for later.
 
 ## 🧩 Role in A.R.M.O.R.
 

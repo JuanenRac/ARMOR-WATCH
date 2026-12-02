@@ -4,6 +4,7 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **What the watch shows on its own is said as it is:** the app raises no notification, sound or vibration of its own and shows an alert on its screen only while it is open and reachable; a buzz on the wrist is the system copying the notification of the phone, and an alert not delivered live is not kept for later.
 - **What the watch keeps is said as it is:** the Wear OS app keeps one thing, the choice to listen to one phone (`bindSender`), and no alert, session or key; the Apple Watch app keeps nothing.
 - **Known limit:** a confirmation sent from a watch does not consult the option of the phone of confirming only with it unlocked.
 

@@ -67,7 +67,7 @@ Cada linha é uma parte deste repositório e a luz diz até onde chega hoje. É 
 * **Só o telemóvel fala com o ARMOR-SERVER.** O relógio não guarda sessão, palavra-passe nem chave, e não guarda nada no relógio: o que mostra está em memória e esquece-se ao fechar a app.
 * **Desligado por predefinição.** Nada chega ao relógio até a pessoa ativar a opção dos alertas do relógio na app do telemóvel; enquanto o telemóvel não o disser, o relógio descarta todo o alerta que receba.
 * **Quatro mensagens pequenas** (`relay`, `alert`, `alert_clear`, `alert_ack`) com limites e exemplos aceites e recusados em `docs/watch_alert_contract.json`; o telemóvel escreve os textos na língua da pessoa, por isso o relógio não tem nada para traduzir.
-* **Sem som nem vibração próprios:** o relógio não acrescenta nenhum além da notificação normal do sistema.
+* **Sem notificação, som nem vibração próprios:** a app mostra o aviso no seu ecrã enquanto está aberta e ao alcance; o que vibra no pulso vem do sistema, que replica a notificação do telemóvel. Com a app fechada ou fora de alcance não se mostra nada, e um aviso que não chegou em direto não é guardado para depois.
 
 ## 🧩 Papel no A.R.M.O.R.
 
