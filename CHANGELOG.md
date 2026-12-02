@@ -4,15 +4,16 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.0.4] - The watch says what it shows and keeps, a new application identifier and current shared tools
+
 - **What the watch shows on its own is said as it is:** the app raises no notification, sound or vibration of its own and shows an alert on its screen only while it is open and reachable; a buzz on the wrist is the system copying the notification of the phone, and an alert not delivered live is not kept for later.
 - **What the watch keeps is said as it is:** the Wear OS app keeps one thing, the choice to listen to one phone (`bindSender`), and no alert, session or key; the Apple Watch app keeps nothing.
 - **Known limit:** a confirmation sent from a watch does not consult the option of the phone of confirming only with it unlocked.
-
 - **Reinstall the app on the watch:** its application identifier is now the one of the phone app (`es.electrohobby3d.armor`), which Wear OS requires for the two to exchange messages. It does not update the former app: uninstall that one from the watch, install the new one and switch the watch option on again on the phone. Both must be signed with the same key. Not tried on a watch.
 - **The shared tools read the output of processes as UTF-8:** `tools/status_lights.py`, `tools/sync_manifests.py` and `tools/universal_readme_check.py` are the current copies; on Windows a character outside the code page no longer breaks a check.
 - **The shared project tool is the current one:** the copy follows the shared repository, which now knows the new solar panel node.
-
 - **The copy of the shared validator is current:** `tools/armor_ci_validate.py` now also checks with `node --check` that the scripts served to a browser parse, in a repository that has them under `panel/` or `public/`.
+
 ## [0.0.3] - Single-phone binding, a self-declared confirmation target, an in-memory fault simulation and a Wear OS release build
 
 - **The structure generator can write a figure read from the code:** `tools/make_structure.py` resolves `{{fact:NAME|LAST}}` in the descriptions of `docs/structure.json` where the documentation tools are next to the repository, and writes LAST (the figure it had when last written) everywhere else, so a repository still builds on its own.
