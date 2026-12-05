@@ -13,7 +13,7 @@ Nothing is shown on the watch until the person turns on the option of the watch 
 | `relay` | phone | `enabled`: whether the watch may show alerts |
 | `alert` | phone | `alertId`, `severity` (`info`, `warning`, `critical`), `title`, `text`, `needsAck`, `ttlSeconds` |
 | `alert_clear` | phone | `alertId`: the alert is over (confirmed elsewhere, expired or cancelled) |
-| `solar` | phone | `title`, `text`, `ttlSeconds`: a very short view of the solar equipment, written by the phone while it shows its Solar screen; kept in memory, replaced by the next one, shown under the alerts |
+| `solar` | phone | `title`, `text`, `ttlSeconds`: a very short view of the solar equipment, written by the phone from its Solar screen and, as far as its system allows, away from it (the Android app from its background alarm watch, the iPhone app while it is open or a push wakes it); kept in memory, replaced by the next one, shown under the alerts |
 | `alert_ack` | watch | `alertId`: the person confirmed the alarm on the watch |
 
 Every message also carries `protocolVersion` (1). The phone writes `title` and `text` in the language of the person, so the watch has no texts to translate. The limits (`rawMax`, `titleMax`, `textMax`, `ttlSeconds`, `pendingMax`) are in the contract and the Kotlin constants are tested against them.
