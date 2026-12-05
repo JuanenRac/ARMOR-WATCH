@@ -16,6 +16,13 @@ public final class AlertInbox {
 
     private let now: () -> Int64
     private var entries: [Entry] = []   // oldest first
+    private var sun: (summary: SolarSummary, expiresAt: Int64)?
+
+    /// The solar view the phone sent last, until it expires.
+    public func solar() -> SolarSummary? {
+        guard let sun, sun.expiresAt > now() else { return nil }
+        return sun.summary
+    }
 
     /// Whether the phone allows alerts on the watch.
     public private(set) var enabled = false
@@ -41,7 +48,9 @@ public final class AlertInbox {
         case .relay(let on):
             let changed = enabled != on
             enabled = on
-            if !enabled && !entries.isEmpty {
+            let hadSolar = !enabled && sun != nil
+            if !enabled { sun = nil }
+            if !enabled && (!entries.isEmpty || hadSolar) {
                 entries.removeAll()
                 return true
             }
@@ -57,6 +66,11 @@ public final class AlertInbox {
                 entries.remove(at: victim)
             }
             return true
+        case .solar(let summary):
+            guard enabled else { return false }
+            let before = solar()
+            sun = (summary, now() + Int64(summary.ttlSeconds))
+            return before?.title != summary.title || before?.text != summary.text
         case .alertClear(let id):
             guard enabled, let index = entries.firstIndex(where: { $0.alert.alertId == id }) else { return false }
             entries.remove(at: index)

@@ -15,6 +15,10 @@ class AlertInbox(private val now: () -> Long) {
     private class Entry(val alert: Alert, val expiresAt: Long, var acknowledged: Boolean = false)
 
     private val entries = LinkedHashMap<String, Entry>()
+    private var sun: Pair<SolarSummary, Long>? = null
+
+    /** The solar view the phone sent last, until it expires. */
+    fun solar(): SolarSummary? = sun?.takeIf { it.second > now() }?.first
 
     /** Whether the phone allows alerts on the watch. */
     var enabled: Boolean = false
@@ -34,7 +38,9 @@ class AlertInbox(private val now: () -> Long) {
         is RelayState -> {
             val changed = enabled != message.enabled
             enabled = message.enabled
-            if (!enabled && entries.isNotEmpty()) {
+            val hadSolar = !enabled && sun != null
+            if (!enabled) sun = null
+            if (!enabled && (entries.isNotEmpty() || hadSolar)) {
                 entries.clear()
                 true
             } else {
@@ -51,6 +57,11 @@ class AlertInbox(private val now: () -> Long) {
                 entries.remove(victim.key)
             }
             true
+        }
+        is SolarSummary -> if (!enabled) false else {
+            val changed = solar()?.let { it.title != message.title || it.text != message.text } ?: true
+            sun = message to now() + message.ttlSeconds
+            changed
         }
         is AlertClear -> enabled && entries.remove(message.alertId) != null
         is AlertAck -> false // only the watch sends this one

@@ -20,7 +20,10 @@ struct ContentView: View {
         case .off:
             Message(key: "alerts_off")
         case .quiet:
-            Message(key: "no_alerts")
+            ScrollView {
+                Message(key: "no_alerts")
+                if let solar = model.solar { Solar(summary: solar) }
+            }
         case .alerts(let lines):
             List {
                 ForEach(lines, id: \.alertId) { line in
@@ -35,10 +38,22 @@ struct ContentView: View {
                     }
                     .frame(maxWidth: .infinity)
                 }
+                if let solar = model.solar { Solar(summary: solar).frame(maxWidth: .infinity) }
                 if model.linkDown {
                     Text("phone_out_of_reach").font(.footnote).foregroundColor(colour(.warning)).multilineTextAlignment(.center)
                 }
             }
+        }
+    }
+}
+
+private struct Solar: View {
+    let summary: SolarSummary
+
+    var body: some View {
+        VStack(spacing: 2) {
+            Text(summary.title).font(.headline).foregroundColor(colour(.warning)).multilineTextAlignment(.center)
+            Text(summary.text).font(.footnote).multilineTextAlignment(.center)
         }
     }
 }

@@ -24,11 +24,21 @@ public struct Alert: Equatable, Sendable {
     }
 }
 
+/// A very short view of the solar equipment, with the texts already written by the phone; it asks nothing of the person.
+public struct SolarSummary: Equatable, Sendable {
+    public let title: String
+    public let text: String
+    public let ttlSeconds: Int
+
+    public init(title: String, text: String, ttlSeconds: Int) { self.title = title; self.text = text; self.ttlSeconds = ttlSeconds }
+}
+
 /// A message between the phone and the watch (docs/watch_alert_contract.json).
 public enum WatchMessage: Equatable, Sendable {
     /// The phone says whether the watch may show alerts at all. Off until the phone says otherwise.
     case relay(enabled: Bool)
     case alert(Alert)
+    case solar(SolarSummary)
     /// The phone says an alert is over (confirmed elsewhere, expired or cancelled).
     case alertClear(alertId: String)
     /// The watch tells the phone that the person confirmed an alert; the phone checks it and acts with its own session.
@@ -77,6 +87,8 @@ public enum WatchProtocol {
             return alertId(object).map { .alertAck(alertId: $0) }
         case "alert":
             return alert(object).map { .alert($0) }
+        case "solar":
+            return solar(object).map { .solar($0) }
         default:
             return nil
         }
@@ -97,6 +109,12 @@ public enum WatchProtocol {
     private static func text(_ object: [String: JSONValue], _ key: String, max: Int) -> String? {
         guard case .string(let text)? = object[key], text.utf16.count <= max, !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return nil }
         return text
+    }
+
+    private static func solar(_ object: [String: JSONValue]) -> SolarSummary? {
+        guard let title = text(object, "title", max: titleMax), let body = text(object, "text", max: textMax),
+              case .int(let ttl)? = object["ttlSeconds"], ttl >= ttlMinSeconds, ttl <= ttlMaxSeconds else { return nil }
+        return SolarSummary(title: title, text: body, ttlSeconds: ttl)
     }
 
     private static func alert(_ object: [String: JSONValue]) -> Alert? {

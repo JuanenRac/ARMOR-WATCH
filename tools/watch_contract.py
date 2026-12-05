@@ -53,19 +53,25 @@ def validate(message, contract: dict | None = None) -> bool:
         return False
     if kind == "relay":
         return isinstance(message.get("enabled"), bool)
+    if kind == "solar":
+        return _texts_and_ttl(message, limits)
     identifier = message.get("alertId")
     if not isinstance(identifier, str) or not re.fullmatch(limits["alertIdPattern"], identifier):
         return False
     if kind in ("alert_clear", "alert_ack"):
         return True
+    if message.get("severity") not in contract["severities"]:
+        return False
+    if not isinstance(message.get("needsAck"), bool):
+        return False
+    return _texts_and_ttl(message, limits)
+
+
+def _texts_and_ttl(message: dict, limits: dict) -> bool:
     title, text = message.get("title"), message.get("text")
     if not isinstance(title, str) or not title.strip() or len(title) > limits["titleMax"]:
         return False
     if not isinstance(text, str) or not text.strip() or len(text) > limits["textMax"]:
-        return False
-    if message.get("severity") not in contract["severities"]:
-        return False
-    if not isinstance(message.get("needsAck"), bool):
         return False
     ttl = message.get("ttlSeconds")
     low, high = limits["ttlSeconds"]

@@ -35,6 +35,9 @@ data class Alert(
     val ttlSeconds: Int,
 ) : WatchMessage
 
+/** A very short view of the solar equipment, with the texts already written by the phone; it lives [ttlSeconds] at most and asks nothing of the person. */
+data class SolarSummary(val title: String, val text: String, val ttlSeconds: Int) : WatchMessage
+
 /** The phone says an alert is over (confirmed elsewhere, expired or cancelled). */
 data class AlertClear(val alertId: String) : WatchMessage
 
@@ -85,11 +88,19 @@ object WatchProtocol {
             "alert_clear" -> obj.alertId()?.let { AlertClear(it) }
             "alert_ack" -> obj.alertId()?.let { AlertAck(it) }
             "alert" -> obj.alert()
+            "solar" -> obj.solar()
             else -> null
         }
     }
 
     private fun JSONObject.alertId(): String? = strictString("alertId")?.takeIf { alertIdPattern.matches(it) }
+
+    private fun JSONObject.solar(): SolarSummary? {
+        val title = strictString("title")?.takeIf { it.isNotBlank() && it.length <= TITLE_MAX } ?: return null
+        val text = strictString("text")?.takeIf { it.isNotBlank() && it.length <= TEXT_MAX } ?: return null
+        val ttl = strictInt("ttlSeconds")?.takeIf { it in TTL_MIN_SECONDS..TTL_MAX_SECONDS } ?: return null
+        return SolarSummary(title, text, ttl)
+    }
 
     private fun JSONObject.alert(): Alert? {
         val id = alertId() ?: return null

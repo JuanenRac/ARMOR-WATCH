@@ -12,6 +12,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -34,6 +36,7 @@ import androidx.wear.compose.material3.Text
 import armor.watch.AlertLine
 import armor.watch.ConfirmResult
 import armor.watch.Severity
+import armor.watch.SolarSummary
 import armor.watch.WatchScreen
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -68,21 +71,29 @@ fun WatchApp(runtime: WatchRuntime, onBindSender: (Boolean) -> Unit = {}) {
         }
     }
     val screen by runtime.screen.collectAsState()
+    val solar by runtime.solar.collectAsState()
     MaterialTheme {
         when (val current = screen) {
-            WatchScreen.Off -> Message(stringResource(R.string.alerts_off), runtime, onBindSender)
-            WatchScreen.Quiet -> Message(stringResource(R.string.no_alerts), runtime, onBindSender)
-            is WatchScreen.Alerts -> AlertList(current.lines, runtime, onBindSender)
+            WatchScreen.Off -> Message(stringResource(R.string.alerts_off), null, runtime, onBindSender)
+            WatchScreen.Quiet -> Message(stringResource(R.string.no_alerts), solar, runtime, onBindSender)
+            is WatchScreen.Alerts -> AlertList(current.lines, solar, runtime, onBindSender)
         }
     }
 }
 
 @Composable
-private fun Message(text: String, runtime: WatchRuntime, onBindSender: (Boolean) -> Unit) {
-    Column(Modifier.fillMaxSize().padding(24.dp), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
+private fun Message(text: String, solar: SolarSummary?, runtime: WatchRuntime, onBindSender: (Boolean) -> Unit) {
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
         Text(text, textAlign = TextAlign.Center)
+        if (solar != null) Solar(solar)
         BindSenderButton(runtime, onBindSender)
     }
+}
+
+@Composable
+private fun Solar(summary: SolarSummary) {
+    Text(summary.title, color = AMBER, textAlign = TextAlign.Center)
+    Text(summary.text, textAlign = TextAlign.Center)
 }
 
 /** The setting `bindSender`: off (any phone in reach may send, the default) or on (only the phone that switched the alerts on). The label says what a tap does next. */
@@ -95,7 +106,7 @@ private fun BindSenderButton(runtime: WatchRuntime, onBindSender: (Boolean) -> U
 }
 
 @Composable
-private fun AlertList(lines: List<AlertLine>, runtime: WatchRuntime, onBindSender: (Boolean) -> Unit) {
+private fun AlertList(lines: List<AlertLine>, solar: SolarSummary?, runtime: WatchRuntime, onBindSender: (Boolean) -> Unit) {
     val scope = rememberCoroutineScope()
     var notice by remember { mutableStateOf<ConfirmResult?>(null) }
     ScalingLazyColumn(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
@@ -116,6 +127,7 @@ private fun AlertList(lines: List<AlertLine>, runtime: WatchRuntime, onBindSende
         if (notice == ConfirmResult.LINK_DOWN) {
             item { Text(stringResource(R.string.phone_out_of_reach), color = AMBER, textAlign = TextAlign.Center) }
         }
+        if (solar != null) item { Column(horizontalAlignment = Alignment.CenterHorizontally) { Solar(solar) } }
         item { BindSenderButton(runtime, onBindSender) }
     }
 }

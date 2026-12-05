@@ -20,6 +20,7 @@ struct ArmorWatchApp: App {
 final class WatchModel: ObservableObject {
     @Published private(set) var screen: WatchScreen = .off
     @Published private(set) var linkDown = false
+    @Published private(set) var solar: SolarSummary?
 
     private let link = ConnectivityLink()
     let runtime: WatchRuntime
@@ -28,7 +29,7 @@ final class WatchModel: ObservableObject {
     init() {
         let started = ProcessInfo.processInfo.systemUptime
         runtime = WatchRuntime(link: link, now: { Int64(ProcessInfo.processInfo.systemUptime - started) })
-        runtime.onChange = { [weak self] screen in Task { @MainActor in self?.screen = screen } }
+        runtime.onChange = { [weak self] screen in Task { @MainActor in self?.screen = screen; self?.solar = self?.runtime.solar } }
         link.onMessage = { [runtime] path, text in runtime.onPhoneMessage(path: path, raw: text) }
         link.start()
         // an alert that expires leaves the screen without any message, so the screen looks at the clock once a second

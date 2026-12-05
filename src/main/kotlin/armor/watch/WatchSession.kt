@@ -76,6 +76,9 @@ class WatchSession(private val link: PhoneLink, now: () -> Long) {
         return inbox.accept(message)
     }
 
+    /** The solar view to draw under the alerts, or null (not sent, expired, or the option is off). */
+    fun solar(): SolarSummary? = if (inbox.enabled) inbox.solar() else null
+
     /** What to draw now. Alerts that expired since the last call are gone. */
     fun screen(): WatchScreen {
         if (!inbox.enabled) return WatchScreen.Off

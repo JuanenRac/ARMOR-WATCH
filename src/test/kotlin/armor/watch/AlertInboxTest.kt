@@ -111,3 +111,25 @@ class AlertInboxTest {
         assertFalse(inbox.accept(AlertAck("a")))
     }
 }
+
+/** The solar view of the phone: only with the option on, replaced by the next one, gone when it expires or the option goes off. */
+class SolarSummaryTest {
+    private var clock = 0L
+    private val inbox = AlertInbox { clock }
+    private val sun = SolarSummary("House fed from", "Solar", 600)
+
+    @Test fun theSolarViewFollowsTheOptionAndExpires() {
+        assertFalse(inbox.accept(sun))
+        assertNull(inbox.solar())
+        inbox.accept(RelayState(true))
+        assertTrue(inbox.accept(sun))
+        assertFalse(inbox.accept(sun))
+        assertEquals(sun, inbox.solar())
+        clock += 600
+        assertNull(inbox.solar())
+        inbox.accept(sun)
+        assertTrue(inbox.accept(RelayState(false)))
+        inbox.accept(RelayState(true))
+        assertNull(inbox.solar())
+    }
+}
