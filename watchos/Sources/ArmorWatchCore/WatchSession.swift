@@ -57,6 +57,9 @@ public final class WatchSession {
         return inbox.accept(message)
     }
 
+    /// The solar view to draw under the alerts, or nil (not sent, expired, or the option is off).
+    public func solar() -> SolarSummary? { inbox.enabled ? inbox.solar() : nil }
+
     /// What to draw now. Alerts that expired since the last call are gone.
     public func screen() -> WatchScreen {
         guard inbox.enabled else { return .off }
@@ -102,6 +105,10 @@ public final class WatchRuntime {
     private let lock = NSLock()
     private let session: WatchSession
     private var latest: WatchScreen = .off
+    private var latestSolar: SolarSummary?
+
+    /// The solar view, or nil.
+    public var solar: SolarSummary? { lock.lock(); defer { lock.unlock() }; return latestSolar }
 
     /// Called, outside the lock, with the new screen whenever it changed.
     public var onChange: ((WatchScreen) -> Void)?
@@ -131,8 +138,10 @@ public final class WatchRuntime {
 
     private func publish(_ screen: WatchScreen) {
         lock.lock()
-        let changed = screen != latest
+        let sun = session.solar()
+        let changed = screen != latest || sun != latestSolar
         latest = screen
+        latestSolar = sun
         lock.unlock()
         if changed { onChange?(screen) }
     }

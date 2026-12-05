@@ -7,6 +7,7 @@ package es.electrohobby3d.armor.watch
 
 import armor.watch.ConfirmResult
 import armor.watch.PhoneLink
+import armor.watch.SolarSummary
 import armor.watch.WatchScreen
 import armor.watch.WatchSession
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -30,20 +31,30 @@ class WatchRuntime(link: PhoneLink, bindSender: Boolean = false, now: () -> Long
     /** What the screen draws now. */
     val screen: StateFlow<WatchScreen> = state.asStateFlow()
 
+    private val sun = MutableStateFlow<SolarSummary?>(null)
+
+    /** The solar view, or null. */
+    val solar: StateFlow<SolarSummary?> = sun.asStateFlow()
+
+    private fun publish() {
+        state.value = session.screen()
+        sun.value = session.solar()
+    }
+
     /** A text from the phone on [path]; true when the screen changed. */
     fun onPhoneMessage(path: String, raw: String, sender: String? = null): Boolean = synchronized(lock) {
         val changed = session.onPhoneMessage(path, raw, sender)
-        state.value = session.screen()
+        publish()
         changed
     }
 
     /** Looks again at the clock: an alert that expired leaves the screen. */
-    fun refresh() = synchronized(lock) { state.value = session.screen() }
+    fun refresh() = synchronized(lock) { publish() }
 
     /** The person pressed the confirm button of [alertId]. It waits for the Data Layer, so it is not called on the main thread. */
     fun confirm(alertId: String): ConfirmResult = synchronized(lock) {
         val result = session.confirm(alertId)
-        state.value = session.screen()
+        publish()
         result
     }
 }

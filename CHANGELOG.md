@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **A very short solar view:** when the phone sends it (only while the watch option is on), the watch shows where the house is fed from, the panel power, the energy of the day and the battery under the alerts. The phone writes the texts; the watch keeps them in memory for ten minutes at most and forgets them when the option goes off. New message `solar` of the contract; an older watch app ignores it. Display only. Tested in memory; never run on a watch.
+
 ## [0.0.4] - The watch says what it shows and keeps, a new application identifier and current shared tools
 
 - **What the watch shows on its own is said as it is:** the app raises no notification, sound or vibration of its own and shows an alert on its screen only while it is open and reachable; a buzz on the wrist is the system copying the notification of the phone, and an alert not delivered live is not kept for later.
