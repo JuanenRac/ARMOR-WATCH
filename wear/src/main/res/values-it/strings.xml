@@ -8,4 +8,8 @@
     <string name="phone_out_of_reach">Telefono fuori portata</string>
     <string name="bind_sender_off">Qualsiasi telefono può inviare: tocca per ascoltarne uno solo</string>
     <string name="bind_sender_on">Un solo telefono: tocca per ascoltarli tutti</string>
+    <string name="update_install">Installa la versione %1$s</string>
+    <string name="update_allow_first">Consenti a questa app di installare, poi premi di nuovo</string>
+    <string name="update_not_allowed">Questo orologio non lascia installare l\'app: usa il computer</string>
+    <string name="update_failed">Non è stato possibile installare l\'aggiornamento</string>
 </resources>

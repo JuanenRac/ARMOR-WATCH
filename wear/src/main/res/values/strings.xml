@@ -8,4 +8,8 @@
     <string name="phone_out_of_reach">Phone out of reach</string>
     <string name="bind_sender_off">Any phone may send: tap to listen to one phone only</string>
     <string name="bind_sender_on">One phone only: tap to listen to any phone</string>
+    <string name="update_install">Install version %1$s</string>
+    <string name="update_allow_first">Allow this app to install, then press again</string>
+    <string name="update_not_allowed">This watch does not let the app install: use the computer</string>
+    <string name="update_failed">The update could not be installed</string>
 </resources>

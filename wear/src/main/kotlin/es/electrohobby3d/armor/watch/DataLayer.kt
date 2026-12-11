@@ -8,9 +8,11 @@ package es.electrohobby3d.armor.watch
 import android.content.Context
 import android.os.SystemClock
 import armor.watch.PhoneLink
+import armor.watch.UpdateProtocol
 import armor.watch.WatchProtocol
 import com.google.android.gms.tasks.Tasks
 import com.google.android.gms.wearable.CapabilityClient
+import com.google.android.gms.wearable.ChannelClient
 import com.google.android.gms.wearable.MessageEvent
 import com.google.android.gms.wearable.Wearable
 import com.google.android.gms.wearable.WearableListenerService
@@ -62,10 +64,16 @@ object WatchRuntimeHolder {
     }
 }
 
-/** The messages of the phone arrive here, even when the screen is closed. Only the path of the alerts is listened to (the manifest says so and the session checks it again). */
+/** The messages of the phone arrive here, even when the screen is closed: the alerts and the offer of a newer version of this app, with the channel that brings its file. The manifest names those paths and they are checked again here. */
 class AlertListenerService : WearableListenerService() {
     override fun onMessageReceived(event: MessageEvent) {
-        if (event.path != WatchProtocol.PATH_TO_WATCH) return
-        WatchRuntimeHolder.get(this).onPhoneMessage(event.path, String(event.data, Charsets.UTF_8), event.sourceNodeId)
+        when (event.path) {
+            WatchProtocol.PATH_TO_WATCH -> WatchRuntimeHolder.get(this).onPhoneMessage(event.path, String(event.data, Charsets.UTF_8), event.sourceNodeId)
+            UpdateProtocol.PATH_OFFER -> if (WatchRuntimeHolder.get(this).listensTo(event.sourceNodeId)) AppUpdater.onOffer(this, event.sourceNodeId, String(event.data, Charsets.UTF_8))
+        }
+    }
+
+    override fun onChannelOpened(channel: ChannelClient.Channel) {
+        if (channel.path == UpdateProtocol.PATH_APK && WatchRuntimeHolder.get(this).listensTo(channel.nodeId)) AppUpdater.onChannel(this, channel)
     }
 }

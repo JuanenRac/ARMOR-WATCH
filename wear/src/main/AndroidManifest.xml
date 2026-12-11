@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-feature android:name="android.hardware.type.watch" />
+    <!-- Only to hand a newer version of this app, received from the phone and checked, to the system installer when the person presses the button. Nothing is installed silently. -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
 
     <application
         android:label="@string/app_name"
@@ -16,12 +18,22 @@
             </intent-filter>
         </activity>
 
-        <!-- The messages of the phone on the path of the alerts (WatchProtocol.PATH_TO_WATCH); nothing else is listened to. -->
+        <!-- The messages of the phone on the path of the alerts (WatchProtocol.PATH_TO_WATCH), and the offer of a newer version of this app with the channel that brings its file (UpdateProtocol); nothing else is listened to. -->
         <service android:name=".AlertListenerService" android:exported="true">
             <intent-filter>
                 <action android:name="com.google.android.gms.wearable.MESSAGE_RECEIVED" />
                 <data android:scheme="wear" android:host="*" android:pathPrefix="/armor/alert" />
             </intent-filter>
+            <intent-filter>
+                <action android:name="com.google.android.gms.wearable.MESSAGE_RECEIVED" />
+                <data android:scheme="wear" android:host="*" android:path="/armor/update/offer" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="com.google.android.gms.wearable.CHANNEL_EVENT" />
+                <data android:scheme="wear" android:host="*" android:path="/armor/update/apk" />
+            </intent-filter>
         </service>
+        <!-- What the system installer answers about an update the person asked for. -->
+        <receiver android:name=".UpdateInstallReceiver" android:exported="false" />
     </application>
 </manifest>

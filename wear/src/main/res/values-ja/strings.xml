@@ -8,4 +8,8 @@
     <string name="phone_out_of_reach">スマートフォンが圏外です</string>
     <string name="bind_sender_off">どのスマートフォンからも受信します。タップすると1台だけに限定します</string>
     <string name="bind_sender_on">1台のみ受信します。タップするとどのスマートフォンも受信します</string>
+    <string name="update_install">バージョン %1$s をインストール</string>
+    <string name="update_allow_first">このアプリにインストールを許可してから、もう一度押してください</string>
+    <string name="update_not_allowed">この時計ではアプリからインストールできません。パソコンを使ってください</string>
+    <string name="update_failed">更新をインストールできませんでした</string>
 </resources>

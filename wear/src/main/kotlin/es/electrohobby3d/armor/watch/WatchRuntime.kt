@@ -48,6 +48,9 @@ class WatchRuntime(link: PhoneLink, bindSender: Boolean = false, now: () -> Long
         changed
     }
 
+    /** Whether something of the phone [sender] is listened to (the setting `bindSender`). */
+    fun listensTo(sender: String?): Boolean = synchronized(lock) { session.listensTo(sender) }
+
     /** Looks again at the clock: an alert that expired leaves the screen. */
     fun refresh() = synchronized(lock) { publish() }
 

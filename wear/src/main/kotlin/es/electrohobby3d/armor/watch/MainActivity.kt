@@ -25,6 +25,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -47,7 +48,13 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val runtime = WatchRuntimeHolder.get(this)
-        setContent { WatchApp(runtime) { on -> WatchRuntimeHolder.setBindSender(this, on) } }
+        setContent { WatchApp(runtime, update = { UpdateButton() }) { on -> WatchRuntimeHolder.setBindSender(this, on) } }
+    }
+
+    // After installing, or back from the screen that allows it: what is waiting is looked at again.
+    override fun onResume() {
+        super.onResume()
+        AppUpdater.refresh(this)
     }
 }
 
@@ -62,7 +69,7 @@ private fun colourOf(severity: Severity): Color = when (severity) {
 }
 
 @Composable
-fun WatchApp(runtime: WatchRuntime, onBindSender: (Boolean) -> Unit = {}) {
+fun WatchApp(runtime: WatchRuntime, update: @Composable () -> Unit = {}, onBindSender: (Boolean) -> Unit = {}) {
     // an alert that expires leaves the screen without any message, so the screen looks at the clock once a second
     LaunchedEffect(runtime) {
         while (true) {
@@ -74,18 +81,19 @@ fun WatchApp(runtime: WatchRuntime, onBindSender: (Boolean) -> Unit = {}) {
     val solar by runtime.solar.collectAsState()
     MaterialTheme {
         when (val current = screen) {
-            WatchScreen.Off -> Message(stringResource(R.string.alerts_off), null, runtime, onBindSender)
-            WatchScreen.Quiet -> Message(stringResource(R.string.no_alerts), solar, runtime, onBindSender)
-            is WatchScreen.Alerts -> AlertList(current.lines, solar, runtime, onBindSender)
+            WatchScreen.Off -> Message(stringResource(R.string.alerts_off), null, runtime, update, onBindSender)
+            WatchScreen.Quiet -> Message(stringResource(R.string.no_alerts), solar, runtime, update, onBindSender)
+            is WatchScreen.Alerts -> AlertList(current.lines, solar, runtime, update, onBindSender)
         }
     }
 }
 
 @Composable
-private fun Message(text: String, solar: SolarSummary?, runtime: WatchRuntime, onBindSender: (Boolean) -> Unit) {
+private fun Message(text: String, solar: SolarSummary?, runtime: WatchRuntime, update: @Composable () -> Unit, onBindSender: (Boolean) -> Unit) {
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
         Text(text, textAlign = TextAlign.Center)
         if (solar != null) Solar(solar)
+        update()
         BindSenderButton(runtime, onBindSender)
     }
 }
@@ -94,6 +102,26 @@ private fun Message(text: String, solar: SolarSummary?, runtime: WatchRuntime, o
 private fun Solar(summary: SolarSummary) {
     Text(summary.title, color = AMBER, textAlign = TextAlign.Center)
     Text(summary.text, textAlign = TextAlign.Center)
+}
+
+/** Shown only while a newer version of this app, received from the phone, is waiting. Nothing is installed until it is pressed, and the system asks again. */
+@Composable
+private fun UpdateButton() {
+    val version by AppUpdater.readyVersion.collectAsState()
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    var result by remember { mutableStateOf<InstallStart?>(null) }
+    val waiting = version ?: return
+    Button(onClick = { scope.launch { result = withContext(Dispatchers.IO) { AppUpdater.install(context) } } }) {
+        Text(stringResource(R.string.update_install, waiting), textAlign = TextAlign.Center)
+    }
+    val notice = when (result) {
+        InstallStart.ALLOW_FIRST -> R.string.update_allow_first
+        InstallStart.NOT_ALLOWED -> R.string.update_not_allowed
+        InstallStart.FAILED -> R.string.update_failed
+        else -> null
+    }
+    if (notice != null) Text(stringResource(notice), color = AMBER, textAlign = TextAlign.Center)
 }
 
 /** The setting `bindSender`: off (any phone in reach may send, the default) or on (only the phone that switched the alerts on). The label says what a tap does next. */
@@ -106,7 +134,7 @@ private fun BindSenderButton(runtime: WatchRuntime, onBindSender: (Boolean) -> U
 }
 
 @Composable
-private fun AlertList(lines: List<AlertLine>, solar: SolarSummary?, runtime: WatchRuntime, onBindSender: (Boolean) -> Unit) {
+private fun AlertList(lines: List<AlertLine>, solar: SolarSummary?, runtime: WatchRuntime, update: @Composable () -> Unit, onBindSender: (Boolean) -> Unit) {
     val scope = rememberCoroutineScope()
     var notice by remember { mutableStateOf<ConfirmResult?>(null) }
     ScalingLazyColumn(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
@@ -128,6 +156,7 @@ private fun AlertList(lines: List<AlertLine>, solar: SolarSummary?, runtime: Wat
             item { Text(stringResource(R.string.phone_out_of_reach), color = AMBER, textAlign = TextAlign.Center) }
         }
         if (solar != null) item { Column(horizontalAlignment = Alignment.CenterHorizontally) { Solar(solar) } }
+        item { Column(horizontalAlignment = Alignment.CenterHorizontally) { update() } }
         item { BindSenderButton(runtime, onBindSender) }
     }
 }

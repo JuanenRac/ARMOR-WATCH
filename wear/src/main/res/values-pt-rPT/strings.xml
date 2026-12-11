@@ -8,4 +8,8 @@
     <string name="phone_out_of_reach">Telemóvel fora de alcance</string>
     <string name="bind_sender_off">Qualquer telemóvel pode enviar: toque para ouvir só um</string>
     <string name="bind_sender_on">Só um telemóvel: toque para ouvir qualquer um</string>
+    <string name="update_install">Instalar a versão %1$s</string>
+    <string name="update_allow_first">Permita que esta app instale e toque outra vez</string>
+    <string name="update_not_allowed">Este relógio não deixa a app instalar: use o computador</string>
+    <string name="update_failed">Não foi possível instalar a atualização</string>
 </resources>

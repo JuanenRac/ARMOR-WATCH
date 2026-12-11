@@ -8,4 +8,8 @@
     <string name="phone_out_of_reach">手机不在范围内</string>
     <string name="bind_sender_off">任何手机都可发送：点按后仅监听一部手机</string>
     <string name="bind_sender_on">仅监听一部手机：点按后监听任何手机</string>
+    <string name="update_install">安装版本 %1$s</string>
+    <string name="update_allow_first">请允许此应用安装应用，然后再按一次</string>
+    <string name="update_not_allowed">此手表不允许该应用安装：请使用电脑</string>
+    <string name="update_failed">无法安装更新</string>
 </resources>

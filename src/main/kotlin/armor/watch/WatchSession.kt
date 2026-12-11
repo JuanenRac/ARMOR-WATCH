@@ -61,6 +61,9 @@ class WatchSession(private val link: PhoneLink, now: () -> Long) {
     var bindSender: Boolean = false
     private var boundSender: String? = null
 
+    /** Whether something of [sender] is listened to: always, unless the person bound the watch to the one phone that switched the alerts on and this is another. */
+    fun listensTo(sender: String?): Boolean = !bindSender || sender == null || boundSender == null || boundSender == sender
+
     /**
      * A text that came from the phone on [path]. Only the path of the alerts is listened to, and only what the contract allows is taken.
      * Returns true when the screen has changed.

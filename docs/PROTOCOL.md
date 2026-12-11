@@ -35,8 +35,20 @@ Every message also carries `protocolVersion` (1). The phone writes `title` and `
 
 * **Built in GitHub Actions, signed on the maintainer's machine** (the same chain as ARMOR-ANDROID-CONTROL). The manual workflow `apk-build.yml` (started by hand from main, `dry_run` on by default) compiles `:wear:assembleRelease` with `-ParmorWear` twice, aligns the APK, compares the two results byte by byte, writes `SHA256SUMS` and `build-manifest.json`, attests their provenance and uploads them as the artifact `apk-watch-<version>`. With `dry_run` off, a separate job also prepares a draft release `v<version>` after the owner approves the `release` environment.
 * **Unsigned on purpose:** the release build type has no signing configuration and the workflow stops if it finds a keystore or a key setting; the file that leaves Actions is `ARMOR-WATCH-release-unsigned.apk`. The signature (apksigner, the release key of the owner, the same key as the phone app) is made on the maintainer's machine, which also checks the attestation and the hashes first; the key never reaches the repository or GitHub Actions.
-* **The name of the signed file is `ARMOR-WATCH-release.apk`**, with its `.sha256`, as an asset of the latest release: this is the exact name that an updater (a tool on the PC, or the phone app) has to ask for. The phone app does not download or install the watch app today (a phone cannot install an app on a watch by itself); the APK is installed on the watch with `adb install` over Wi-Fi or Bluetooth debugging.
+* **The name of the signed file is `ARMOR-WATCH-release.apk`**, with its `.sha256`, as an asset of the latest release: this is the exact name that an updater (a tool on the PC, or the phone app) has to ask for. The first installation is done with `adb install` over Wi-Fi or Bluetooth debugging (a phone cannot install an app on a watch by itself); later versions can come through the phone, see the next sections.
 * The version is raised before the build (`versionName` in `wear/build.gradle.kts` and the manifest, with a section in the changelog); the workflow stops when they differ. The app is not shrunk (R8 is off) because it is small and has never run on a watch.
+
+## A newer version of the watch app, through the phone
+
+The watch has no network of its own, so the phone brings the update: it gets the watch APK from ARMOR-SERVER and hands it over. The messages and their examples are in `watch_update_contract.json`.
+
+1. The phone sends `update_offer` (version name and code, size, SHA-256) on `/armor/update/offer`.
+2. The watch answers `update_state` on `/armor/update/state`: `send` (it wants the file), `not_newer` or `refused` (no room). Nothing else happens until the person of the phone asks to send it.
+3. The phone opens a channel on `/armor/update/apk` and writes the file.
+4. The watch keeps it only when it has the offered size and SHA-256, is this application, has the offered version code (higher than its own) and is signed with a certificate of the installed app, and answers `ready` or `failed`.
+5. The person presses **Install** on the watch; the system installer asks too. The first time the system may ask to allow this app to install; if the watch has no screen for that, it can be allowed once from a computer with `adb shell appops set es.electrohobby3d.armor REQUEST_INSTALL_PACKAGES allow`.
+
+With `bindSender` on, an offer from another phone than the one that switched the alerts on is ignored. None of this has run on a watch: the proof is to upload a newer watch APK to the server, send it from the phone and install it.
 
 ## Not tested yet
 

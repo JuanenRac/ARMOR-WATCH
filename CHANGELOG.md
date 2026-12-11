@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **The watch app can be updated from the phone (Wear OS):** the phone offers the newer version it got from the machine of the house, the watch asks for the file only when it is newer and fits, checks its size, SHA-256, application identifier, version code and signing certificate itself, and shows a button; nothing is installed until it is pressed and the system asks too. Needs the phone app that sends it. New permission to request the installation of packages. Contract `docs/watch_update_contract.json`. Tested on a computer; never run on a watch. The Apple Watch app cannot be updated this way: the system does not allow it.
+
 ## [0.0.5] - Builds from any server that hosts the project
 
 - The CI fetches the sibling repositories from the server and the owner it runs on, so it also works on a copy of the ecosystem hosted somewhere else.
