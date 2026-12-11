@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.0.5] - Builds from any server that hosts the project
+
 - The CI fetches the sibling repositories from the server and the owner it runs on, so it also works on a copy of the ecosystem hosted somewhere else.
 - **A very short solar view:** when the phone sends it (only while the watch option is on), the watch shows where the house is fed from, the panel power, the energy of the day and the battery under the alerts. The phone writes the texts; the watch keeps them in memory for ten minutes at most and forgets them when the option goes off. New message `solar` of the contract; an older watch app ignores it. Display only. Tested in memory; never run on a watch.
 
