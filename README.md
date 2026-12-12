@@ -20,7 +20,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/License-GPL%203.0--or--later-blue.svg" alt="GPL 3.0 or later">
   <img src="https://img.shields.io/badge/Wear OS-Kotlin-7f52ff.svg" alt="Wear OS">
-  <img src="https://img.shields.io/badge/Tests-125%20passing-2ea44f.svg" alt="Tests">
+  <img src="https://img.shields.io/badge/Tests-150%20passing-2ea44f.svg" alt="Tests">
   <img src="https://img.shields.io/badge/Version-0.0.5-0f6cbd.svg" alt="Version">
   <img src="https://img.shields.io/badge/Maturity-scaffolding-FFB020.svg" alt="Maturity">
 </p>
@@ -39,7 +39,7 @@
 | Maturity | Scaffolding |
 | Role | The minimal watch client of A.R.M.O.R. (family: Clients, parent: ARMOR-ANDROID-CONTROL) |
 | Stack | Kotlin (JVM core and the Wear OS app with Compose, Gradle), Swift (core and the Apple Watch app with SwiftUI); Python 3.11+ for the checks |
-| Tests | 125 (72 in Python (`python -m unittest discover -s tests`) and 53 in Kotlin (`./gradlew test`)) |
+| Tests | 150 (78 in Python (`python -m unittest discover -s tests`) and 72 in Kotlin (`./gradlew test`)) |
 | Messages | The switch of the relay, an alert, the clear of an alert and the confirmation back |
 | Runs on | Any computer with a JDK 21 (Kotlin core) or a Mac (Swift core); a Wear OS 3+ watch or an Apple Watch paired with the phone (apps built in CI, never run) |
 | On real hardware | None yet: only a simulated twin has run it; the test on a real watch is pending |
@@ -57,7 +57,7 @@ Each line is one part of this repository and the light says how far it is today.
 | Area | State | What it means here |
 |---|---|---|
 | Software | 🟡 | The Kotlin and Swift cores read and check every message and keep the alerts in memory; the Wear OS app, the Apple Watch app and the senders in the Android and iPhone apps are written. |
-| Tests | 🟡 | 72 Python tests and the Kotlin tests run the same accepted and rejected examples of the contract; the Kotlin tests run in CI. |
+| Tests | 🟡 | 78 Python tests and the Kotlin tests run the same accepted and rejected examples of the contract; the Kotlin tests run in CI. |
 | Hardware | 🟠 | No real watch or emulator has run them; a simulated twin (`tools/watch_simulation.py`) runs the whole conversation in memory (evidence: simulator), and the test on a real watch is still pending. |
 | Documentation | 🟡 | Eight languages, the protocol notes and the contract are written and up to date. |
 
@@ -67,7 +67,7 @@ Each line is one part of this repository and the light says how far it is today.
 * **The phone is the only side that talks to ARMOR-SERVER.** The watch holds no session, no password and no key, and keeps nothing on the watch: what it shows is in memory and is forgotten when the app closes.
 * **Off by default.** Nothing reaches the watch until the person turns on the option of the watch alerts in the phone app; until the phone says so, the watch drops every alert it receives.
 * **Four small messages** (`relay`, `alert`, `alert_clear`, `alert_ack`) with limits and accepted and rejected examples in `docs/watch_alert_contract.json`; the phone writes the texts in the language of the person, so the watch has nothing to translate.
-* **No notification, sound or vibration of its own:** the app shows an alert on its screen while it is open and reachable; whatever buzzes on the wrist comes from the system copying the notification of the phone. With the app closed or out of reach nothing is shown, and an alert that was not delivered live is not kept for later.
+* **It warns of the events of the battery service mode, with a notification of its own, and of nothing else:** a session opened, closed or cancelled, a question of the node waiting for an answer, the time of a session over, a group that stops reading, an order that was refused and a cut in the chain of a group reach the phone as ordinary alerts (their id starts with `svc-`) and the Wear OS app raises a notification for each even with its screen closed, with no sound: a soft vibration for every event, a stronger one for the questions and the time over, the strongest for a cut in the chain, each on its own channel; the permission to notify is asked once on Wear OS 13 and later. Such an event never offers to confirm and nothing goes back to the phone. Every other alert is shown on the screen only while the app is open and reachable (whatever buzzes on the wrist for it is the system copying the notification of the phone); with the app closed or out of reach nothing is shown, and an alert that was not delivered live is not kept for later. Tested in memory, never run on a watch.
 
 ## 🧩 Role in A.R.M.O.R.
 

@@ -20,7 +20,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/License-GPL%203.0--or--later-blue.svg" alt="GPL 3.0 o successiva">
   <img src="https://img.shields.io/badge/Wear OS-Kotlin-7f52ff.svg" alt="Wear OS">
-  <img src="https://img.shields.io/badge/Tests-125%20passing-2ea44f.svg" alt="Test">
+  <img src="https://img.shields.io/badge/Tests-150%20passing-2ea44f.svg" alt="Test">
   <img src="https://img.shields.io/badge/Version-0.0.5-0f6cbd.svg" alt="Versione">
   <img src="https://img.shields.io/badge/Maturity-scaffolding-FFB020.svg" alt="Maturità">
 </p>
@@ -39,7 +39,7 @@
 | Maturità | Impalcatura |
 | Ruolo | Il client orologio minimale di A.R.M.O.R. (famiglia: Clients, genitore: ARMOR-ANDROID-CONTROL) |
 | Stack | Kotlin (nucleo JVM e app Wear OS con Compose, Gradle), Swift (nucleo e app Apple Watch con SwiftUI); Python 3.11+ per i controlli |
-| Test | 125 (72 in Python (`python -m unittest discover -s tests`) e 53 in Kotlin (`./gradlew test`)) |
+| Test | 150 (78 in Python (`python -m unittest discover -s tests`) e 72 in Kotlin (`./gradlew test`)) |
 | Messaggi | L'interruttore del relay, un avviso, la cancellazione di un avviso e la conferma di ritorno |
 | Funziona su | Qualsiasi computer con JDK 21 (nucleo Kotlin) o un Mac (nucleo Swift); un orologio Wear OS 3+ o un Apple Watch associato al telefono (app compilate in CI, mai eseguite) |
 | Su hardware reale | Ancora nessuno: l'ha eseguito solo un gemello simulato; la prova su un orologio reale è da fare |
@@ -57,7 +57,7 @@ Ogni riga è una parte di questo repository e il semaforo dice a che punto è og
 | Area | Stato | Cosa significa qui |
 |---|---|---|
 | Software | 🟡 | I nuclei Kotlin e Swift leggono e controllano ogni messaggio e tengono gli avvisi in memoria; l'app Wear OS, l'app Apple Watch e i mittenti delle app Android e iPhone sono scritti. |
-| Test | 🟡 | 72 test Python e i test Kotlin eseguono gli stessi esempi accettati e rifiutati del contratto; i test Kotlin girano in CI. |
+| Test | 🟡 | 78 test Python e i test Kotlin eseguono gli stessi esempi accettati e rifiutati del contratto; i test Kotlin girano in CI. |
 | Hardware | 🟠 | Nessun orologio reale né emulatore le ha eseguite; un gemello simulato (`tools/watch_simulation.py`) esegue tutta la conversazione in memoria (prova: simulatore), e la prova su un orologio reale resta da fare. |
 | Documentazione | 🟡 | Otto lingue, le note del protocollo e il contratto sono scritti e aggiornati. |
 
@@ -67,7 +67,7 @@ Ogni riga è una parte di questo repository e il semaforo dice a che punto è og
 * **Solo il telefono parla con ARMOR-SERVER.** L'orologio non ha sessione, password né chiave e non conserva nulla sull'orologio: ciò che mostra è in memoria e si dimentica alla chiusura dell'app.
 * **Spento per impostazione predefinita.** Nulla arriva all'orologio finché la persona non attiva l'opzione degli avvisi dell'orologio nell'app del telefono; finché il telefono non lo dice, l'orologio scarta ogni avviso ricevuto.
 * **Quattro piccoli messaggi** (`relay`, `alert`, `alert_clear`, `alert_ack`) con limiti ed esempi accettati e rifiutati in `docs/watch_alert_contract.json`; il telefono scrive i testi nella lingua della persona, l'orologio non ha nulla da tradurre.
-* **Nessuna notifica, suono o vibrazione propri:** l'app mostra l'avviso sul suo schermo finché è aperta e a portata; ciò che vibra al polso viene dal sistema, che replica la notifica del telefono. Con l'app chiusa o fuori portata non si mostra nulla, e un avviso non consegnato in diretta non viene conservato per dopo.
+* **Avvisa degli eventi della modalità manutenzione delle batterie, con una notifica propria, e di nient'altro:** una sessione aperta, chiusa o annullata, una domanda del nodo in attesa di risposta, il tempo di una sessione scaduto, un gruppo che smette di leggere, un ordine rifiutato e un'interruzione nella catena di un gruppo arrivano al telefono come avvisi ordinari (il loro id inizia con `svc-`) e l'app Wear OS solleva una notifica per ciascuno anche a schermo chiuso e senza suono: una vibrazione lieve per ogni evento, più forte per le domande e il tempo scaduto, la più forte per un'interruzione nella catena, ciascuno sul proprio canale; il permesso di notificare viene chiesto una volta da Wear OS 13 in poi. Un evento simile non propone mai di confermare e nulla torna al telefono. Ogni altro avviso è mostrato sullo schermo solo finché l'app è aperta e a portata (ciò che vibra al polso per esso è il sistema che replica la notifica del telefono); con l'app chiusa o fuori portata non si mostra nulla, e un avviso non consegnato in diretta non viene conservato per dopo. Provato in memoria, mai su un orologio.
 
 ## 🧩 Ruolo in A.R.M.O.R.
 

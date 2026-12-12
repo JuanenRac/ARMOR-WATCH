@@ -20,7 +20,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/License-GPL%203.0--or--later-blue.svg" alt="GPL 3.0 oder neuer">
   <img src="https://img.shields.io/badge/Wear OS-Kotlin-7f52ff.svg" alt="Wear OS">
-  <img src="https://img.shields.io/badge/Tests-125%20passing-2ea44f.svg" alt="Tests">
+  <img src="https://img.shields.io/badge/Tests-150%20passing-2ea44f.svg" alt="Tests">
   <img src="https://img.shields.io/badge/Version-0.0.5-0f6cbd.svg" alt="Version">
   <img src="https://img.shields.io/badge/Maturity-scaffolding-FFB020.svg" alt="Reifegrad">
 </p>
@@ -39,7 +39,7 @@
 | Reifegrad | Gerüst |
 | Rolle | Der minimale Uhren-Client von A.R.M.O.R. (Familie: Clients, Eltern: ARMOR-ANDROID-CONTROL) |
 | Stack | Kotlin (JVM-Kern und die Wear-OS-App mit Compose, Gradle), Swift (Kern und die Apple-Watch-App mit SwiftUI); Python 3.11+ für die Prüfungen |
-| Tests | 125 (72 in Python (`python -m unittest discover -s tests`) und 53 in Kotlin (`./gradlew test`)) |
+| Tests | 150 (78 in Python (`python -m unittest discover -s tests`) und 72 in Kotlin (`./gradlew test`)) |
 | Nachrichten | Der Schalter des Relays, ein Alarm, das Löschen eines Alarms und die Bestätigung zurück |
 | Läuft auf | Jedem Computer mit JDK 21 (Kotlin-Kern) oder einem Mac (Swift-Kern); einer Wear-OS-3+-Uhr oder einer Apple Watch, gekoppelt mit dem Telefon (Apps in CI gebaut, nie ausgeführt) |
 | Auf echter Hardware | Noch nicht: nur ein simulierter Zwilling hat es ausgeführt; die Prüfung auf einer echten Uhr steht aus |
@@ -57,7 +57,7 @@ Jede Zeile ist ein Teil dieses Repositorys, und die Ampel sagt, wie weit er heut
 | Bereich | Stand | Was das hier bedeutet |
 |---|---|---|
 | Software | 🟡 | Die Kotlin- und Swift-Kerne lesen und prüfen jede Nachricht und halten die Alarme im Speicher; die Wear-OS-App, die Apple-Watch-App und die Sender in den Android- und iPhone-Apps sind geschrieben. |
-| Tests | 🟡 | 72 Python-Tests und die Kotlin-Tests führen dieselben angenommenen und abgelehnten Beispiele des Vertrags aus; die Kotlin-Tests laufen in der CI. |
+| Tests | 🟡 | 78 Python-Tests und die Kotlin-Tests führen dieselben angenommenen und abgelehnten Beispiele des Vertrags aus; die Kotlin-Tests laufen in der CI. |
 | Hardware | 🟠 | Keine echte Uhr und kein Emulator hat sie ausgeführt; ein simulierter Zwilling (`tools/watch_simulation.py`) führt das ganze Gespräch im Speicher aus (Nachweis: Simulator), die Prüfung auf einer echten Uhr steht noch aus. |
 | Dokumentation | 🟡 | Acht Sprachen, die Protokollnotizen und der Vertrag sind geschrieben und aktuell. |
 
@@ -67,7 +67,7 @@ Jede Zeile ist ein Teil dieses Repositorys, und die Ampel sagt, wie weit er heut
 * **Nur das Telefon spricht mit ARMOR-SERVER.** Die Uhr hält keine Sitzung, kein Passwort und keinen Schlüssel und speichert nichts auf der Uhr: Was sie zeigt, liegt im Speicher und wird beim Schließen der App vergessen.
 * **Standardmäßig aus.** Nichts erreicht die Uhr, bis die Person die Option der Uhr-Alarme in der Telefon-App einschaltet; solange das Telefon es nicht sagt, verwirft die Uhr jeden empfangenen Alarm.
 * **Vier kleine Nachrichten** (`relay`, `alert`, `alert_clear`, `alert_ack`) mit Grenzen sowie angenommenen und abgelehnten Beispielen in `docs/watch_alert_contract.json`; das Telefon schreibt die Texte in der Sprache der Person, die Uhr muss nichts übersetzen.
-* **Keine eigene Benachrichtigung, kein eigener Ton und keine eigene Vibration:** Die App zeigt eine Meldung auf ihrem Bildschirm, solange sie offen und erreichbar ist; was am Handgelenk vibriert, kommt vom System, das die Benachrichtigung des Telefons spiegelt. Ist die App geschlossen oder außer Reichweite, wird nichts angezeigt, und eine nicht live zugestellte Meldung wird nicht für später aufbewahrt.
+* **Sie warnt vor den Ereignissen des Batterie-Wartungsmodus mit einer eigenen Benachrichtigung und vor nichts anderem:** eine geöffnete, geschlossene oder abgebrochene Sitzung, eine Frage des Knotens, die auf Antwort wartet, abgelaufene Zeit einer Sitzung, eine Gruppe, die nicht mehr liest, ein abgelehnter Befehl und ein Bruch in der Kette einer Gruppe erreichen das Telefon als gewöhnliche Meldungen (ihre Kennung beginnt mit `svc-`), und die Wear-OS-App löst für jede eine Benachrichtigung aus, auch bei geschlossenem Bildschirm und ohne Ton: eine sanfte Vibration für jedes Ereignis, eine stärkere für die Fragen und die abgelaufene Zeit, die stärkste für einen Kettenbruch, jeweils auf einem eigenen Kanal; die Berechtigung zum Benachrichtigen wird ab Wear OS 13 einmal erfragt. Ein solches Ereignis bietet nie eine Bestätigung an, und nichts geht zum Telefon zurück. Jede andere Meldung zeigt sie nur auf ihrem Bildschirm, solange die App offen und erreichbar ist (was dafür am Handgelenk vibriert, ist das System, das die Benachrichtigung des Telefons spiegelt); ist die App geschlossen oder außer Reichweite, wird nichts angezeigt, und eine nicht live zugestellte Meldung wird nicht für später aufbewahrt. Im Speicher getestet, nie auf einer Uhr gelaufen.
 
 ## 🧩 Rolle in A.R.M.O.R.
 
