@@ -21,6 +21,8 @@ data class AlertLine(
     val canConfirm: Boolean,
     /** The person already confirmed it from the watch; the line stays until the phone clears it. */
     val confirmed: Boolean,
+    /** An event of the battery service mode: it only warns, so it has no confirm button. */
+    val service: Boolean = false,
 )
 
 /** What the screen of the watch shows. It carries no logic: the session decides, the screen only draws. */
@@ -79,6 +81,16 @@ class WatchSession(private val link: PhoneLink, now: () -> Long) {
         return inbox.accept(message)
     }
 
+    /** What [onPhoneMessage] did and what the watch does about it: raise or take away a notification of an event of the battery service mode. */
+    data class Received(val changed: Boolean, val action: ServiceNotice.Action)
+
+    /** The same as [onPhoneMessage], and says whether a notification is to be raised or taken away (only for the events of the battery service mode; everything else raises nothing). */
+    fun receive(path: String, raw: String, sender: String? = null): Received {
+        val changed = onPhoneMessage(path, raw, sender)
+        val message = if (path == WatchProtocol.PATH_TO_WATCH) WatchProtocol.parse(raw) else null
+        return Received(changed, ServiceNotice.actionFor(message, changed))
+    }
+
     /** The solar view to draw under the alerts, or null (not sent, expired, or the option is off). */
     fun solar(): SolarSummary? = if (inbox.enabled) inbox.solar() else null
 
@@ -90,7 +102,7 @@ class WatchSession(private val link: PhoneLink, now: () -> Long) {
         return WatchScreen.Alerts(
             pending.map {
                 val confirmed = inbox.isAcknowledged(it.alertId)
-                AlertLine(it.alertId, it.severity, it.title, it.text, canConfirm = it.needsAck && !confirmed, confirmed = confirmed)
+                AlertLine(it.alertId, it.severity, it.title, it.text, canConfirm = it.needsAck && !confirmed && !ServiceNotice.isService(it), confirmed = confirmed, service = ServiceNotice.isService(it))
             },
         )
     }

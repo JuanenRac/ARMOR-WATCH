@@ -68,7 +68,8 @@ object WatchRuntimeHolder {
 class AlertListenerService : WearableListenerService() {
     override fun onMessageReceived(event: MessageEvent) {
         when (event.path) {
-            WatchProtocol.PATH_TO_WATCH -> WatchRuntimeHolder.get(this).onPhoneMessage(event.path, String(event.data, Charsets.UTF_8), event.sourceNodeId)
+            // an event of the battery service mode also raises a notification (soft, stronger or the strongest, by its severity), even with the screen closed; every other alert raises none
+            WatchProtocol.PATH_TO_WATCH -> ServiceNotifier.apply(this, WatchRuntimeHolder.get(this).receive(event.path, String(event.data, Charsets.UTF_8), event.sourceNodeId).action)
             UpdateProtocol.PATH_OFFER -> if (WatchRuntimeHolder.get(this).listensTo(event.sourceNodeId)) AppUpdater.onOffer(this, event.sourceNodeId, String(event.data, Charsets.UTF_8))
         }
     }

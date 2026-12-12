@@ -23,7 +23,22 @@ Every message also carries `protocolVersion` (1). The phone writes `title` and `
 * Keeps up to eight alerts in memory, the most serious first; a critical alert is never dropped to make room for a lesser one.
 * Removes an alert when its `ttlSeconds` run out or the phone clears it.
 * Lets the person confirm an alert with `needsAck`; the confirmation goes out once. The alert stays, marked, until the phone clears it.
-* Raises no notification, sound or vibration of its own: it shows an alert on its screen only while the app is open and reachable (anything that buzzes on the wrist is the system copying the notification of the phone, and with the app closed or out of reach nothing from this app is shown), and writes no alert to storage: the only thing kept is, on Wear OS, the choice `bindSender` of the person (in the private preferences of the app); the Apple Watch app keeps nothing.
+* Raises no notification, sound or vibration of its own for the alerts above: it shows an alert on its screen only while the app is open and reachable (anything that buzzes on the wrist is the system copying the notification of the phone, and with the app closed or out of reach nothing from this app is shown), and writes no alert to storage: the only thing kept is, on Wear OS, the choice `bindSender` of the person (in the private preferences of the app); the Apple Watch app keeps nothing. The one exception is the events of the battery service mode, next.
+
+## The battery service mode: the watch warns of every event
+
+When a battery module of a group is taken away, replaced, added or moved, the phone writes each event of the mode as an ordinary `alert`, with the texts in the language of the person, and gives its `alertId` the prefix `svc-`. The contract does not change: an event is an alert whose id starts with `svc-`, and its `severity` says how hard the wrist is told.
+
+| Event | `severity` | Strength |
+|---|---|---|
+| a session is opened or closed or cancelled, a group stops reading because of the maintenance, a battery left a group in a move and is in transit, an order of the mode was refused | `info` | soft: one short buzz |
+| a question of the node waits for an answer (a new serial to register, a serial or a count that does not match, the voltage, the cable), the time of a session is over | `warning` | stronger: two buzzes |
+| a cut in the chain of a battery group | `critical` | the strongest: three long buzzes |
+
+* **Only these raise a notification.** On Wear OS the service of the Data Layer raises a notification (one channel per strength, each with its own vibration, no sound) for an event of the mode even with the screen closed, and takes it away when the phone clears the alert or switches the alerts off. Every other alert still raises nothing. It needs the permission to notify (asked once); without it the alerts are still on the screen.
+* **It only warns.** An event of the mode never has a Confirm button, whatever `needsAck` says, and nothing is sent back to the phone for it: the watch gives no order to the mode, the person answers on the phone, Studio or the screen of the node.
+* **The same rules as any alert:** off until the phone says otherwise, memory only, one phone with `bindSender`, a lifetime (`ttlSeconds`) of at most ten minutes (a question lives the longest), the most serious first.
+* The Apple Watch app does the same later, with its own notification (a port of this one).
 
 ## What the phone does
 

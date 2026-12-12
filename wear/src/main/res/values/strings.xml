@@ -12,4 +12,8 @@
     <string name="update_allow_first">Allow this app to install, then press again</string>
     <string name="update_not_allowed">This watch does not let the app install: use the computer</string>
     <string name="update_failed">The update could not be installed</string>
+    <string name="service_channel_soft">Battery maintenance: soft notice</string>
+    <string name="service_channel_strong">Battery maintenance: question waiting</string>
+    <string name="service_channel_strongest">Battery maintenance: cut in the chain</string>
+    <string name="service_tag">Battery maintenance</string>
 </resources>

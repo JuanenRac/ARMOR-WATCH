@@ -48,6 +48,13 @@ class WatchRuntime(link: PhoneLink, bindSender: Boolean = false, now: () -> Long
         changed
     }
 
+    /** The same, and what the watch must do about a notification (see [WatchSession.receive]). */
+    fun receive(path: String, raw: String, sender: String? = null): WatchSession.Received = synchronized(lock) {
+        val received = session.receive(path, raw, sender)
+        publish()
+        received
+    }
+
     /** Whether something of the phone [sender] is listened to (the setting `bindSender`). */
     fun listensTo(sender: String?): Boolean = synchronized(lock) { session.listensTo(sender) }
 

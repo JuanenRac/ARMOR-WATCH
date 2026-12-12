@@ -71,4 +71,15 @@ class WatchRuntimeTest {
         assertEquals(ConfirmResult.LINK_DOWN, runtime.confirm("a"))
         assertTrue((runtime.screen.value as WatchScreen.Alerts).lines.single().canConfirm)
     }
+
+    @Test
+    fun anEventOfTheServiceModeComesBackWithTheNotificationToRaise() {
+        receive(relay(true))
+        val received = runtime.receive(WatchProtocol.PATH_TO_WATCH, """{"type":"alert","protocolVersion":1,"alertId":"svc-q-1","severity":"warning","title":"T","text":"X","needsAck":false,"ttlSeconds":60}""")
+        assertTrue(received.changed)
+        assertEquals(armor.watch.NoticeStrength.STRONG, (received.action as armor.watch.ServiceNotice.Action.Raise).strength)
+        assertTrue((runtime.screen.value as WatchScreen.Alerts).lines.single().service)
+        assertEquals(armor.watch.ServiceNotice.Action.TakeAll, runtime.receive(WatchProtocol.PATH_TO_WATCH, relay(false)).action)
+        assertEquals(WatchScreen.Off, runtime.screen.value)
+    }
 }

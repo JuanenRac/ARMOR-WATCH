@@ -12,4 +12,8 @@
     <string name="update_allow_first">Erlaube der App das Installieren und drücke erneut</string>
     <string name="update_not_allowed">Diese Uhr lässt die App nicht installieren: nutze den Computer</string>
     <string name="update_failed">Die Aktualisierung ließ sich nicht installieren</string>
+    <string name="service_channel_soft">Batteriewartung: sanfter Hinweis</string>
+    <string name="service_channel_strong">Batteriewartung: offene Frage</string>
+    <string name="service_channel_strongest">Batteriewartung: Kette unterbrochen</string>
+    <string name="service_tag">Batteriewartung</string>
 </resources>

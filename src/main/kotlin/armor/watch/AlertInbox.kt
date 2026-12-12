@@ -74,7 +74,8 @@ class AlertInbox(private val now: () -> Long) {
     fun acknowledge(alertId: String): AlertAck? {
         dropExpired()
         val entry = entries[alertId] ?: return null
-        if (!entry.alert.needsAck || entry.acknowledged) return null
+        // the events of the battery service mode only warn: the watch never offers to confirm them, whatever the message says
+        if (!entry.alert.needsAck || entry.acknowledged || ServiceNotice.isService(entry.alert)) return null
         entry.acknowledged = true
         return AlertAck(alertId)
     }

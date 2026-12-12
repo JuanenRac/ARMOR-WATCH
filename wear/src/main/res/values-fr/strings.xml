@@ -12,4 +12,8 @@
     <string name="update_allow_first">Autorisez cette appli à installer, puis appuyez à nouveau</string>
     <string name="update_not_allowed">Cette montre ne laisse pas l\'appli installer : utilisez l\'ordinateur</string>
     <string name="update_failed">La mise à jour n\'a pas pu être installée</string>
+    <string name="service_channel_soft">Maintenance des batteries : avis discret</string>
+    <string name="service_channel_strong">Maintenance des batteries : question en attente</string>
+    <string name="service_channel_strongest">Maintenance des batteries : chaîne coupée</string>
+    <string name="service_tag">Maintenance des batteries</string>
 </resources>

@@ -12,4 +12,8 @@
     <string name="update_allow_first">Permite que esta app instale y pulsa otra vez</string>
     <string name="update_not_allowed">Este reloj no deja instalar a la app: usa el ordenador</string>
     <string name="update_failed">No se pudo instalar la actualización</string>
+    <string name="service_channel_soft">Mantenimiento de baterías: aviso suave</string>
+    <string name="service_channel_strong">Mantenimiento de baterías: pregunta pendiente</string>
+    <string name="service_channel_strongest">Mantenimiento de baterías: corte de cadena</string>
+    <string name="service_tag">Mantenimiento de baterías</string>
 </resources>

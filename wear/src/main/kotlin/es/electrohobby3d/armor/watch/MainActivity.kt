@@ -5,9 +5,13 @@
 // =============================================================================
 package es.electrohobby3d.armor.watch
 
+import android.Manifest
+import android.content.pm.PackageManager
+import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -45,8 +49,13 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 class MainActivity : ComponentActivity() {
+    // The notifications of the events of the battery service mode need the permission of the person (Wear OS 13 and later); without it the alerts are still on the screen.
+    private val notifications = registerForActivityResult(ActivityResultContracts.RequestPermission()) { }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        ServiceNotifier.ensureChannels(this)
+        if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) notifications.launch(Manifest.permission.POST_NOTIFICATIONS)
         val runtime = WatchRuntimeHolder.get(this)
         setContent { WatchApp(runtime, update = { UpdateButton() }) { on -> WatchRuntimeHolder.setBindSender(this, on) } }
     }
@@ -140,6 +149,7 @@ private fun AlertList(lines: List<AlertLine>, solar: SolarSummary?, runtime: Wat
     ScalingLazyColumn(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
         items(lines, key = { it.alertId }) { line ->
             Column(Modifier.padding(horizontal = 12.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                if (line.service) Text(stringResource(R.string.service_tag), color = CYAN, textAlign = TextAlign.Center)
                 Text(line.title, color = colourOf(line.severity), textAlign = TextAlign.Center)
                 Text(line.text, textAlign = TextAlign.Center)
                 if (line.confirmed) {
