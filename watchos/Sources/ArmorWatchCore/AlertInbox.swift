@@ -83,7 +83,8 @@ public final class AlertInbox {
     /// The person confirms an alert on the watch. Returns the id to hand to the phone, once: nil when the alert is unknown, expired, needs no confirmation or was already confirmed.
     public func acknowledge(_ alertId: String) -> String? {
         dropExpired()
-        guard let index = entries.firstIndex(where: { $0.alert.alertId == alertId }), entries[index].alert.needsAck, !entries[index].acknowledged else { return nil }
+        // the events of the battery service mode only warn: the watch never offers to confirm them, whatever the message says
+        guard let index = entries.firstIndex(where: { $0.alert.alertId == alertId }), entries[index].alert.needsAck, !entries[index].acknowledged, !ServiceNotice.isService(entries[index].alert) else { return nil }
         entries[index].acknowledged = true
         return alertId
     }

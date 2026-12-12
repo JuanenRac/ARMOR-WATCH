@@ -25,6 +25,17 @@ class ServiceNoticeAgrees(unittest.TestCase):
         self.assertEqual(prefix, "svc-")
         self.assertIn(f"`{prefix}`", (ROOT / "docs" / "PROTOCOL.md").read_text(encoding="utf-8"))
 
+    def test_the_apple_watch_core_agrees_with_the_kotlin_core(self):
+        swift = (ROOT / "watchos" / "Sources" / "ArmorWatchCore" / "ServiceNotice.swift").read_text(encoding="utf-8")
+        self.assertEqual(re.search(r'idPrefix = "([^"]+)"', swift).group(1), re.search(r'ID_PREFIX = "([^"]+)"', NOTICE.read_text(encoding="utf-8")).group(1))
+        taps = {name: int(n) for name, n in re.findall(r"\.(soft|strong|strongest): (\d+)", swift)}
+        self.assertEqual(set(taps), {"soft", "strong", "strongest"})
+        self.assertLess(taps["soft"], taps["strong"])
+        self.assertLess(taps["strong"], taps["strongest"])
+        notifier = (ROOT / "watchos" / "App" / "ServiceNotifier.swift").read_text(encoding="utf-8")
+        self.assertIn("content.sound = nil", notifier)   # the tap of the wrist, never a sound
+        self.assertIn("ServiceNotifier.shared.apply", (ROOT / "watchos" / "App" / "ArmorWatchApp.swift").read_text(encoding="utf-8"))
+
     def test_an_id_with_the_prefix_still_fits_the_ids_of_the_contract(self):
         pattern = re.compile(r"^[A-Za-z0-9_-]{1,64}$")
         for sample in ("svc-q-c3c3c3c312345678", "svc-open-c3c3c3c312345678", "svc-cut-n41", "svc-err-" + "o" * 40):

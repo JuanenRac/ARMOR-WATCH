@@ -19,6 +19,8 @@ public struct AlertLine: Equatable, Sendable {
     public let canConfirm: Bool
     /// The person already confirmed it from the watch; the line stays until the phone clears it.
     public let confirmed: Bool
+    /// An event of the battery service mode: it only warns, so it has no confirm button.
+    public let service: Bool
 }
 
 /// What the screen of the watch shows. It carries no logic: the session decides, the screen only draws.
@@ -50,6 +52,19 @@ public final class WatchSession {
         self.inbox = AlertInbox(now: now)
     }
 
+    /// What `onPhoneMessage` did and what the watch does about it: raise or take away a notification of an event of the battery service mode.
+    public struct Received: Equatable, Sendable {
+        public let changed: Bool
+        public let action: ServiceNotice.Action
+    }
+
+    /// The same as `onPhoneMessage`, and says whether a notification is to be raised or taken away (only for the events of the battery service mode; everything else raises nothing).
+    public func receive(path: String, raw: String) -> Received {
+        let changed = onPhoneMessage(path: path, raw: raw)
+        let message = path == WatchProtocol.pathToWatch ? WatchProtocol.parse(raw) : nil
+        return Received(changed: changed, action: ServiceNotice.action(for: message, accepted: changed))
+    }
+
     /// A text that came from the phone on `path`. Only the path of the alerts is listened to, and only what the contract allows is taken. Returns true when the screen has changed.
     @discardableResult
     public func onPhoneMessage(path: String, raw: String) -> Bool {
@@ -67,7 +82,7 @@ public final class WatchSession {
         if pending.isEmpty { return .quiet }
         return .alerts(pending.map { alert in
             let confirmed = inbox.isAcknowledged(alert.alertId)
-            return AlertLine(alertId: alert.alertId, severity: alert.severity, title: alert.title, text: alert.text, canConfirm: alert.needsAck && !confirmed, confirmed: confirmed)
+            return AlertLine(alertId: alert.alertId, severity: alert.severity, title: alert.title, text: alert.text, canConfirm: alert.needsAck && !confirmed && !ServiceNotice.isService(alert), confirmed: confirmed, service: ServiceNotice.isService(alert))
         })
     }
 
@@ -113,15 +128,19 @@ public final class WatchRuntime {
     /// Called, outside the lock, with the new screen whenever it changed.
     public var onChange: ((WatchScreen) -> Void)?
 
+    /// Called, outside the lock, when a message of the phone asks for a notification of an event of the battery service mode to be raised or taken away.
+    public var onNotice: ((ServiceNotice.Action) -> Void)?
+
     public init(link: PhoneLink, now: @escaping () -> Int64) { session = WatchSession(link: link, now: now) }
 
     public var screen: WatchScreen { lock.lock(); defer { lock.unlock() }; return latest }
 
     @discardableResult
     public func onPhoneMessage(path: String, raw: String) -> Bool {
-        let (changed, screen) = locked { ($0.onPhoneMessage(path: path, raw: raw), $0.screen()) }
+        let (received, screen) = locked { ($0.receive(path: path, raw: raw), $0.screen()) }
         publish(screen)
-        return changed
+        if received.action != ServiceNotice.Action.none { onNotice?(received.action) }
+        return received.changed
     }
 
     /// Looks again at the clock: an alert that expired leaves the screen.

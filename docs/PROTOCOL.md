@@ -38,7 +38,7 @@ When a battery module of a group is taken away, replaced, added or moved, the ph
 * **Only these raise a notification.** On Wear OS the service of the Data Layer raises a notification (one channel per strength, each with its own vibration, no sound) for an event of the mode even with the screen closed, and takes it away when the phone clears the alert or switches the alerts off. Every other alert still raises nothing. It needs the permission to notify (asked once); without it the alerts are still on the screen.
 * **It only warns.** An event of the mode never has a Confirm button, whatever `needsAck` says, and nothing is sent back to the phone for it: the watch gives no order to the mode, the person answers on the phone, Studio or the screen of the node.
 * **The same rules as any alert:** off until the phone says otherwise, memory only, one phone with `bindSender`, a lifetime (`ttlSeconds`) of at most ten minutes (a question lives the longest), the most serious first.
-* The Apple Watch app does the same later, with its own notification (a port of this one).
+* **The Apple Watch app does the same**, as a port of this one (`ServiceNotice.swift` in the Swift core, `ServiceNotifier.swift` in the app): a local notification for each event of the mode with the same three strengths, told by taps of the wrist (one, two, three) and no sound, taken away when the phone clears the alert or switches the alerts off, and no Confirm button. Written without a Mac: it has not been built or worn yet.
 
 ## What the phone does
 

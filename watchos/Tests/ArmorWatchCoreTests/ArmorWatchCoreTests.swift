@@ -206,3 +206,92 @@ final class InboxAndSessionTests: XCTestCase {
         XCTAssertEqual(phone.received.count, 1)
     }
 }
+
+/// The events of the battery service mode: the id prefix, the strengths, what the watch does with a message and that it never offers to confirm one (a port of ServiceNoticeTest.kt).
+final class ServiceNoticeTests: XCTestCase {
+    private var clock: Int64 = 1_000
+    private let phone = SimulatedPhone()
+    private lazy var session = WatchSession(link: phone, now: { [unowned self] in self.clock })
+
+    private func relay(_ on: Bool) -> String { #"{"type":"relay","protocolVersion":1,"enabled":\#(on)}"# }
+    private func alert(_ id: String, severity: String = "info", needsAck: Bool = false) -> String {
+        #"{"type":"alert","protocolVersion":1,"alertId":"\#(id)","severity":"\#(severity)","title":"Title \#(id)","text":"Text \#(id)","needsAck":\#(needsAck),"ttlSeconds":120}"#
+    }
+    private func clear(_ id: String) -> String { #"{"type":"alert_clear","protocolVersion":1,"alertId":"\#(id)"}"# }
+    private func receive(_ raw: String) -> WatchSession.Received { session.receive(path: WatchProtocol.pathToWatch, raw: raw) }
+
+    func testOnlyAnIdWithThePrefixIsAnEventOfTheMode() {
+        XCTAssertEqual(ServiceNotice.idPrefix, "svc-")
+        XCTAssertTrue(ServiceNotice.isService("svc-q-0123456789abcdef"))
+        XCTAssertFalse(ServiceNotice.isService("al-1"))
+        XCTAssertFalse(ServiceNotice.isService("SVC-x"))
+    }
+
+    func testTheStrengthFollowsTheSeverityAndOnlyForTheEventsOfTheMode() {
+        func make(_ id: String, _ severity: Severity) -> Alert { Alert(alertId: id, severity: severity, title: "t", text: "x", needsAck: false, ttlSeconds: 60) }
+        XCTAssertEqual(ServiceNotice.strength(of: make("svc-open-1", .info)), .soft)
+        XCTAssertEqual(ServiceNotice.strength(of: make("svc-q-1", .warning)), .strong)
+        XCTAssertEqual(ServiceNotice.strength(of: make("svc-cut-n1", .critical)), .strongest)
+        XCTAssertNil(ServiceNotice.strength(of: make("al-1", .critical)))
+        let taps = NoticeStrength.allCases.map { ServiceNotice.taps[$0] ?? 0 }
+        XCTAssertEqual(taps, taps.sorted())
+        XCTAssertEqual(Set(taps).count, 3)   // the stronger the more taps
+    }
+
+    func testAnEventOfTheModeRaisesANotificationAndAnOrdinaryAlertRaisesNone() {
+        _ = receive(relay(true))
+        let raised = receive(alert("svc-q-0123456789abcdef", severity: "warning"))
+        XCTAssertTrue(raised.changed)
+        guard case .raise(let shown, let strength) = raised.action else { return XCTFail("a notification was expected") }
+        XCTAssertEqual(shown.alertId, "svc-q-0123456789abcdef"); XCTAssertEqual(strength, .strong)
+        let ordinary = receive(alert("al-1", severity: "critical", needsAck: true))
+        XCTAssertTrue(ordinary.changed)
+        XCTAssertEqual(ordinary.action, ServiceNotice.Action.none)
+    }
+
+    func testAMessageTheSessionDroppedRaisesNothing() {
+        let before = receive(alert("svc-open-1"))   // the alerts are not on yet
+        XCTAssertFalse(before.changed)
+        XCTAssertEqual(before.action, ServiceNotice.Action.none)
+        XCTAssertEqual(session.receive(path: "/somewhere/else", raw: alert("svc-open-1")).action, ServiceNotice.Action.none)
+        XCTAssertEqual(receive("not json").action, ServiceNotice.Action.none)
+    }
+
+    func testTheClearOfAnEventTakesItsNotificationAwayAndSwitchingTheAlertsOffTakesAll() {
+        _ = receive(relay(true))
+        _ = receive(alert("svc-q-1", severity: "warning"))
+        XCTAssertEqual(receive(clear("svc-q-1")).action, .take("svc-q-1"))
+        XCTAssertEqual(receive(clear("svc-q-1")).action, ServiceNotice.Action.none)   // it was not there any more
+        _ = receive(alert("svc-q-2", severity: "warning"))
+        XCTAssertEqual(receive(relay(false)).action, .takeAll)
+        XCTAssertEqual(receive(relay(false)).action, ServiceNotice.Action.none)
+    }
+
+    func testAnEventOfTheModeNeverOffersAConfirmationWhateverTheMessageSays() {
+        _ = receive(relay(true))
+        _ = receive(alert("svc-q-1", severity: "warning", needsAck: true))
+        guard case .alerts(let lines) = session.screen() else { return XCTFail("the alert is on the screen") }
+        XCTAssertEqual(lines.count, 1)
+        XCTAssertTrue(lines[0].service)
+        XCTAssertFalse(lines[0].canConfirm)
+        XCTAssertEqual(session.confirm("svc-q-1"), .nothingToConfirm)
+        XCTAssertTrue(phone.received.isEmpty)
+    }
+
+    func testTheRuntimeTellsTheNoticeOutsideTheLock() {
+        let runtime = WatchRuntime(link: phone, now: { [unowned self] in self.clock })
+        var actions: [ServiceNotice.Action] = []
+        runtime.onNotice = { actions.append($0) }
+        runtime.onPhoneMessage(path: WatchProtocol.pathToWatch, raw: relay(true))
+        runtime.onPhoneMessage(path: WatchProtocol.pathToWatch, raw: alert("svc-open-1"))
+        runtime.onPhoneMessage(path: WatchProtocol.pathToWatch, raw: alert("al-1", severity: "critical", needsAck: true))
+        XCTAssertEqual(actions.count, 1)
+        guard case .raise(let shown, let strength)? = actions.first else { return XCTFail("a notification was expected") }
+        XCTAssertEqual(shown.alertId, "svc-open-1"); XCTAssertEqual(strength, .soft)
+    }
+
+    func testTheNotificationOfAnAlertIsTheSameWhenAQuestionIsAskedAgain() {
+        XCTAssertEqual(ServiceNotice.notificationId("svc-q-1"), ServiceNotice.notificationId("svc-q-1"))
+        XCTAssertNotEqual(ServiceNotice.notificationId("svc-q-1"), ServiceNotice.notificationId("svc-q-2"))
+    }
+}
