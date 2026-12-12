@@ -4,6 +4,9 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.0.6] - Notices of the battery service mode on both watches and update from the phone
+
+- **The release build of the Wear OS app passes its lint check again:** the app now names the fragment library (1.8.9) itself, so the permission request for notices in `MainActivity` no longer meets an older version brought in by the Data Layer library, which made `lintVitalRelease` stop the build.
 - **The README tells what the Apple Watch app does with the events of the battery service mode:** the same events as on Wear OS, a local notification with no sound and one, two or three taps of the wrist, never an offer to confirm; not built yet. In the eight languages.
 - **The Apple Watch app warns of every event of the battery service mode too (not built yet: waiting for a Mac):** a port of the Wear OS notification. The Swift core knows the events by the prefix `svc-` of their id and the strength by their severity (soft, stronger, strongest), a session hands the screen of the app the notification to raise or to take away, an event of the mode never offers to confirm (whatever the message says) and the app raises a local notification with no sound and one, two or three taps of the wrist. Tests of the core and a check that it agrees with the Kotlin core are added; none of it has been built or worn on a watch.
 - **The README says what the watch now does with a notification:** the Wear OS app warns of the events of the battery service mode with a notification of its own and a soft, stronger or strongest vibration and no sound, and still raises nothing for any other alert; it was saying that the app has no notification or vibration of its own. In the eight languages. The test counts are the measured ones.

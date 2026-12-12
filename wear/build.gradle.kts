@@ -18,8 +18,8 @@ android {
         applicationId = "es.electrohobby3d.armor"
         minSdk = 30
         targetSdk = 36
-        versionCode = 5
-        versionName = "0.0.5"
+        versionCode = 6
+        versionName = "0.0.6"
     }
     buildFeatures { compose = true }
     compileOptions {
@@ -46,6 +46,7 @@ dependencies {
     implementation(project(":"))   // WatchProtocol, AlertInbox and WatchSession
     implementation(platform("androidx.compose:compose-bom:2026.09.00"))
     implementation("androidx.activity:activity-compose:1.13.0")
+    implementation("androidx.fragment:fragment:1.8.9")   // lint (InvalidFragmentVersionForActivityResult) wants fragment 1.3 or newer next to the permission request of MainActivity; an older one came in with the Data Layer library
     implementation("androidx.compose.ui:ui")
     implementation("androidx.wear.compose:compose-foundation:1.5.0")
     implementation("androidx.wear.compose:compose-material3:1.5.0")
