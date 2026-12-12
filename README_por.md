@@ -20,7 +20,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/License-GPL%203.0--or--later-blue.svg" alt="GPL 3.0 or later">
   <img src="https://img.shields.io/badge/Wear OS-Kotlin-7f52ff.svg" alt="Wear OS">
-  <img src="https://img.shields.io/badge/Tests-150%20passing-2ea44f.svg" alt="Tests">
+  <img src="https://img.shields.io/badge/Tests-151%20passing-2ea44f.svg" alt="Tests">
   <img src="https://img.shields.io/badge/Version-0.0.5-0f6cbd.svg" alt="Version">
   <img src="https://img.shields.io/badge/Maturity-scaffolding-FFB020.svg" alt="Maturity">
 </p>
@@ -39,7 +39,7 @@
 | Maturidade | Estrutura inicial |
 | Função | O cliente de relógio mínimo do A.R.M.O.R. (família: Clients, pai: ARMOR-ANDROID-CONTROL) |
 | Stack | Kotlin (núcleo JVM e a app Wear OS com Compose, Gradle), Swift (núcleo e a app do Apple Watch com SwiftUI); Python 3.11+ para as verificações |
-| Testes | 150 (78 em Python (`python -m unittest discover -s tests`) e 72 em Kotlin (`./gradlew test`)) |
+| Testes | 151 (79 em Python (`python -m unittest discover -s tests`) e 72 em Kotlin (`./gradlew test`)) |
 | Mensagens | O interruptor do relé, um alerta, a limpeza de um alerta e a confirmação de volta |
 | Corre em | Qualquer computador com JDK 21 (núcleo Kotlin) ou um Mac (núcleo Swift); um relógio Wear OS 3+ ou um Apple Watch emparelhado com o telemóvel (apps compiladas na CI, nunca executadas) |
 | Em hardware real | Nenhum ainda: só um gémeo simulado o executou; o teste num relógio real está pendente |
@@ -57,7 +57,7 @@ Cada linha é uma parte deste repositório e a luz diz até onde chega hoje. É 
 | Área | Estado | O que significa aqui |
 |---|---|---|
 | Software | 🟡 | Os núcleos Kotlin e Swift lêem e verificam cada mensagem e guardam os alertas em memória; a app Wear OS, a app do Apple Watch e os emissores das apps Android e iPhone estão escritos. |
-| Testes | 🟡 | 78 testes Python e os testes Kotlin executam os mesmos exemplos aceites e recusados do contrato; os testes Kotlin correm na CI. |
+| Testes | 🟡 | 79 testes Python e os testes Kotlin executam os mesmos exemplos aceites e recusados do contrato; os testes Kotlin correm na CI. |
 | Hardware | 🟠 | Nenhum relógio real nem emulador as executou; um gémeo simulado (`tools/watch_simulation.py`) executa toda a conversa em memória (evidência: simulador), e o teste num relógio real continua pendente. |
 | Documentação | 🟡 | Oito idiomas, as notas do protocolo e o contrato estão escritos e atualizados. |
 
@@ -68,6 +68,7 @@ Cada linha é uma parte deste repositório e a luz diz até onde chega hoje. É 
 * **Desligado por predefinição.** Nada chega ao relógio até a pessoa ativar a opção dos alertas do relógio na app do telemóvel; enquanto o telemóvel não o disser, o relógio descarta todo o alerta que receba.
 * **Quatro mensagens pequenas** (`relay`, `alert`, `alert_clear`, `alert_ack`) com limites e exemplos aceites e recusados em `docs/watch_alert_contract.json`; o telemóvel escreve os textos na língua da pessoa, por isso o relógio não tem nada para traduzir.
 * **Avisa dos eventos do modo de manutenção das baterias, com uma notificação própria, e de mais nada:** uma sessão aberta, fechada ou cancelada, uma pergunta do nó à espera de resposta, o tempo de uma sessão ultrapassado, um grupo que deixa de ler, uma ordem recusada e um corte na cadeia de um grupo chegam ao telemóvel como avisos normais (o seu id começa por `svc-`) e a app Wear OS levanta uma notificação por cada um, mesmo com o ecrã fechado e sem som: uma vibração suave para cada evento, mais forte para as perguntas e o tempo ultrapassado, a mais forte para um corte na cadeia, cada um no seu próprio canal; a permissão para notificar é pedida uma vez a partir do Wear OS 13. Um evento destes nunca oferece confirmar e nada volta ao telemóvel. Qualquer outro aviso só se mostra no ecrã enquanto a app está aberta e ao alcance (o que vibra no pulso por ele é o sistema a replicar a notificação do telemóvel); com a app fechada ou fora de alcance não se mostra nada, e um aviso que não chegou em direto não é guardado para depois. Testado em memória, nunca num relógio.
+* **A app do Apple Watch avisa dos mesmos eventos, com uma notificação própria (ainda por compilar: à espera de um Mac):** o núcleo Swift reconhece-os pelo `svc-` no início do seu identificador e a força de cada um pela gravidade; a app lança uma notificação local sem som e com um, dois ou três toques no pulso, e um evento do modo nunca oferece confirmar, diga o que disser a mensagem. Testado num computador; nada foi compilado nem usado num Apple Watch.
 
 ## 🧩 Papel no A.R.M.O.R.
 

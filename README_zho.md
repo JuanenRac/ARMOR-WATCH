@@ -20,7 +20,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/License-GPL%203.0--or--later-blue.svg" alt="GPL 3.0 or later">
   <img src="https://img.shields.io/badge/Wear OS-Kotlin-7f52ff.svg" alt="Wear OS">
-  <img src="https://img.shields.io/badge/Tests-150%20passing-2ea44f.svg" alt="Tests">
+  <img src="https://img.shields.io/badge/Tests-151%20passing-2ea44f.svg" alt="Tests">
   <img src="https://img.shields.io/badge/Version-0.0.5-0f6cbd.svg" alt="Version">
   <img src="https://img.shields.io/badge/Maturity-scaffolding-FFB020.svg" alt="Maturity">
 </p>
@@ -39,7 +39,7 @@
 | 成熟度 | 雏形 |
 | 角色 | A.R.M.O.R. 的极简手表客户端（家族：Clients，上级：ARMOR-ANDROID-CONTROL） |
 | 技术栈 | Kotlin（JVM 核心和使用 Compose 的 Wear OS 应用，Gradle），Swift（核心和使用 SwiftUI 的 Apple Watch 应用）；检查用 Python 3.11+ |
-| 测试 | 150 个（Python 中 78 个（`python -m unittest discover -s tests`）和 Kotlin 中 72 个（`./gradlew test`）） |
+| 测试 | 151 个（Python 中 79 个（`python -m unittest discover -s tests`）和 Kotlin 中 72 个（`./gradlew test`）） |
 | 消息 | 转发开关、一条警报、警报的清除以及回传的确认 |
 | 运行于 | 任何带 JDK 21 的电脑（Kotlin 核心）或 Mac（Swift 核心）；与手机配对的 Wear OS 3+ 手表或 Apple Watch（应用已在 CI 中构建，尚未运行） |
 | 真实硬件 | 尚无：只有模拟孪生体运行过；真实手表上的测试待进行 |
@@ -57,7 +57,7 @@
 | 领域 | 状态 | 在这里的含义 |
 |---|---|---|
 | 软件 | 🟡 | Kotlin 和 Swift 核心读取并检查每条消息，并把警报保存在内存中；Wear OS 应用、Apple Watch 应用以及 Android 和 iPhone 应用中的发送端已编写。 |
-| 测试 | 🟡 | 78 个 Python 测试和 Kotlin 测试运行契约中相同的被接受和被拒绝示例；Kotlin 测试在 CI 中运行。 |
+| 测试 | 🟡 | 79 个 Python 测试和 Kotlin 测试运行契约中相同的被接受和被拒绝示例；Kotlin 测试在 CI 中运行。 |
 | 硬件 | 🟠 | 没有真实手表或模拟器运行过它们；模拟孪生体（`tools/watch_simulation.py`）在内存中运行整个对话（证据：模拟器），真实手表上的测试仍待进行。 |
 | 文档 | 🟡 | 八种语言、协议说明和契约均已编写并保持最新。 |
 
@@ -68,6 +68,7 @@
 * **默认关闭。** 在手机应用中打开手表警报选项之前，手表什么也收不到；手机未允许时，手表会丢弃收到的所有警报。
 * **四条小消息**（`relay`、`alert`、`alert_clear`、`alert_ack`），限制及被接受和被拒绝的示例见 `docs/watch_alert_contract.json`；文本由手机按用户的语言写好，手表无需翻译。
 * **只用应用自己的通知提醒电池维护模式的事件，其他一概不提醒：** 会话的打开、关闭或取消、节点等待回答的提问、会话超时、停止读取的电池组、被拒绝的指令以及电池组链路中断，都会作为普通警报到达手机（其 id 以 `svc-` 开头），Wear OS 应用即使屏幕关闭也会为每条发出通知，且无声音：每个事件轻微震动，提问和超时更强，链路中断最强，各用自己的通道；通知权限在 Wear OS 13 及以后只询问一次。这类事件从不提供确认，也不会向手机回传任何内容。其他警报只在应用打开且可达时显示在屏幕上（手腕上为它震动的是系统对手机通知的镜像）；应用关闭或超出范围时不会显示任何内容，未能实时送达的警报也不会保留到以后。已在内存中测试，从未在手表上运行。
+* **Apple Watch 应用以自己的通知提醒同样的事件（尚未构建：等待 Mac）：** Swift 核心按标识开头的 `svc-` 识别这些事件，并按严重程度决定强度；应用发出无声的本地通知，手腕轻敲一次、两次或三次，且该模式的事件无论消息怎么写都不会要求确认。已在电脑上测试；尚未在 Apple Watch 上构建或佩戴。
 
 ## 🧩 在 A.R.M.O.R. 中的角色
 

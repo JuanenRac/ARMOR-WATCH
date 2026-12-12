@@ -20,7 +20,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/License-GPL%203.0--or--later-blue.svg" alt="GPL 3.0 or later">
   <img src="https://img.shields.io/badge/Wear OS-Kotlin-7f52ff.svg" alt="Wear OS">
-  <img src="https://img.shields.io/badge/Tests-150%20passing-2ea44f.svg" alt="Tests">
+  <img src="https://img.shields.io/badge/Tests-151%20passing-2ea44f.svg" alt="Tests">
   <img src="https://img.shields.io/badge/Version-0.0.5-0f6cbd.svg" alt="Version">
   <img src="https://img.shields.io/badge/Maturity-scaffolding-FFB020.svg" alt="Maturity">
 </p>
@@ -39,7 +39,7 @@
 | 成熟度 | 足場段階 |
 | 役割 | A.R.M.O.R. の最小ウォッチクライアント（ファミリー：Clients、親：ARMOR-ANDROID-CONTROL） |
 | スタック | Kotlin（JVM コアと Compose の Wear OS アプリ、Gradle）、Swift（コアと SwiftUI の Apple Watch アプリ）。検査は Python 3.11+ |
-| テスト | 150 件（Python に 78 件（`python -m unittest discover -s tests`）と Kotlin に 72 件（`./gradlew test`）） |
+| テスト | 151 件（Python に 79 件（`python -m unittest discover -s tests`）と Kotlin に 72 件（`./gradlew test`）） |
 | メッセージ | リレーのスイッチ、アラート、アラートの解除、返信の確認 |
 | 動作環境 | JDK 21 のある任意のコンピューター（Kotlin コア）または Mac（Swift コア）、スマートフォンとペアリングした Wear OS 3+ ウォッチまたは Apple Watch（アプリは CI でビルド済み、実行は未） |
 | 実機での動作 | まだなし：模擬ツインのみが実行しました。実機のウォッチでの試験は未実施です |
@@ -57,7 +57,7 @@
 | 領域 | 状態 | ここでの意味 |
 |---|---|---|
 | ソフトウェア | 🟡 | Kotlin と Swift のコアはすべてのメッセージを読み取って検査し、アラートをメモリ上に保持します。Wear OS アプリ、Apple Watch アプリ、Android と iPhone アプリの送信側は実装済みです。 |
-| テスト | 🟡 | Python テスト 78 件と Kotlin テストが、契約の同じ受理例・拒否例を実行します。Kotlin テストは CI で動きます。 |
+| テスト | 🟡 | Python テスト 79 件と Kotlin テストが、契約の同じ受理例・拒否例を実行します。Kotlin テストは CI で動きます。 |
 | ハードウェア | 🟠 | 実機のウォッチもエミュレーターも実行していません。模擬ツイン（`tools/watch_simulation.py`）が会話全体をメモリ上で実行します（証拠：シミュレーター）。実機のウォッチでの試験は未実施です。 |
 | ドキュメント | 🟡 | 8 言語、プロトコルの説明、契約が書かれ、最新です。 |
 
@@ -68,6 +68,7 @@
 * **既定ではオフです。** スマートフォンアプリでウォッチのアラート設定をオンにするまで、何もウォッチには届きません。スマートフォンが許可するまで、ウォッチは受信したアラートをすべて破棄します。
 * **4 つの小さなメッセージ**（`relay`、`alert`、`alert_clear`、`alert_ack`）。上限と受理例・拒否例は `docs/watch_alert_contract.json` にあります。テキストはスマートフォンが本人の言語で書くので、ウォッチに翻訳するものはありません。
 * **バッテリー保守モードの出来事は、アプリ自身の通知で知らせます。それ以外は知らせません。** セッションの開始・終了・取り消し、応答を待つノードからの質問、セッションの時間切れ、読み取りを止めたグループ、拒否された指示、グループのチェーンの断線は、通常の警報としてスマートフォンに届き（ID は `svc-` で始まります）、Wear OS アプリは画面が閉じていても音なしでそれぞれ通知を出します。出来事ごとに弱い振動、質問と時間切れには強い振動、チェーンの断線には最も強い振動で、それぞれ専用のチャンネルを使います。通知の権限は Wear OS 13 以降で一度だけ求めます。この種の出来事は確認を求めず、スマートフォンへは何も戻りません。その他の警報は、アプリが開いていて通信できる間だけ画面に表示されます（そのとき手首が振動するのは、システムがスマートフォンの通知をコピーしたものです）。アプリが閉じている、または圏外のときは何も表示されず、リアルタイムで届かなかった警報は後のために保存されません。メモリ上で試験済み、時計では未実行。
+* **Apple Watch アプリも同じ出来事を、専用の通知で知らせます（まだビルドしていません。Mac 待ち）：** Swift コアは ID の先頭の `svc-` で出来事を見分け、重大度で強さを決めます。アプリは音なしで、手首を 1 回、2 回、3 回たたくローカル通知を出し、このモードの出来事は、メッセージに何と書いてあっても確認を求めません。コンピューター上でテスト済みで、Apple Watch ではビルドも装着もしていません。
 
 ## 🧩 A.R.M.O.R. での役割
 
