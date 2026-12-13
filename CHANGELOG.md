@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **No workflow runs on a timer any more:** the scheduled triggers (and the notice sent to the central dashboard, where there was one) are removed, so GitHub Actions only works on the software of this repository when it changes or when a person starts it.
+
 ## [0.0.6] - Notices of the battery service mode on both watches and update from the phone
 
 - **The release build of the Wear OS app passes its lint check again:** the app now names the fragment library (1.8.9) itself, so the permission request for notices in `MainActivity` no longer meets an older version brought in by the Data Layer library, which made `lintVitalRelease` stop the build.
