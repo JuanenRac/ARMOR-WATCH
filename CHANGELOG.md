@@ -4,6 +4,7 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- The generated README files (eight languages) are regenerated from the current sources, so the figures they state (test counts and the like) match the repository again.
 - **A confirmation from the watch needs the phone unlocked:** while the phone is locked and the person asked for the unlock before an alarm is confirmed (on by default in the Android and iPhone apps), the phone takes no `alert_ack` and the alarm stays open to be confirmed on the phone. The contract does not change. The simulated phone has the rule (locked, with the switch on or off) with two new scenarios in Kotlin and their Python twins, and the notes of the protocol say so. This replaces the known limit noted before.
 - **The warnings of the battery service mode can name the make of the battery:** the phones (Android and iPhone) now write the group as `node/group (Make)` inside the text of the alert when the server says the make; the watch shows the text as it is, so its contract and its code do not change. The notes of the protocol say so and a test keeps the limit of the text.
 
