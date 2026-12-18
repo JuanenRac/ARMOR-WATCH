@@ -6,6 +6,7 @@
 """The events of the battery service mode: the id prefix, the strengths and the words of the notifications agree between the Kotlin code, the protocol notes and the eight languages."""
 from __future__ import annotations
 
+import json
 import pathlib
 import re
 import unittest
@@ -40,6 +41,12 @@ class ServiceNoticeAgrees(unittest.TestCase):
         pattern = re.compile(r"^[A-Za-z0-9_-]{1,64}$")
         for sample in ("svc-q-c3c3c3c312345678", "svc-open-c3c3c3c312345678", "svc-cut-n41", "svc-err-" + "o" * 40):
             self.assertRegex(sample, pattern)
+        # the make of the battery travels inside the text of the alert, which the watch shows as it is: the notes say so and the limit of the text still holds
+        notes = (ROOT / "docs" / "PROTOCOL.md").read_text(encoding="utf-8")
+        self.assertIn("`node/group (Make)`", notes)
+        contract = json.loads((ROOT / "docs" / "watch_alert_contract.json").read_text(encoding="utf-8"))
+        text = "Grupo solar-1/battery-1 (Turbo Energy): hay una serie nueva. Léela con el QR para darla de alta."
+        self.assertLessEqual(len(text), contract["limits"]["textMax"])
 
     def test_the_vibration_grows_with_the_strength(self):
         source = NOTICE.read_text(encoding="utf-8")
