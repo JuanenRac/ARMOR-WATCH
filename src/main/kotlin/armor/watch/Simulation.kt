@@ -120,7 +120,13 @@ class SimulatedPhoneRelay(
     /** The alarms the phone acknowledged because the watch asked. */
     val acknowledgedForWatch = mutableListOf<String>()
 
-    /** What the phone did not act on, with the reason (path, shape, unknown, expired, server). */
+    /** True while the phone is locked. */
+    var locked: Boolean = false
+
+    /** The option "confirm alarms only with the phone unlocked" of the phone apps. On by default. */
+    var unlockRequired: Boolean = true
+
+    /** What the phone did not act on, with the reason (path, shape, unknown, expired, locked, server). */
     val refusals = mutableListOf<String>()
 
     fun setOption(on: Boolean) {
@@ -162,6 +168,8 @@ class SimulatedPhoneRelay(
             sent.remove(ack.alertId)
             return refuse("expired")
         }
+        // the person asked for the phone to be unlocked before an alarm is confirmed (the default of both phone apps): a locked phone acknowledges nothing and keeps the alert, the alarm stays open
+        if (unlockRequired && locked) return refuse("locked")
         sent.remove(ack.alertId) // one confirmation only: a repeat finds nothing
         if (!server.acknowledge(entry.alarmId)) return refuse("server")
         acknowledgedForWatch += entry.alarmId

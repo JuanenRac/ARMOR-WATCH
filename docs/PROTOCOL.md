@@ -45,6 +45,7 @@ When a battery module of a group is taken away, replaced, added or moved, the ph
 
 * Sends only when the option is on, and never sends the alarm of a duress PIN.
 * Checks the `alert_ack` against the alarm and carries it out with its own session; an identifier it does not know is ignored.
+* Takes no `alert_ack` while the phone is locked when the person asked for the phone to be unlocked before an alarm is confirmed (the option of the phone apps, on by default): the alarm stays open and the person confirms it on the phone. The watch cannot tell, and the contract does not change.
 * Sends `alert_clear` when the alarm is confirmed somewhere else.
 
 ## The APK of the Wear OS app: how it is built and signed
@@ -75,11 +76,11 @@ The conversation of the watch end is written without Android and tried against a
 `src/main/kotlin/armor/watch/Simulation.kt` (and its Python twin, `tools/watch_simulation.py`) put a phone, a watch, the link between them and a server in memory (evidence: simulator):
 
 * `SimulatedChannel` stands for the Data Layer and for WatchConnectivity, with faults on purpose: out of range (the sender is told), a message lost on the way (the sender is not told), a duplicate, and a burst held up and let go in the wrong order.
-* `SimulatedPhoneRelay` is the sending side of the two phone apps: the switch, the alerts (severity, texts cut to the limits, time to live), the clear, and the rule that a confirmation is acted on only for an alert the phone sent, once, before it expires, and only while the option is on.
+* `SimulatedPhoneRelay` is the sending side of the two phone apps: the switch, the alerts (severity, texts cut to the limits, time to live), the clear, and the rule that a confirmation is acted on only for an alert the phone sent, once, before it expires, only while the option is on, and, while the phone is locked, only if the person did not ask for the unlock.
 * `SimulatedAlarmServer` is the part of ARMOR-SERVER that the confirmation reaches: an alarm is acknowledged once, or refused (unknown alarm, server down).
 * `SimulatedPair` wires them on a clock that only the test moves; `restartWatch()` makes a watch that starts again with nothing in memory.
 
-`SimulatedPairTest` (Kotlin, 14 scenarios) and `tests/test_watch_simulation.py` (the same scenarios in Python, with every message that crosses the link checked against the contract) run them; a test makes sure each Kotlin scenario has its Python twin. `python tools/watch_simulation.py` prints `WATCH_SIMULATION=PASS` after one alarm goes from the phone to the watch and back to the server.
+`SimulatedPairTest` (Kotlin, 16 scenarios) and `tests/test_watch_simulation.py` (the same scenarios in Python, with every message that crosses the link checked against the contract) run them; a test makes sure each Kotlin scenario has its Python twin. `python tools/watch_simulation.py` prints `WATCH_SIMULATION=PASS` after one alarm goes from the phone to the watch and back to the server.
 
 Still to be proved on real hardware: the Data Layer and WatchConnectivity themselves (delivery, latency and what a real watch out of range does), the pairing of a real watch with a real phone, the notification of the system, and the screens on a watch or an emulator. The exact test: pair a watch with a phone running the app, switch the option on, raise an alarm on the server, and check that the alert shows, that the tap acknowledges the alarm once, and that walking out of range makes the button wait.
 
