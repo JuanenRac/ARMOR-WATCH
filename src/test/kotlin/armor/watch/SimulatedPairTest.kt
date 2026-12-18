@@ -169,6 +169,32 @@ class SimulatedPairTest {
     }
 
     @Test
+    fun aLockedPhoneTakesNoConfirmationFromTheWatchAndKeepsTheAlarmOpen() {
+        pair.phone.setOption(true)
+        raise("al-1")
+        pair.phone.locked = true
+        assertEquals(ConfirmResult.SENT, pair.watch.confirm("al-1"))
+        assertEquals(listOf("locked"), pair.phone.refusals)
+        assertTrue(pair.phone.acknowledgedForWatch.isEmpty())
+        assertTrue(pair.server.isOpen("al-1"))
+        // once the phone is unlocked the same alert is still the one the phone sent, and a confirmation is acted on once
+        pair.phone.locked = false
+        assertTrue(pair.phone.onWatchMessage(WatchProtocol.PATH_TO_PHONE, WatchProtocol.encode(AlertAck("al-1"))))
+        assertEquals(listOf("al-1"), pair.server.acknowledged)
+    }
+
+    @Test
+    fun aPhoneWhoseUnlockSwitchIsOffTakesTheConfirmationWhileLocked() {
+        pair.phone.setOption(true)
+        pair.phone.unlockRequired = false
+        raise("al-1")
+        pair.phone.locked = true
+        assertEquals(ConfirmResult.SENT, pair.watch.confirm("al-1"))
+        assertTrue(pair.phone.refusals.isEmpty())
+        assertEquals(listOf("al-1"), pair.server.acknowledged)
+    }
+
+    @Test
     fun theWatchIgnoresWhatTheContractForbidsEvenWhenThePhoneSendsIt() {
         pair.phone.setOption(true)
         assertTrue(pair.toWatch.send(WatchProtocol.PATH_TO_WATCH, """{"type":"alert","protocolVersion":1,"alertId":"a b","severity":"info","title":"t","text":"x","needsAck":false,"ttlSeconds":60}"""))

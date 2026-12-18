@@ -165,6 +165,8 @@ class Phone:
         self.sent: dict[str, tuple[str, int]] = {}
         self.acknowledged_for_watch: list[str] = []
         self.refusals: list[str] = []
+        self.locked = False  # the phone is locked
+        self.unlock_required = True  # the option "confirm alarms only with the phone unlocked" of the phone apps (on by default)
 
     def set_option(self, on: bool) -> None:
         self.option_on = on
@@ -198,12 +200,17 @@ class Phone:
             return self._refuse("shape")
         if not wc.validate(message, CONTRACT) or message.get("type") != "alert_ack":
             return self._refuse("shape")
-        entry = self.sent.pop(message["alertId"], None)
+        entry = self.sent.get(message["alertId"])
         if entry is None:
             return self._refuse("unknown")
         alarm_id, expires = entry
         if expires <= self.clock():
+            del self.sent[message["alertId"]]
             return self._refuse("expired")
+        # a locked phone acknowledges nothing when the person asked for the unlock, and keeps the alert: the alarm stays open
+        if self.unlock_required and self.locked:
+            return self._refuse("locked")
+        del self.sent[message["alertId"]]  # one confirmation only: a repeat finds nothing
         if not self.server.acknowledge(alarm_id):
             return self._refuse("server")
         self.acknowledged_for_watch.append(alarm_id)

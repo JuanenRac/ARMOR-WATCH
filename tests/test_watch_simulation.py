@@ -149,6 +149,28 @@ class Scenarios(unittest.TestCase):
         self.assertEqual(self.pair.phone.acknowledged_for_watch, [])
         self.assertIn("al-1", self.pair.server.open)
 
+    def test_a_locked_phone_takes_no_confirmation_from_the_watch_and_keeps_the_alarm_open(self):
+        self.pair.phone.set_option(True)
+        self.pair.raise_alarm("al-1")
+        self.pair.phone.locked = True
+        self.assertEqual(self.pair.watch.confirm("al-1"), "SENT")
+        self.assertEqual(self.pair.phone.refusals, ["locked"])
+        self.assertEqual(self.pair.phone.acknowledged_for_watch, [])
+        self.assertIn("al-1", self.pair.server.open)
+        # once the phone is unlocked the same alert is still the one the phone sent, and a confirmation is acted on once
+        self.pair.phone.locked = False
+        self.assertTrue(self.pair.phone.on_watch_message(sim.PATH_TO_PHONE, ack("al-1")))
+        self.assertEqual(self.pair.server.acknowledged, ["al-1"])
+
+    def test_a_phone_whose_unlock_switch_is_off_takes_the_confirmation_while_locked(self):
+        self.pair.phone.set_option(True)
+        self.pair.phone.unlock_required = False
+        self.pair.raise_alarm("al-1")
+        self.pair.phone.locked = True
+        self.assertEqual(self.pair.watch.confirm("al-1"), "SENT")
+        self.assertEqual(self.pair.phone.refusals, [])
+        self.assertEqual(self.pair.server.acknowledged, ["al-1"])
+
     def test_the_watch_ignores_what_the_contract_forbids_even_when_the_phone_sends_it(self):
         self.pair.phone.set_option(True)
         base = {"type": "alert", "protocolVersion": 1, "alertId": "a", "severity": "info", "title": "t", "text": "x", "needsAck": False, "ttlSeconds": 60}
