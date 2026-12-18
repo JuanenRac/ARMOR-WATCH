@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **The warnings of the battery service mode can name the make of the battery:** the phones (Android and iPhone) now write the group as `node/group (Make)` inside the text of the alert when the server says the make; the watch shows the text as it is, so its contract and its code do not change. The notes of the protocol say so and a test keeps the limit of the text.
+
 - **No workflow runs on a timer any more:** the scheduled triggers (and the notice sent to the central dashboard, where there was one) are removed, so GitHub Actions only works on the software of this repository when it changes or when a person starts it.
 
 ## [0.0.6] - Notices of the battery service mode on both watches and update from the phone
