@@ -1,6 +1,6 @@
 # =============================================================================
 # ARMOR-WATCH - tests/test_watch_service_notice.py
-# Copyright (C) 2026 JuanenRac (Electro Hobby 3D)
+# Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 # GPL-3.0-or-later - see LICENSE
 # =============================================================================
 """The events of the battery service mode: the id prefix, the strengths and the words of the notifications agree between the Kotlin code, the protocol notes and the eight languages."""

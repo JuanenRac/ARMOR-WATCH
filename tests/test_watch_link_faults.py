@@ -1,6 +1,6 @@
 # =============================================================================
 # ARMOR-WATCH - tests/test_watch_link_faults.py
-# Copyright (C) 2026 JuanenRac (Electro Hobby 3D)
+# Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 # GPL-3.0-or-later - see LICENSE
 # =============================================================================
 """More faults on the link between the phone and the watch (evidence: simulator): boundaries of the time to live, replays, wrong paths, odd texts and a seeded random run

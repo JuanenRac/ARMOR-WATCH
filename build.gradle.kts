@@ -1,6 +1,6 @@
 // =============================================================================
 // ARMOR-WATCH - build.gradle.kts
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D)
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 // GPL-3.0-or-later - see LICENSE
 // =============================================================================
 // The Kotlin core of the watch client: the messages between the phone and the watch and the inbox of alerts. It has no Android in it, so its
