@@ -1,6 +1,6 @@
 // =============================================================================
 // ARMOR-WATCH - src/test/kotlin/armor/watch/AlertInboxTest.kt
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D)
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 // GPL-3.0-or-later - see LICENSE
 // =============================================================================
 package armor.watch

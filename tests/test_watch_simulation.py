@@ -1,6 +1,6 @@
 # =============================================================================
 # ARMOR-WATCH - tests/test_watch_simulation.py
-# Copyright (C) 2026 JuanenRac (Electro Hobby 3D)
+# Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 # GPL-3.0-or-later - see LICENSE
 # =============================================================================
 """The phone, the watch, the link and the server in memory (evidence: simulator): the scenarios of the Kotlin twin, run in Python against the contract."""

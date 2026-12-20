@@ -1,6 +1,6 @@
 // swift-tools-version:5.9
 // ARMOR-WATCH - watchos/Package.swift
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D)
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 // GPL-3.0-or-later - see LICENSE
 //
 // The Swift core of the Apple Watch app: the same messages, inbox and session as the Kotlin core of the root project, written from the same contract (docs/watch_alert_contract.json), with no

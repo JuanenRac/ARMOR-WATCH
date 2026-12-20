@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # =============================================================================
 # ARMOR-WATCH - tools/watch_contract.py
-# Copyright (C) 2026 JuanenRac (Electro Hobby 3D)
+# Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 # GPL-3.0-or-later - see LICENSE
 # =============================================================================
 """The messages between the phone and the watch, checked in Python against docs/watch_alert_contract.json.
