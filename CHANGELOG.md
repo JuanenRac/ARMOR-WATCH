@@ -11,6 +11,7 @@ All notable changes to this project are documented here.
 
 ### Changed
 
+- The test counts in the eight README files are updated to the current ones (118 Kotlin tests, 199 in all).
 - The name and e-mail of the author are now in the file headers and at the start of the README.
 - The build now measures the coverage of the tests of the Kotlin core (JaCoCo): the totals are printed in the log of the build and a report per file is written to `build/reports/jacoco/test`. No floor is set yet.
 

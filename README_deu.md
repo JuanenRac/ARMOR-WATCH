@@ -26,7 +26,7 @@ GPL-3.0-or-later - see LICENSE
 <p align="center">
   <img src="https://img.shields.io/badge/License-GPL%203.0--or--later-blue.svg" alt="GPL 3.0 oder neuer">
   <img src="https://img.shields.io/badge/Wear OS-Kotlin-7f52ff.svg" alt="Wear OS">
-  <img src="https://img.shields.io/badge/Tests-155%20passing-2ea44f.svg" alt="Tests">
+  <img src="https://img.shields.io/badge/Tests-199%20passing-2ea44f.svg" alt="Tests">
   <img src="https://img.shields.io/badge/Version-0.0.6-0f6cbd.svg" alt="Version">
   <img src="https://img.shields.io/badge/Maturity-scaffolding-FFB020.svg" alt="Reifegrad">
 </p>
@@ -45,7 +45,7 @@ GPL-3.0-or-later - see LICENSE
 | Reifegrad | Gerüst |
 | Rolle | Der minimale Uhren-Client von A.R.M.O.R. (Familie: Clients, Eltern: ARMOR-ANDROID-CONTROL) |
 | Stack | Kotlin (JVM-Kern und die Wear-OS-App mit Compose, Gradle), Swift (Kern und die Apple-Watch-App mit SwiftUI); Python 3.11+ für die Prüfungen |
-| Tests | 155 (81 in Python (`python -m unittest discover -s tests`) und 74 in Kotlin (`./gradlew test`)) |
+| Tests | 199 (81 in Python (`python -m unittest discover -s tests`) und 118 in Kotlin (`./gradlew test`)) |
 | Nachrichten | Der Schalter des Relays, ein Alarm, das Löschen eines Alarms und die Bestätigung zurück |
 | Läuft auf | Jedem Computer mit JDK 21 (Kotlin-Kern) oder einem Mac (Swift-Kern); einer Wear-OS-3+-Uhr oder einer Apple Watch, gekoppelt mit dem Telefon (Apps in CI gebaut, nie ausgeführt) |
 | Auf echter Hardware | Noch nicht: nur ein simulierter Zwilling hat es ausgeführt; die Prüfung auf einer echten Uhr steht aus |
