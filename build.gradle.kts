@@ -14,7 +14,7 @@ plugins {
 }
 
 group = "armor.watch"
-version = "0.0.6"
+version = "0.0.7"
 
 dependencies {
     // Android has org.json built in, so the Wear OS app must not bring a second copy: the core only needs it to compile, and its tests bring the real library.

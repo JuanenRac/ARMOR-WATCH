@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.0.7] - Gap tests of the watch core, the author header on every code file and the standard build-test launchers
+
 ### Added
 
 - **Second round of gap tests of the watch core (11 new):** the Kotlin tests now also try who the session listens to (not bound, bound, another phone trying to free it, a sender with other letter case or empty), what the watch does with every kind of message accepted or not (including the solar view and the acknowledgement, which raise nothing), the exact prefix of the events of the battery service mode, a notification number that is never negative even for the smallest hash, the solar view of the session while off, expired and switched off, messages on other paths while on, a final or leading line break in a message or an offer, and the order of the keys of a message.
