@@ -1,6 +1,6 @@
 // =============================================================================
 // ARMOR-WATCH - wear/build.gradle.kts
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D)
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 // GPL-3.0-or-later - see LICENSE
 // =============================================================================
 // The Wear OS app: the screen that draws what WatchSession says (Compose for Wear OS) and the service that carries the messages of the Data Layer to it. Built only when the build is

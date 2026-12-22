@@ -1,3 +1,8 @@
+// =============================================================================
+// ARMOR-WATCH - src/test/kotlin/armor/watch/AppUpdateTest.kt
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+// GPL-3.0-or-later - see LICENSE
+// =============================================================================
 package armor.watch
 
 import org.json.JSONObject
