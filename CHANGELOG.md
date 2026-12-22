@@ -7,6 +7,7 @@ All notable changes to this project are documented here.
 ### Changed
 
 - The name and e-mail of the author are now in the file headers and at the start of the README.
+- The build now measures the coverage of the tests of the Kotlin core (JaCoCo): the totals are printed in the log of the build and a report per file is written to `build/reports/jacoco/test`. No floor is set yet.
 
 - The generated README files (eight languages) are regenerated from the current sources, so the figures they state (test counts and the like) match the repository again.
 - **A confirmation from the watch needs the phone unlocked:** while the phone is locked and the person asked for the unlock before an alarm is confirmed (on by default in the Android and iPhone apps), the phone takes no `alert_ack` and the alarm stays open to be confirmed on the phone. The contract does not change. The simulated phone has the rule (locked, with the switch on or off) with two new scenarios in Kotlin and their Python twins, and the notes of the protocol say so. This replaces the known limit noted before.
