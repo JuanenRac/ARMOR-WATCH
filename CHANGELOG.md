@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Added
+
+- The standard `build-test` launchers (`build-test.sh` and `build-test.bat`) are added, as in the other A.R.M.O.R. projects; they run the shared non-mutating workflow and leave the version, manifest and CHANGELOG unchanged.
+
 ### Changed
 
 - The name and e-mail of the author are now in the file headers and at the start of the README.
