@@ -26,7 +26,7 @@ GPL-3.0-or-later - see LICENSE
 <p align="center">
   <img src="https://img.shields.io/badge/License-GPL%203.0--or--later-blue.svg" alt="GPL 3.0 o posterior">
   <img src="https://img.shields.io/badge/Wear OS-Kotlin-7f52ff.svg" alt="Wear OS">
-  <img src="https://img.shields.io/badge/Tests-199%20passing-2ea44f.svg" alt="Pruebas">
+  <img src="https://img.shields.io/badge/Tests-210%20passing-2ea44f.svg" alt="Pruebas">
   <img src="https://img.shields.io/badge/Version-0.0.6-0f6cbd.svg" alt="Versión">
   <img src="https://img.shields.io/badge/Maturity-scaffolding-FFB020.svg" alt="Madurez">
 </p>
@@ -45,7 +45,7 @@ GPL-3.0-or-later - see LICENSE
 | Madurez | Andamiaje |
 | Rol | El cliente de reloj mínimo de A.R.M.O.R. (familia: Clients, padre: ARMOR-ANDROID-CONTROL) |
 | Stack | Kotlin (núcleo JVM y la app de Wear OS con Compose, Gradle), Swift (núcleo y la app del Apple Watch con SwiftUI); Python 3.11+ para las comprobaciones |
-| Pruebas | 199 (81 en Python (`python -m unittest discover -s tests`) y 118 en Kotlin (`./gradlew test`)) |
+| Pruebas | 210 (81 en Python (`python -m unittest discover -s tests`) y 129 en Kotlin (`./gradlew test`)) |
 | Mensajes | El interruptor del relé, una alerta, el borrado de una alerta y la confirmación de vuelta |
 | Funciona en | Cualquier ordenador con JDK 21 (núcleo Kotlin) o un Mac (núcleo Swift); un reloj Wear OS 3+ o un Apple Watch emparejado con el móvil (apps compiladas en CI, nunca ejecutadas) |
 | En hardware real | Ninguno todavía: solo lo ha ejecutado un gemelo simulado; la prueba en un reloj real está pendiente |
