@@ -6,6 +6,7 @@ All notable changes to this project are documented here.
 
 ### Added
 
+- **Tests of the exact limits of the watch core (44 new):** the Kotlin tests now try both sides of every limit of the messages (length of the raw text, of the id, of the title and of the text, the time to live, whole numbers that are not whole or not of `Int` range, flags that are not real booleans, case of the type and of the severity, missing fields), the edges of the inbox (limit of alerts with only critical ones, expired alerts not counting, an alert sent again, the switch said twice, the solar view and its time) and of the update from the phone (limits of the offer, the room judged to the byte, files of the size of the buffer, tiny pieces, one byte short or long, a flipped bit, a stream that never ends, a target that cannot be written, the certificate of the installer).
 - The standard `build-test` launchers (`build-test.sh` and `build-test.bat`) are added, as in the other A.R.M.O.R. projects; they run the shared non-mutating workflow and leave the version, manifest and CHANGELOG unchanged.
 
 ### Changed
