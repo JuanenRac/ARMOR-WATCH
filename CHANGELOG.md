@@ -14,6 +14,7 @@ All notable changes to this project are documented here.
 
 - **The code files carry the header of authorship:** the name of the repository and the path of the file, the author with the mail and the licence, in the comment style of each language (comments only, no change of behaviour).
 
+- The READMEs state the current number of tests (225: 96 in Python and 129 in Kotlin).
 - The test counts in the eight README files are updated to the current ones (129 Kotlin tests, 210 in all).
 - The name and e-mail of the author are now in the file headers and at the start of the README.
 - The build now measures the coverage of the tests of the Kotlin core (JaCoCo): the totals are printed in the log of the build and a report per file is written to `build/reports/jacoco/test`. No floor is set yet.
