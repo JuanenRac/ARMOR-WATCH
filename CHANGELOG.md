@@ -4,11 +4,24 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.0.7] - Gap tests of the watch core, the author header on every code file and the standard build-test launchers
+
+### Added
+
+- **Second round of gap tests of the watch core (11 new):** the Kotlin tests now also try who the session listens to (not bound, bound, another phone trying to free it, a sender with other letter case or empty), what the watch does with every kind of message accepted or not (including the solar view and the acknowledgement, which raise nothing), the exact prefix of the events of the battery service mode, a notification number that is never negative even for the smallest hash, the solar view of the session while off, expired and switched off, messages on other paths while on, a final or leading line break in a message or an offer, and the order of the keys of a message.
+- **Tests of the exact limits of the watch core (44 new):** the Kotlin tests now try both sides of every limit of the messages (length of the raw text, of the id, of the title and of the text, the time to live, whole numbers that are not whole or not of `Int` range, flags that are not real booleans, case of the type and of the severity, missing fields), the edges of the inbox (limit of alerts with only critical ones, expired alerts not counting, an alert sent again, the switch said twice, the solar view and its time) and of the update from the phone (limits of the offer, the room judged to the byte, files of the size of the buffer, tiny pieces, one byte short or long, a flipped bit, a stream that never ends, a target that cannot be written, the certificate of the installer).
+- The standard `build-test` launchers (`build-test.sh` and `build-test.bat`) are added, as in the other A.R.M.O.R. projects; they run the shared non-mutating workflow and leave the version, manifest and CHANGELOG unchanged.
+
 ### Changed
 
 - **The workflows that fetch other repositories try a failed clone again:** up to three attempts with a short wait, so a network hiccup no longer turns the run red.
 
+- **The code files carry the header of authorship:** the name of the repository and the path of the file, the author with the mail and the licence, in the comment style of each language (comments only, no change of behaviour).
+
+- The READMEs state the current number of tests (225: 96 in Python and 129 in Kotlin).
+- The test counts in the eight README files are updated to the current ones (129 Kotlin tests, 210 in all).
 - The name and e-mail of the author are now in the file headers and at the start of the README.
+- The build now measures the coverage of the tests of the Kotlin core (JaCoCo): the totals are printed in the log of the build and a report per file is written to `build/reports/jacoco/test`. No floor is set yet.
 
 - The generated README files (eight languages) are regenerated from the current sources, so the figures they state (test counts and the like) match the repository again.
 - **A confirmation from the watch needs the phone unlocked:** while the phone is locked and the person asked for the unlock before an alarm is confirmed (on by default in the Android and iPhone apps), the phone takes no `alert_ack` and the alarm stays open to be confirmed on the phone. The contract does not change. The simulated phone has the rule (locked, with the switch on or off) with two new scenarios in Kotlin and their Python twins, and the notes of the protocol say so. This replaces the known limit noted before.
