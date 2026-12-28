@@ -26,14 +26,14 @@ GPL-3.0-or-later - see LICENSE
 <p align="center">
   <img src="https://img.shields.io/badge/License-GPL%203.0--or--later-blue.svg" alt="GPL 3.0 or later">
   <img src="https://img.shields.io/badge/Wear OS-Kotlin-7f52ff.svg" alt="Wear OS">
-  <img src="https://img.shields.io/badge/Tests-225%20passing-2ea44f.svg" alt="Tests">
+  <img src="https://img.shields.io/badge/Tests-210%20passing-2ea44f.svg" alt="Tests">
   <img src="https://img.shields.io/badge/Version-0.0.7-0f6cbd.svg" alt="Version">
   <img src="https://img.shields.io/badge/Maturity-scaffolding-FFB020.svg" alt="Maturity">
 </p>
 
 ---
 
-**诚实性检查 - 今天真正能运行的部分：** 消息契约、Kotlin 和 Swift 核心以及手表会话已在电脑上测试，Wear OS 应用、Apple Watch 应用以及 Android 和 iPhone 应用的发送端在 CI 中构建并通过测试；**尚未在真实手表或模拟器上运行（只有手机、链路和手表的模拟孪生体运行过），构建在 iPhone 工程内的 Apple Watch 应用也从未与真实 iPhone 配对。**
+**诚实性检查 - 今天真正能运行的部分：** 消息约定、Kotlin 和 Swift 核心以及手表会话在电脑上测试，Wear OS 应用、Apple Watch 应用以及 Android 和 iPhone 应用的发送端在 CI 中构建并通过测试；**Wear OS 应用已在真实手表上试过；在 iPhone 项目内构建的 Apple Watch 应用尚未在 Apple Watch 上运行，也未与真实 iPhone 配对。**
 
 ---
 
@@ -45,10 +45,10 @@ GPL-3.0-or-later - see LICENSE
 | 成熟度 | 雏形 |
 | 角色 | A.R.M.O.R. 的极简手表客户端（家族：Clients，上级：ARMOR-ANDROID-CONTROL） |
 | 技术栈 | Kotlin（JVM 核心和使用 Compose 的 Wear OS 应用，Gradle），Swift（核心和使用 SwiftUI 的 Apple Watch 应用）；检查用 Python 3.11+ |
-| 测试 | 225 个（Python 中 96 个（`python -m unittest discover -s tests`）和 Kotlin 中 129 个（`./gradlew test`）） |
+| 测试 | 210 个（Python 中 96 个（`python -m unittest discover -s tests`）和 Kotlin 中 129 个（`./gradlew test`）） |
 | 消息 | 转发开关、一条警报、警报的清除以及回传的确认 |
-| 运行于 | 任何带 JDK 21 的电脑（Kotlin 核心）或 Mac（Swift 核心）；与手机配对的 Wear OS 3+ 手表或 Apple Watch（应用已在 CI 中构建，尚未运行） |
-| 真实硬件 | 尚无：只有模拟孪生体运行过；真实手表上的测试待进行 |
+| 运行于 | 任何装有 JDK 21 的电脑（Kotlin 核心）或 Mac（Swift 核心）；Wear OS 3+ 手表或与手机配对的 Apple Watch（应用在 CI 中构建；Wear OS 版已在手表上试过） |
+| 真实硬件 | Wear OS 应用已在真实手表上试过；Apple Watch 应用尚未 |
 | 模拟与 APK | 模拟孪生体（`tools/watch_simulation.py`）在内存中连接手机、带故障的链路和手表；Wear OS 应用（`wear/`）和 Apple Watch 应用（`watchos/`）在同一个仓库中，Wear OS 的发布 APK 在 GitHub 之外签名，命名为 `ARMOR-WATCH-release.apk` |
 | 许可证 | GPL-3.0-or-later |
 
@@ -64,7 +64,7 @@ GPL-3.0-or-later - see LICENSE
 |---|---|---|
 | 软件 | 🟡 | Kotlin 和 Swift 核心读取并检查每条消息，并把警报保存在内存中；Wear OS 应用、Apple Watch 应用以及 Android 和 iPhone 应用中的发送端已编写。 |
 | 测试 | 🟡 | 96 个 Python 测试和 Kotlin 测试运行契约中相同的被接受和被拒绝示例；Kotlin 测试在 CI 中运行。 |
-| 硬件 | 🟠 | 没有真实手表或模拟器运行过它们；模拟孪生体（`tools/watch_simulation.py`）在内存中运行整个对话（证据：模拟器），真实手表上的测试仍待进行。 |
+| 硬件 | 🟠 | Wear OS 应用已在真实手表上运行；另一个应用尚未在任何 Apple Watch 上运行。模拟孪生体（`tools/watch_simulation.py`）还可在内存中运行整个对话。 |
 | 文档 | 🟡 | 八种语言、协议说明和契约均已编写并保持最新。 |
 
 ## 🎯 概述
@@ -189,7 +189,7 @@ ARMOR-WATCH/
 
 **当前已知限制**
 
-* Wear OS 应用（`wear/`，用 `-ParmorWear` 构建）、Apple Watch 应用（`watchos/`，只在 Mac 上构建）以及 ARMOR-ANDROID-CONTROL 和 ARMOR-IOS-CONTROL 的发送端（默认关闭）在 CI 中构建并通过单元测试，但尚未在真实手表、模拟器或仿真器上运行。
+* Wear OS 应用（`wear/`，使用 `-ParmorWear` 构建）、Apple Watch 应用（`watchos/`，仅在 Mac 上构建）以及 ARMOR-ANDROID-CONTROL 和 ARMOR-IOS-CONTROL 中的发送端（默认关闭）在 CI 中构建并通过测试；只有 Wear OS 应用在真实手表上运行过。
 * Apple Watch 应用已构建在 iPhone 工程内（嵌入 ARMOR-IOS-CONTROL，并在 CI 中针对模拟器构建），但两者的配对尚待在真实设备上试验；iPhone 不能与 Wear OS 手表配对，Android 手机也不能与 Apple Watch 配对。
 * 契约保存在这里；Kotlin 核心、Swift 核心和手机应用运行相同的示例。
 
@@ -211,7 +211,7 @@ README 和文本提供英语、西班牙语、法语、意大利语、德语、�
 * **[ARMOR-NODE-ELECTRICAL](https://github.com/JuanenRac/ARMOR-NODE-ELECTRICAL)** - 电气节点：电表、电网读数的消息和切换规则
 * **[ARMOR-NODE-ALARM](https://github.com/JuanenRac/ARMOR-NODE-ALARM)** - 报警节点与面板：防区、布防、延时、警笛和 PIN，可配合服务器也可独立使用
 * **[ARMOR-NODE-HMI](https://github.com/JuanenRac/ARMOR-NODE-HMI)** - 触摸面板：壁挂屏幕上的系统状态、布防与确认，以及语音助手的所在
-* **[ARMOR-NODE-SOLAR-HMI](https://github.com/JuanenRac/ARMOR-NODE-SOLAR-HMI)** - 太阳能触摸屏：按 ARMOR-SERVER 掌握的情况显示电池和逆变器（可在真实电路板上运行；网络更新尚未在板上试过）
+* **[ARMOR-NODE-SOLAR-HMI](https://github.com/JuanenRac/ARMOR-NODE-SOLAR-HMI)** - 太阳能触摸屏：按 ARMOR-SERVER 掌握的情况显示电池和逆变器（可在真实电路板上运行）
 * **[ARMOR-NETWORK](https://github.com/JuanenRac/ARMOR-NETWORK)** - 本地网络：其设备、互联网以及变化
 * **[ARMOR-SERVER](https://github.com/JuanenRac/ARMOR-SERVER)** - 中央协调器：遥测、报警、设备、太阳能读数和摄像头
 * **[ARMOR-STUDIO](https://github.com/JuanenRac/ARMOR-STUDIO)** - 网页控制台：摄像头、雷达、报警、太阳能以及 2D/3D 场地设计器

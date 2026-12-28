@@ -26,14 +26,14 @@ GPL-3.0-or-later - see LICENSE
 <p align="center">
   <img src="https://img.shields.io/badge/License-GPL%203.0--or--later-blue.svg" alt="GPL 3.0 or later">
   <img src="https://img.shields.io/badge/Wear OS-Kotlin-7f52ff.svg" alt="Wear OS">
-  <img src="https://img.shields.io/badge/Tests-225%20passing-2ea44f.svg" alt="Tests">
+  <img src="https://img.shields.io/badge/Tests-210%20passing-2ea44f.svg" alt="Tests">
   <img src="https://img.shields.io/badge/Version-0.0.7-0f6cbd.svg" alt="Version">
   <img src="https://img.shields.io/badge/Maturity-scaffolding-FFB020.svg" alt="Maturity">
 </p>
 
 ---
 
-**Honesty check - what runs today:** The message contract, the Kotlin and Swift cores and the watch session are tested on a computer, and the Wear OS app, the Apple Watch app and the sending side of the Android and iPhone apps are built and pass their tests in CI; **nothing has run on a real watch or an emulator (only a simulated twin of the phone, the link and the watch has), and the Apple Watch app, built inside the iPhone project, has never been paired with a real iPhone.**
+**Honesty check - what runs today:** The message contract, the Kotlin and Swift cores and the watch session are tested on a computer, and the Wear OS app, the Apple Watch app and the sending side of the Android and iPhone apps are built and pass their tests in CI; **the Wear OS app has been tried on a real watch; the Apple Watch app, built inside the iPhone project, has not run on an Apple Watch or been paired with a real iPhone.**
 
 ---
 
@@ -45,10 +45,10 @@ GPL-3.0-or-later - see LICENSE
 | Maturity | Scaffolding |
 | Role | The minimal watch client of A.R.M.O.R. (family: Clients, parent: ARMOR-ANDROID-CONTROL) |
 | Stack | Kotlin (JVM core and the Wear OS app with Compose, Gradle), Swift (core and the Apple Watch app with SwiftUI); Python 3.11+ for the checks |
-| Tests | 225 (96 in Python (`python -m unittest discover -s tests`) and 129 in Kotlin (`./gradlew test`)) |
+| Tests | 210 (96 in Python (`python -m unittest discover -s tests`) and 129 in Kotlin (`./gradlew test`)) |
 | Messages | The switch of the relay, an alert, the clear of an alert and the confirmation back |
-| Runs on | Any computer with a JDK 21 (Kotlin core) or a Mac (Swift core); a Wear OS 3+ watch or an Apple Watch paired with the phone (apps built in CI, never run) |
-| On real hardware | None yet: only a simulated twin has run it; the test on a real watch is pending |
+| Runs on | Any computer with a JDK 21 (Kotlin core) or a Mac (Swift core); a Wear OS 3+ watch or an Apple Watch paired with the phone (apps built in CI; the Wear OS one tried on a watch) |
+| On real hardware | The Wear OS app on a real watch; the Apple Watch app not yet |
 | Simulation and APK | The simulated twin (`tools/watch_simulation.py`) wires the phone, the link with faults and the watch in memory; the Wear OS app (`wear/`) and the Apple Watch app (`watchos/`) live in this one repository, and the release APK of the Wear OS app is signed outside GitHub as `ARMOR-WATCH-release.apk` |
 | License | GPL-3.0-or-later |
 
@@ -64,7 +64,7 @@ Each line is one part of this repository and the light says how far it is today.
 |---|---|---|
 | Software | 🟡 | The Kotlin and Swift cores read and check every message and keep the alerts in memory; the Wear OS app, the Apple Watch app and the senders in the Android and iPhone apps are written. |
 | Tests | 🟡 | 96 Python tests and the Kotlin tests run the same accepted and rejected examples of the contract; the Kotlin tests run in CI. |
-| Hardware | 🟠 | No real watch or emulator has run them; a simulated twin (`tools/watch_simulation.py`) runs the whole conversation in memory (evidence: simulator), and the test on a real watch is still pending. |
+| Hardware | 🟠 | The Wear OS app has run on a real watch; no Apple Watch has run the other one. A simulated twin (`tools/watch_simulation.py`) also runs the whole conversation in memory. |
 | Documentation | 🟡 | Eight languages, the protocol notes and the contract are written and up to date. |
 
 ## 🎯 Overview
@@ -189,7 +189,7 @@ ARMOR-WATCH/
 
 **Known limits today**
 
-* The Wear OS app (`wear/`, built with `-ParmorWear`), the Apple Watch app (`watchos/`, built only on a Mac) and the senders in ARMOR-ANDROID-CONTROL and ARMOR-IOS-CONTROL (off by default) are built and pass their tests in CI, but nothing has run on a real watch, an emulator or a simulator.
+* The Wear OS app (`wear/`, built with `-ParmorWear`), the Apple Watch app (`watchos/`, built only on a Mac) and the senders in ARMOR-ANDROID-CONTROL and ARMOR-IOS-CONTROL (off by default) are built and pass their tests in CI; only the Wear OS app has run on a real watch.
 * The Apple Watch app is built inside the iPhone project (embedded in ARMOR-IOS-CONTROL and built for the simulator in CI), but the pairing of the two is still to be tried on real devices; an iPhone does not pair with a Wear OS watch and an Android phone does not pair with an Apple Watch.
 * The contract is kept here; the Kotlin core, the Swift core and the phone apps run the same examples.
 
@@ -211,7 +211,7 @@ README and texts exist in English, Spanish, French, Italian, German, Chinese, Ja
 * **[ARMOR-NODE-ELECTRICAL](https://github.com/JuanenRac/ARMOR-NODE-ELECTRICAL)** - Electrical node: meters, the message of the network's readings and the rules for switching
 * **[ARMOR-NODE-ALARM](https://github.com/JuanenRac/ARMOR-NODE-ALARM)** - Alarm node and panel: zones, arming, delays, siren and PIN, with the server or without it
 * **[ARMOR-NODE-HMI](https://github.com/JuanenRac/ARMOR-NODE-HMI)** - Touch panel: the state of the system on a wall screen, arming and acknowledging, and the home of the voice assistant
-* **[ARMOR-NODE-SOLAR-HMI](https://github.com/JuanenRac/ARMOR-NODE-SOLAR-HMI)** - Solar touch screen: the batteries and the inverters as ARMOR-SERVER knows them (runs on its real board; updates over the network not tried there)
+* **[ARMOR-NODE-SOLAR-HMI](https://github.com/JuanenRac/ARMOR-NODE-SOLAR-HMI)** - Solar touch screen: the batteries and the inverters as ARMOR-SERVER knows them (runs on its real board)
 * **[ARMOR-NETWORK](https://github.com/JuanenRac/ARMOR-NETWORK)** - The local network: its devices, the internet and what changes
 * **[ARMOR-SERVER](https://github.com/JuanenRac/ARMOR-SERVER)** - Central coordinator: telemetry, alarms, devices, solar readings and cameras
 * **[ARMOR-STUDIO](https://github.com/JuanenRac/ARMOR-STUDIO)** - Web console: cameras, radar, alarms, solar energy and the 2D/3D site designer
