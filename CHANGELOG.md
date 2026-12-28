@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **What has been proven on real hardware:** the manifest says bench evidence: the Wear OS app has been tried on a real watch; the Apple Watch app has not.
+
 ## [0.0.7] - Gap tests of the watch core, the author header on every code file and the standard build-test launchers
 
 ### Added

@@ -26,14 +26,14 @@ GPL-3.0-or-later - see LICENSE
 <p align="center">
   <img src="https://img.shields.io/badge/License-GPL%203.0--or--later-blue.svg" alt="GPL 3.0 or later">
   <img src="https://img.shields.io/badge/Wear OS-Kotlin-7f52ff.svg" alt="Wear OS">
-  <img src="https://img.shields.io/badge/Tests-225%20passing-2ea44f.svg" alt="Tests">
+  <img src="https://img.shields.io/badge/Tests-210%20passing-2ea44f.svg" alt="Tests">
   <img src="https://img.shields.io/badge/Version-0.0.7-0f6cbd.svg" alt="Version">
   <img src="https://img.shields.io/badge/Maturity-scaffolding-FFB020.svg" alt="Maturity">
 </p>
 
 ---
 
-**正直さのチェック - 今日動いているもの:** メッセージ契約、Kotlin と Swift のコア、ウォッチのセッションはコンピューター上でテストされ、Wear OS アプリ、Apple Watch アプリ、Android と iPhone アプリの送信側は CI でビルドされてテストに合格しています。**実機のウォッチやエミュレーターではまだ何も動かしていません（動いたのは、スマートフォン・接続・ウォッチの模擬ツインだけです）。iPhone プロジェクトに組み込んでビルドする Apple Watch アプリは、実機の iPhone とペアリングしたことがありません。**
+**正直さのチェック - 今日動いているもの:** メッセージの取り決め、Kotlin と Swift のコア、ウォッチのセッションはコンピューターで試験し、Wear OS アプリ、Apple Watch アプリ、Android と iPhone アプリの送信側は CI でビルドしてテストに合格しています。**Wear OS アプリは実機の時計で試しています。iPhone プロジェクト内でビルドする Apple Watch アプリは、Apple Watch で動かしておらず、実機の iPhone とペアリングもしていません。**実機のウォッチやエミュレーターではまだ何も動かしていません（動いたのは、スマートフォン・接続・ウォッチの模擬ツインだけです）。iPhone プロジェクトに組み込んでビルドする Apple Watch アプリは、実機の iPhone とペアリングしたことがありません。**
 
 ---
 
@@ -45,10 +45,10 @@ GPL-3.0-or-later - see LICENSE
 | 成熟度 | 足場段階 |
 | 役割 | A.R.M.O.R. の最小ウォッチクライアント（ファミリー：Clients、親：ARMOR-ANDROID-CONTROL） |
 | スタック | Kotlin（JVM コアと Compose の Wear OS アプリ、Gradle）、Swift（コアと SwiftUI の Apple Watch アプリ）。検査は Python 3.11+ |
-| テスト | 225 件（Python に 96 件（`python -m unittest discover -s tests`）と Kotlin に 129 件（`./gradlew test`）） |
+| テスト | 210 件（Python に 96 件（`python -m unittest discover -s tests`）と Kotlin に 129 件（`./gradlew test`）） |
 | メッセージ | リレーのスイッチ、アラート、アラートの解除、返信の確認 |
-| 動作環境 | JDK 21 のある任意のコンピューター（Kotlin コア）または Mac（Swift コア）、スマートフォンとペアリングした Wear OS 3+ ウォッチまたは Apple Watch（アプリは CI でビルド済み、実行は未） |
-| 実機での動作 | まだなし：模擬ツインのみが実行しました。実機のウォッチでの試験は未実施です |
+| 動作環境 | JDK 21 を備えたコンピューター（Kotlin コア）または Mac（Swift コア）。Wear OS 3 以降の時計、またはスマホとペアリングした Apple Watch（アプリは CI でビルド。Wear OS 版は時計で試験済み） |
+| 実機での動作 | Wear OS アプリは実機の時計で確認。Apple Watch アプリは未確認 |
 | シミュレーションと APK | 模擬ツイン（`tools/watch_simulation.py`）が、スマートフォン、障害付きの接続、ウォッチをメモリ上でつなぎます。Wear OS アプリ（`wear/`）と Apple Watch アプリ（`watchos/`）は同じ 1 つのリポジトリにあり、Wear OS のリリース APK は GitHub の外で署名され `ARMOR-WATCH-release.apk` という名前になります |
 | ライセンス | GPL-3.0-or-later |
 
@@ -64,7 +64,7 @@ GPL-3.0-or-later - see LICENSE
 |---|---|---|
 | ソフトウェア | 🟡 | Kotlin と Swift のコアはすべてのメッセージを読み取って検査し、アラートをメモリ上に保持します。Wear OS アプリ、Apple Watch アプリ、Android と iPhone アプリの送信側は実装済みです。 |
 | テスト | 🟡 | Python テスト 96 件と Kotlin テストが、契約の同じ受理例・拒否例を実行します。Kotlin テストは CI で動きます。 |
-| ハードウェア | 🟠 | 実機のウォッチもエミュレーターも実行していません。模擬ツイン（`tools/watch_simulation.py`）が会話全体をメモリ上で実行します（証拠：シミュレーター）。実機のウォッチでの試験は未実施です。 |
+| ハードウェア | 🟠 | Wear OS アプリは実機の時計で動作しました。もう一方のアプリは Apple Watch で動かしていません。シミュレーションの双子（`tools/watch_simulation.py`）も、やり取り全体をメモリ上で実行します。 |
 | ドキュメント | 🟡 | 8 言語、プロトコルの説明、契約が書かれ、最新です。 |
 
 ## 🎯 概要
@@ -189,7 +189,7 @@ ARMOR-WATCH/
 
 **現時点の既知の制限**
 
-* Wear OS アプリ（`wear/`、`-ParmorWear` でビルド）、Apple Watch アプリ（`watchos/`、Mac でのみビルド）、ARMOR-ANDROID-CONTROL と ARMOR-IOS-CONTROL の送信側（既定ではオフ）は CI でビルドされ単体テストに合格していますが、実機のウォッチ、エミュレーター、シミュレーターでは何も動かしていません。
+* Wear OS アプリ（`wear/`、`-ParmorWear` でビルド）、Apple Watch アプリ（`watchos/`、Mac でのみビルド）、ARMOR-ANDROID-CONTROL と ARMOR-IOS-CONTROL の送信側（初期設定はオフ）は CI でビルドしてテストに合格しています。実機の時計で動かしたのは Wear OS アプリだけです。
 * Apple Watch アプリは iPhone プロジェクトに組み込まれており（ARMOR-IOS-CONTROL に埋め込み、CI でシミュレーター向けにビルド）、両者のペアリングは実機では未確認です。iPhone は Wear OS ウォッチと、Android スマートフォンは Apple Watch とペアリングできません。
 * 契約はここで管理されます。Kotlin コア、Swift コア、スマートフォンアプリは同じ例を実行します。
 
@@ -211,7 +211,7 @@ README とテキストは、英語、スペイン語、フランス語、イタ�
 * **[ARMOR-NODE-ELECTRICAL](https://github.com/JuanenRac/ARMOR-NODE-ELECTRICAL)** - 電気ノード：メーター、系統の読み取り値のメッセージ、切り替えのルール
 * **[ARMOR-NODE-ALARM](https://github.com/JuanenRac/ARMOR-NODE-ALARM)** - 警報ノードとパネル：ゾーン、警戒、遅延、サイレン、PIN。サーバーありでもなしでも動作
 * **[ARMOR-NODE-HMI](https://github.com/JuanenRac/ARMOR-NODE-HMI)** - タッチパネル：壁面画面でのシステムの状態、警戒と確認応答、そして音声アシスタントの置き場
-* **[ARMOR-NODE-SOLAR-HMI](https://github.com/JuanenRac/ARMOR-NODE-SOLAR-HMI)** - 太陽光タッチ画面：ARMOR-SERVER が把握するバッテリーとインバーター（実機の基板で動作。ネットワーク経由の更新は基板で未確認）
+* **[ARMOR-NODE-SOLAR-HMI](https://github.com/JuanenRac/ARMOR-NODE-SOLAR-HMI)** - 太陽光タッチ画面：ARMOR-SERVER が把握するバッテリーとインバーター（実機の基板で動作）
 * **[ARMOR-NETWORK](https://github.com/JuanenRac/ARMOR-NETWORK)** - ローカルネットワーク：そのデバイス、インターネット、そして変化
 * **[ARMOR-SERVER](https://github.com/JuanenRac/ARMOR-SERVER)** - 中央コーディネーター：テレメトリ、警報、デバイス、ソーラーの読み取り値、カメラ
 * **[ARMOR-STUDIO](https://github.com/JuanenRac/ARMOR-STUDIO)** - Web コンソール：カメラ、レーダー、警報、太陽光エネルギー、2D/3D のサイトデザイナー
