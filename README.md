@@ -45,7 +45,7 @@ GPL-3.0-or-later - see LICENSE
 | Maturity | Scaffolding |
 | Role | The minimal watch client of A.R.M.O.R. (family: Clients, parent: ARMOR-ANDROID-CONTROL) |
 | Stack | Kotlin (JVM core and the Wear OS app with Compose, Gradle), Swift (core and the Apple Watch app with SwiftUI); Python 3.11+ for the checks |
-| Tests | 218 (99 in Python (`python -m unittest discover -s tests`) and 134 in Kotlin (`./gradlew test`)) |
+| Tests | 218 (84 in Python (`python -m unittest discover -s tests`) and 134 in Kotlin (`./gradlew test`)) |
 | Messages | The switch of the relay, an alert, the clear of an alert and the confirmation back |
 | Runs on | Any computer with a JDK 21 (Kotlin core) or a Mac (Swift core); a Wear OS 3+ watch or an Apple Watch paired with the phone (apps built in CI; the Wear OS one tried on a watch) |
 | On real hardware | The Wear OS app on a real watch; the Apple Watch app not yet |
@@ -63,7 +63,7 @@ Each line is one part of this repository and the light says how far it is today.
 | Area | State | What it means here |
 |---|---|---|
 | Software | 🟡 | The Kotlin and Swift cores read and check every message and keep the alerts in memory; the Wear OS app, the Apple Watch app and the senders in the Android and iPhone apps are written. |
-| Tests | 🟡 | 99 Python tests and the Kotlin tests run the same accepted and rejected examples of the contract; the Kotlin tests run in CI. |
+| Tests | 🟡 | 84 Python tests and the Kotlin tests run the same accepted and rejected examples of the contract; the Kotlin tests run in CI. |
 | Hardware | 🟠 | The Wear OS app has run on a real watch; no Apple Watch has run the other one. A simulated twin (`tools/watch_simulation.py`) also runs the whole conversation in memory. |
 | Documentation | 🟡 | Eight languages, the protocol notes and the contract are written and up to date. |
 
