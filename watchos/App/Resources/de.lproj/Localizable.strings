@@ -4,3 +4,5 @@
 "confirm" = "Bestätigen";
 "confirmed" = "An das Telefon gesendet";
 "phone_out_of_reach" = "Telefon nicht erreichbar";
+"result_done" = "Erledigt";
+"result_failed" = "Nicht ausgeführt";

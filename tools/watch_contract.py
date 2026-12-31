@@ -60,6 +60,8 @@ def validate(message, contract: dict | None = None) -> bool:
         return False
     if kind in ("alert_clear", "alert_ack"):
         return True
+    if kind == "alert_result":
+        return isinstance(message.get("done"), bool)
     if message.get("severity") not in contract["severities"]:
         return False
     if not isinstance(message.get("needsAck"), bool):

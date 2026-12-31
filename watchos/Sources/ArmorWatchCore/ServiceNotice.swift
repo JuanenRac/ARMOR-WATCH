@@ -46,7 +46,7 @@ public enum ServiceNotice {
         case .relay(let enabled): return enabled ? .none : .takeAll
         case .alert(let alert): return strength(of: alert).map { .raise(alert, $0) } ?? .none
         case .alertClear(let alertId): return isService(alertId) ? .take(alertId) : .none
-        case .solar, .alertAck: return .none
+        case .solar, .alertAck, .alertResult: return .none
         }
     }
 

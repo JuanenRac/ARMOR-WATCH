@@ -5,6 +5,8 @@
     <string name="no_alerts">Keine Alarme</string>
     <string name="confirm">Bestätigen</string>
     <string name="confirmed">An das Telefon gesendet</string>
+    <string name="result_done">Erledigt</string>
+    <string name="result_failed">Nicht ausgeführt</string>
     <string name="phone_out_of_reach">Telefon nicht erreichbar</string>
     <string name="bind_sender_off">Jedes Handy darf senden: tippen, um nur auf eines zu hören</string>
     <string name="bind_sender_on">Nur ein Handy: tippen, um jedes zuzulassen</string>

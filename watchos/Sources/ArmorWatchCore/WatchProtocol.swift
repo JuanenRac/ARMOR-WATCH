@@ -41,6 +41,8 @@ public enum WatchMessage: Equatable, Sendable {
     case solar(SolarSummary)
     /// The phone says an alert is over (confirmed elsewhere, expired or cancelled).
     case alertClear(alertId: String)
+    /// The phone answers a confirmation of the watch: `done` is true when the server took it, false when it was not carried out.
+    case alertResult(alertId: String, done: Bool)
     /// The watch tells the phone that the person confirmed an alert; the phone checks it and acts with its own session.
     case alertAck(alertId: String)
 }
@@ -71,6 +73,8 @@ public enum WatchProtocol {
     public static let ttlMinSeconds = 5
     public static let ttlMaxSeconds = 600
     public static let pendingMax = 8
+    /// How long the line of a confirmation the phone says was carried out stays on the screen.
+    public static let resultShownSeconds = 30
 
     /// The message in `raw`, or nil when it is not a valid message of the contract. Never throws.
     public static func parse(_ raw: String) -> WatchMessage? {
@@ -85,6 +89,9 @@ public enum WatchProtocol {
             return alertId(object).map { .alertClear(alertId: $0) }
         case "alert_ack":
             return alertId(object).map { .alertAck(alertId: $0) }
+        case "alert_result":
+            guard case .bool(let done)? = object["done"] else { return nil }
+            return alertId(object).map { .alertResult(alertId: $0, done: done) }
         case "alert":
             return alert(object).map { .alert($0) }
         case "solar":

@@ -4,3 +4,5 @@
 "confirm" = "Confirm";
 "confirmed" = "Sent to the phone";
 "phone_out_of_reach" = "Phone out of reach";
+"result_done" = "Done";
+"result_failed" = "Not done";

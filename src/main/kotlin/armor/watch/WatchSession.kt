@@ -23,6 +23,8 @@ data class AlertLine(
     val confirmed: Boolean,
     /** An event of the battery service mode: it only warns, so it has no confirm button. */
     val service: Boolean = false,
+    /** What the phone answered to the confirmation: true done, false not done, null no answer (yet). */
+    val outcome: Boolean? = null,
 )
 
 /** What the screen of the watch shows. It carries no logic: the session decides, the screen only draws. */
@@ -108,7 +110,7 @@ class WatchSession(private val link: PhoneLink, now: () -> Long) {
         return WatchScreen.Alerts(
             pending.map {
                 val confirmed = inbox.isAcknowledged(it.alertId)
-                AlertLine(it.alertId, it.severity, it.title, it.text, canConfirm = it.needsAck && !confirmed && !ServiceNotice.isService(it), confirmed = confirmed, service = ServiceNotice.isService(it))
+                AlertLine(it.alertId, it.severity, it.title, it.text, canConfirm = it.needsAck && !confirmed && !ServiceNotice.isService(it), confirmed = confirmed, service = ServiceNotice.isService(it), outcome = inbox.outcome(it.alertId))
             },
         )
     }

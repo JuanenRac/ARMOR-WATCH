@@ -4,3 +4,5 @@
 "confirm" = "确认";
 "confirmed" = "已发送到手机";
 "phone_out_of_reach" = "iPhone 不在范围内";
+"result_done" = "已完成";
+"result_failed" = "未能执行";

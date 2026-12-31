@@ -295,3 +295,23 @@ final class ServiceNoticeTests: XCTestCase {
         XCTAssertNotEqual(ServiceNotice.notificationId("svc-q-1"), ServiceNotice.notificationId("svc-q-2"))
     }
 }
+
+final class AlertResultTests: XCTestCase {
+    func testAResultIsShownOnlyOnAConfirmedAlert() {
+        var clock: Int64 = 0
+        let inbox = AlertInbox { clock }
+        inbox.accept(.relay(enabled: true))
+        inbox.accept(.alert(Alert(alertId: "a", severity: .warning, title: "t", text: "x", needsAck: true, ttlSeconds: 120)))
+        XCTAssertFalse(inbox.accept(.alertResult(alertId: "a", done: true)))
+        XCTAssertEqual(inbox.acknowledge("a"), "a")
+        XCTAssertTrue(inbox.accept(.alertResult(alertId: "a", done: false)))
+        XCTAssertEqual(inbox.outcome("a"), false)
+        XCTAssertEqual(inbox.acknowledge("a"), "a")
+        XCTAssertNil(inbox.outcome("a"))
+        XCTAssertTrue(inbox.accept(.alertResult(alertId: "a", done: true)))
+        XCTAssertFalse(inbox.accept(.alertClear(alertId: "a")))
+        XCTAssertEqual(inbox.outcome("a"), true)
+        clock = Int64(WatchProtocol.resultShownSeconds)
+        XCTAssertTrue(inbox.pending().isEmpty)
+    }
+}

@@ -10,8 +10,9 @@ import Foundation
 public final class AlertInbox {
     private struct Entry {
         let alert: Alert
-        let expiresAt: Int64
+        var expiresAt: Int64
         var acknowledged = false
+        var outcome: Bool?
     }
 
     private let now: () -> Int64
@@ -40,6 +41,9 @@ public final class AlertInbox {
 
     /// True when the person has already confirmed this alert from the watch (the confirmation was handed over).
     public func isAcknowledged(_ alertId: String) -> Bool { entries.first { $0.alert.alertId == alertId }?.acknowledged == true }
+
+    /// What the phone answered to the confirmation of this alert: true carried out, false not carried out, nil no answer (yet).
+    public func outcome(_ alertId: String) -> Bool? { entries.first { $0.alert.alertId == alertId }?.outcome }
 
     /// Takes a message from the phone. Returns true when the screen has something new to show or to remove.
     @discardableResult
@@ -72,8 +76,16 @@ public final class AlertInbox {
             sun = (summary, now() + Int64(summary.ttlSeconds))
             return before?.title != summary.title || before?.text != summary.text
         case .alertClear(let id):
-            guard enabled, let index = entries.firstIndex(where: { $0.alert.alertId == id }) else { return false }
+            // a confirmation that was carried out stays a moment to be read: the clear that follows its answer does not take it away
+            guard enabled, let index = entries.firstIndex(where: { $0.alert.alertId == id }), entries[index].outcome != true else { return false }
             entries.remove(at: index)
+            return true
+        case .alertResult(let id, let done):
+            // only an alert this watch confirmed takes an answer: a failure gives the button back, a success keeps the line for a short while
+            dropExpired()
+            guard enabled, let index = entries.firstIndex(where: { $0.alert.alertId == id }), entries[index].acknowledged, entries[index].outcome != true else { return false }
+            entries[index].outcome = done
+            if done { entries[index].expiresAt = now() + Int64(WatchProtocol.resultShownSeconds) } else { entries[index].acknowledged = false }
             return true
         case .alertAck:
             return false   // only the watch sends this one
@@ -86,6 +98,7 @@ public final class AlertInbox {
         // the events of the battery service mode only warn: the watch never offers to confirm them, whatever the message says
         guard let index = entries.firstIndex(where: { $0.alert.alertId == alertId }), entries[index].alert.needsAck, !entries[index].acknowledged, !ServiceNotice.isService(entries[index].alert) else { return nil }
         entries[index].acknowledged = true
+        entries[index].outcome = nil
         return alertId
     }
 

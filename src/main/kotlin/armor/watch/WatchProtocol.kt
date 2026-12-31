@@ -41,6 +41,9 @@ data class SolarSummary(val title: String, val text: String, val ttlSeconds: Int
 /** The phone says an alert is over (confirmed elsewhere, expired or cancelled). */
 data class AlertClear(val alertId: String) : WatchMessage
 
+/** The phone answers a confirmation of the watch: [done] is true when the server took it, false when it was not carried out. */
+data class AlertResult(val alertId: String, val done: Boolean) : WatchMessage
+
 /** The watch tells the phone that the person confirmed an alert; the phone checks it and acts with its own session. */
 data class AlertAck(val alertId: String) : WatchMessage
 
@@ -68,6 +71,9 @@ object WatchProtocol {
     const val TTL_MAX_SECONDS = 600
     const val PENDING_MAX = 8
 
+    /** How long the line of a confirmation the phone says was carried out stays on the screen. */
+    const val RESULT_SHOWN_SECONDS = 30
+
     private val alertIdPattern = Regex("^[A-Za-z0-9_-]{1,64}$")
 
     private fun JSONObject.strictInt(key: String): Int? = opt(key) as? Int
@@ -87,6 +93,7 @@ object WatchProtocol {
             "relay" -> obj.strictBoolean("enabled")?.let { RelayState(it) }
             "alert_clear" -> obj.alertId()?.let { AlertClear(it) }
             "alert_ack" -> obj.alertId()?.let { AlertAck(it) }
+            "alert_result" -> obj.alertId()?.let { id -> obj.strictBoolean("done")?.let { AlertResult(id, it) } }
             "alert" -> obj.alert()
             "solar" -> obj.solar()
             else -> null

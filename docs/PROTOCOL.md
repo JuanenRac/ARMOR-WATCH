@@ -14,6 +14,7 @@ Nothing is shown on the watch until the person turns on the option of the watch 
 | `alert` | phone | `alertId`, `severity` (`info`, `warning`, `critical`), `title`, `text`, `needsAck`, `ttlSeconds` |
 | `alert_clear` | phone | `alertId`: the alert is over (confirmed elsewhere, expired or cancelled) |
 | `solar` | phone | `title`, `text`, `ttlSeconds`: a very short view of the solar equipment, written by the phone from its Solar screen and, as far as its system allows, away from it (the Android app from its background alarm watch, the iPhone app while it is open or a push wakes it); kept in memory, replaced by the next one, shown under the alerts |
+| `alert_result` | phone | `alertId`, `done`: what became of a confirmation of the watch (true: the server took it; false: it was not carried out) |
 | `alert_ack` | watch | `alertId`: the person confirmed the alarm on the watch |
 
 Every message also carries `protocolVersion` (1). The phone writes `title` and `text` in the language of the person, so the watch has no texts to translate. The limits (`rawMax`, `titleMax`, `textMax`, `ttlSeconds`, `pendingMax`) are in the contract and the Kotlin constants are tested against them.
@@ -22,7 +23,7 @@ Every message also carries `protocolVersion` (1). The phone writes `title` and `
 
 * Keeps up to eight alerts in memory, the most serious first; a critical alert is never dropped to make room for a lesser one.
 * Removes an alert when its `ttlSeconds` run out or the phone clears it.
-* Lets the person confirm an alert with `needsAck`; the confirmation goes out once. The alert stays, marked, until the phone clears it.
+* Lets the person confirm an alert with `needsAck`; the confirmation goes out once. The alert stays, marked as sent to the phone, until the answer arrives: done (the line stays for `resultShownSeconds`, even if the clear follows) or not done (the button comes back).
 * Raises no notification, sound or vibration of its own for the alerts above: it shows an alert on its screen only while the app is open and reachable (anything that buzzes on the wrist is the system copying the notification of the phone, and with the app closed or out of reach nothing from this app is shown), and writes no alert to storage: the only thing kept is, on Wear OS, the choice `bindSender` of the person (in the private preferences of the app); the Apple Watch app keeps nothing. The one exception is the events of the battery service mode, next.
 
 ## The battery service mode: the watch warns of every event
@@ -45,7 +46,8 @@ When a battery module of a group is taken away, replaced, added or moved, the ph
 
 * Sends only when the option is on, and never sends the alarm of a duress PIN.
 * Checks the `alert_ack` against the alarm and carries it out with its own session; an identifier it does not know is ignored.
-* Takes no `alert_ack` while the phone is locked when the person asked for the phone to be unlocked before an alarm is confirmed (the option of the phone apps, on by default): the alarm stays open and the person confirms it on the phone. The watch cannot tell, so its screen says the answer was sent to the phone, not that the alarm is confirmed; the contract does not change.
+* Takes no `alert_ack` while the phone is locked when the person asked for the phone to be unlocked before an alarm is confirmed (the option of the phone apps, on by default): the alarm stays open and the person confirms it on the phone. The watch cannot tell by itself, so its screen says the answer was sent to the phone until the phone says what happened.
+* Answers every `alert_ack` it takes while the option is on with `alert_result`, and after a success with `alert_clear`. A watch or a phone of an older version ignores what it does not know: the screen then stays at sent to the phone.
 * Sends `alert_clear` when the alarm is confirmed somewhere else.
 
 ## The APK of the Wear OS app: how it is built and signed
@@ -87,7 +89,7 @@ Still to be proved on real hardware: the Data Layer and WatchConnectivity themse
 ## Wear OS and Apple Watch: what is the same and what the system changes
 
 * **How a message finds the other app (Wear OS):** each app declares a capability (`armor_watch_alerts` for the watch, `armor_phone_alerts` for the phone) and the sender looks for the nodes that declare the one of the other side; only when none does it uses the connected nodes. The Data Layer only delivers a message to the app of the same application identifier and signature on the other node, so the watch app has the identifier of the phone app (`es.electrohobby3d.armor`) and both releases are signed with the same key. A watch that has the former app (`es.electrohobby3d.armor.watch`) does not update it: uninstall it from the watch, install the new one and switch the watch option on again on the phone. This has not been run on a real watch: that is the first thing to check on real hardware.
-* **The same:** the contract (`docs/watch_alert_contract.json`), the four messages, the limits, the rules (off until the phone says otherwise, memory only, one confirmation, the phone acts with its own session) and the words in the eight languages. The Kotlin core (`src/`) and the Swift core (`watchos/Sources/`) run the same examples.
+* **The same:** the contract (`docs/watch_alert_contract.json`), the messages, the limits, the rules (off until the phone says otherwise, memory only, one confirmation, the phone acts with its own session) and the words in the eight languages. The Kotlin core (`src/`) and the Swift core (`watchos/Sources/`) run the same examples.
 * **The carrier:** Wear OS uses the Data Layer (`MessageClient`, the paths `/armor/alert` and `/armor/alert/ack`); the Apple Watch uses WatchConnectivity (`sendMessage` with the keys `path` and `text`). Neither queues an alert that was not delivered live, so a watch that comes back in reach does not show an old alert.
 * **The app:** Wear OS is a Gradle project (Compose for Wear OS, built with `-ParmorWear`); the Apple Watch app is a Swift package plus a SwiftUI target described for XcodeGen and built only on a Mac, both on its own (`watchos/project.yml`) and inside the Xcode project of the iPhone app (the target `ArmorWatch` of `ARMOR-IOS-CONTROL/project.yml`, embedded in the app, which reads these sources from a copy of this repository checked out next to it). The iPhone does not talk to a Wear OS watch and the Android phone does not talk to an Apple Watch.
 * **The sender (Wear OS only):** the setting `bindSender` of the contract is off by default (any phone in reach may send); the Wear OS app offers it as a button, and on it listens only to the phone that switched the alerts on until they are switched off. The Apple Watch talks to its one paired iPhone and has no sender to tell apart.
