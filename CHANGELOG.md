@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Changed
+
+- The test counts and figures of the README match what runs now.
+
 ## [0.0.8] - Confirming from far away and stricter version checks
 
 ### Fixed
