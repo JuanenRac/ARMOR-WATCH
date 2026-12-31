@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.0.9] - The watch shows what happened with an order
+
 ### Added
 
 - **The watch shows what happened with an order:** after a confirmation the phone answers done or not done, and both watch apps show it, in the eight languages. After a failure the button comes back. It needs a phone app that sends the answer.

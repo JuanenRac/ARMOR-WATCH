@@ -26,8 +26,8 @@ GPL-3.0-or-later - see LICENSE
 <p align="center">
   <img src="https://img.shields.io/badge/License-GPL%203.0--or--later-blue.svg" alt="GPL 3.0 o posterior">
   <img src="https://img.shields.io/badge/Wear OS-Kotlin-7f52ff.svg" alt="Wear OS">
-  <img src="https://img.shields.io/badge/Tests-213%20passing-2ea44f.svg" alt="Pruebas">
-  <img src="https://img.shields.io/badge/Version-0.0.8-0f6cbd.svg" alt="Versión">
+  <img src="https://img.shields.io/badge/Tests-218%20passing-2ea44f.svg" alt="Pruebas">
+  <img src="https://img.shields.io/badge/Version-0.0.9-0f6cbd.svg" alt="Versión">
   <img src="https://img.shields.io/badge/Maturity-scaffolding-FFB020.svg" alt="Madurez">
 </p>
 
@@ -41,11 +41,11 @@ GPL-3.0-or-later - see LICENSE
 
 | | |
 |---|---|
-| Versión | `0.0.8` |
+| Versión | `0.0.9` |
 | Madurez | Andamiaje |
 | Rol | El cliente de reloj mínimo de A.R.M.O.R. (familia: Clients, padre: ARMOR-ANDROID-CONTROL) |
 | Stack | Kotlin (núcleo JVM y la app de Wear OS con Compose, Gradle), Swift (núcleo y la app del Apple Watch con SwiftUI); Python 3.11+ para las comprobaciones |
-| Pruebas | 213 (97 en Python (`python -m unittest discover -s tests`) y 131 en Kotlin (`./gradlew test`)) |
+| Pruebas | 218 (99 en Python (`python -m unittest discover -s tests`) y 134 en Kotlin (`./gradlew test`)) |
 | Mensajes | El interruptor del relé, una alerta, el borrado de una alerta y la confirmación de vuelta |
 | Funciona en | Cualquier ordenador con JDK 21 (núcleo Kotlin) o un Mac (núcleo Swift); un reloj Wear OS 3+ o un Apple Watch emparejado con el teléfono (apps compiladas en CI; la de Wear OS probada en un reloj) |
 | En hardware real | La app Wear OS en un reloj real; la de Apple Watch todavía no |
@@ -63,7 +63,7 @@ Cada línea es una parte de este repositorio y la luz dice hasta dónde llega ho
 | Área | Estado | Qué significa aquí |
 |---|---|---|
 | Software | 🟡 | Los núcleos Kotlin y Swift leen y comprueban cada mensaje y guardan las alertas en memoria; la app de Wear OS, la app del Apple Watch y los emisores de las apps Android e iPhone están escritos. |
-| Pruebas | 🟡 | 97 pruebas de Python y las de Kotlin ejecutan los mismos ejemplos aceptados y rechazados del contrato; las de Kotlin corren en CI. |
+| Pruebas | 🟡 | 99 pruebas de Python y las de Kotlin ejecutan los mismos ejemplos aceptados y rechazados del contrato; las de Kotlin corren en CI. |
 | Hardware | 🟠 | La app Wear OS ha corrido en un reloj real; ningún Apple Watch ha ejecutado la otra. Además, un gemelo simulado (`tools/watch_simulation.py`) ejecuta toda la conversación en memoria. |
 | Documentación | 🟡 | Ocho idiomas, las notas del protocolo y el contrato están escritos y al día. |
 
@@ -129,14 +129,14 @@ python -I tools/armor_ci_validate.py
 
 | Fichero de pruebas | Pruebas | Qué cubre |
 |---|---|---|
-| `test_watch_contract.py` | 13 | Cada ejemplo del contrato, los límites, las constantes de Kotlin y las notas del protocolo |
-| `test_watch_simulation.py` | 16 | La conversación simulada entre el teléfono y el reloj con fallos en el enlace, con los mismos escenarios que los de Kotlin |
+| `test_watch_contract.py` | 16 | Cada ejemplo del contrato, los límites, las constantes de Kotlin y las notas del protocolo |
+| `test_watch_simulation.py` | 20 | La conversación simulada entre el teléfono y el reloj con fallos en el enlace, con los mismos escenarios que los de Kotlin |
 | `WatchProtocolTest.kt` | 6 | Los mismos ejemplos contra el lector Kotlin, los límites y la confirmación |
-| `AlertInboxTest.kt` | 10 | Apagado por defecto, orden, sustitución, caducidad, borrado, una sola confirmación, el límite de ocho |
-| `WatchSessionTest.kt` | 11 | La conversación del reloj contra un teléfono que solo existe en memoria |
-| `SimulatedPairTest.kt` | 14 | El teléfono, el enlace y el reloj simulados con fallos a propósito, sobre un reloj que mueve la prueba |
-| `WatchRuntimeTest.kt` | 5 | La sesión compartida de la app Wear OS, la ruta de las alertas y el botón |
-| `ArmorWatchCoreTests.swift` | 18 | El núcleo Swift de la app del Apple Watch contra los mismos ejemplos del contrato |
+| `AlertInboxTest.kt` | 12 | Apagado por defecto, orden, sustitución, caducidad, borrado, una sola confirmación, el límite de ocho |
+| `WatchSessionTest.kt` | 14 | La conversación del reloj contra un teléfono que solo existe en memoria |
+| `SimulatedPairTest.kt` | 18 | El teléfono, el enlace y el reloj simulados con fallos a propósito, sobre un reloj que mueve la prueba |
+| `WatchRuntimeTest.kt` | 8 | La sesión compartida de la app Wear OS, la ruta de las alertas y el botón |
+| `ArmorWatchCoreTests.swift` | 27 | El núcleo Swift de la app del Apple Watch contra los mismos ejemplos del contrato |
 
 Las pruebas de Kotlin corren en CI; ninguna prueba ha corrido en un reloj ni en un emulador. El gemelo simulado (`tools/watch_simulation.py`) ejecuta toda la conversación en memoria, con fallos en el enlace.
 
