@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Fixed
+
+- **The watch no longer says "Confirmed" when it only sent the answer:** it says it was sent to the phone, because the phone may still refuse it (locked, server down or alert expired).
+
 - **What has been proven on real hardware:** the manifest says bench evidence: the Wear OS app has been tried on a real watch; the Apple Watch app has not.
 
 ## [0.0.7] - Gap tests of the watch core, the author header on every code file and the standard build-test launchers

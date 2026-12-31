@@ -45,7 +45,7 @@ When a battery module of a group is taken away, replaced, added or moved, the ph
 
 * Sends only when the option is on, and never sends the alarm of a duress PIN.
 * Checks the `alert_ack` against the alarm and carries it out with its own session; an identifier it does not know is ignored.
-* Takes no `alert_ack` while the phone is locked when the person asked for the phone to be unlocked before an alarm is confirmed (the option of the phone apps, on by default): the alarm stays open and the person confirms it on the phone. The watch cannot tell, and the contract does not change.
+* Takes no `alert_ack` while the phone is locked when the person asked for the phone to be unlocked before an alarm is confirmed (the option of the phone apps, on by default): the alarm stays open and the person confirms it on the phone. The watch cannot tell, so its screen says the answer was sent to the phone, not that the alarm is confirmed; the contract does not change.
 * Sends `alert_clear` when the alarm is confirmed somewhere else.
 
 ## The APK of the Wear OS app: how it is built and signed
