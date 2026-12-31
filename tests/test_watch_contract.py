@@ -16,6 +16,13 @@ import watch_contract as wc  # noqa: E402
 KOTLIN = ROOT / "src" / "main" / "kotlin" / "armor" / "watch" / "WatchProtocol.kt"
 
 
+class LengthsAreUtf16(unittest.TestCase):
+    def test_a_title_is_measured_as_the_watches_measure_it(self):
+        alert = {"type": "alert", "protocolVersion": 1, "alertId": "a", "severity": "critical", "title": "\U0001F514" * 30, "text": "x", "needsAck": True, "ttlSeconds": 60}
+        self.assertTrue(wc.validate(alert))
+        self.assertFalse(wc.validate({**alert, "title": "\U0001F514" * 31}))
+
+
 class ContractExamples(unittest.TestCase):
     def setUp(self):
         self.contract = wc.load()

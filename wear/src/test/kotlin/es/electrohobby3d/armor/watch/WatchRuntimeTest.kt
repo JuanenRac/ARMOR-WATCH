@@ -64,6 +64,36 @@ class WatchRuntimeTest {
     }
 
     @Test
+    fun theScreenIsNotHeldWhileTheConfirmationTravels() {
+        val travelling = java.util.concurrent.CountDownLatch(1)
+        val arrive = java.util.concurrent.CountDownLatch(1)
+        val slow = WatchRuntime(armor.watch.PhoneLink { _, _ -> travelling.countDown(); arrive.await(10, java.util.concurrent.TimeUnit.SECONDS) }) { clock }
+        slow.onPhoneMessage(WatchProtocol.PATH_TO_WATCH, relay(true))
+        slow.onPhoneMessage(WatchProtocol.PATH_TO_WATCH, alert("a"))
+        val sending = Thread { slow.confirm("a") }.apply { start() }
+        assertTrue(travelling.await(5, java.util.concurrent.TimeUnit.SECONDS))
+        val screen = Thread { slow.refresh() }.apply { start() }
+        screen.join(2_000)
+        val held = screen.isAlive
+        arrive.countDown()
+        sending.join(5_000)
+        screen.join(5_000)
+        assertFalse(held)
+    }
+
+    @Test
+    fun theBoundPhoneIsStillKnownAfterTheAppStartsAgain() {
+        var kept: String? = null
+        val first = WatchRuntime(phone, true, onBoundSender = { kept = it }) { clock }
+        first.onPhoneMessage(WatchProtocol.PATH_TO_WATCH, relay(true), "phone-a")
+        assertEquals("phone-a", kept)
+        val again = WatchRuntime(phone, true, kept) { clock }
+        assertFalse(again.listensTo("phone-b"))
+        assertTrue(again.listensTo("phone-a"))
+        assertFalse(again.onPhoneMessage(WatchProtocol.PATH_TO_WATCH, relay(true), "phone-b"))
+    }
+
+    @Test
     fun aPhoneOutOfReachLeavesTheButton() {
         receive(relay(true))
         receive(alert("a"))

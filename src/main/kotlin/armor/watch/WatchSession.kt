@@ -61,7 +61,13 @@ class WatchSession(private val link: PhoneLink, now: () -> Long) {
      * so another phone or node of the Data Layer cannot raise or clear alerts on this watch. It needs the sender of each message ([onPhoneMessage] gets it from the Data Layer).
      */
     var bindSender: Boolean = false
-    private var boundSender: String? = null
+
+    /** The phone that is listened to while [bindSender] is on, or null. The app keeps it, so that closing the app does not forget it. */
+    var boundSender: String? = null
+        private set
+
+    /** Puts back the phone that was kept. */
+    fun restoreBoundSender(sender: String?) { boundSender = sender }
 
     /** Whether something of [sender] is listened to: always, unless the person bound the watch to the one phone that switched the alerts on and this is another. */
     fun listensTo(sender: String?): Boolean = !bindSender || sender == null || boundSender == null || boundSender == sender
@@ -109,11 +115,20 @@ class WatchSession(private val link: PhoneLink, now: () -> Long) {
 
     /** The person confirms [alertId]. The phone checks it and acts with its own session; the watch never acts on its own. */
     fun confirm(alertId: String): ConfirmResult {
-        val ack = inbox.acknowledge(alertId) ?: return ConfirmResult.NOTHING_TO_CONFIRM
-        if (link.send(WatchProtocol.PATH_TO_PHONE, WatchProtocol.encode(ack))) return ConfirmResult.SENT
-        inbox.undoAcknowledge(alertId)
+        val ack = beginConfirm(alertId) ?: return ConfirmResult.NOTHING_TO_CONFIRM
+        if (deliver(ack)) return ConfirmResult.SENT
+        failedConfirm(alertId)
         return ConfirmResult.LINK_DOWN
     }
+
+    /** The three steps of [confirm], for a caller that must not hold its lock while the link works. The first marks the alert; null when there is nothing to confirm. */
+    fun beginConfirm(alertId: String): AlertAck? = inbox.acknowledge(alertId)
+
+    /** Hands the confirmation to the link. It reads and changes nothing of the session, and may take seconds. */
+    fun deliver(ack: AlertAck): Boolean = link.send(WatchProtocol.PATH_TO_PHONE, WatchProtocol.encode(ack))
+
+    /** The confirmation did not leave: the button comes back. */
+    fun failedConfirm(alertId: String) = inbox.undoAcknowledge(alertId)
 }
 
 /**
