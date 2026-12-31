@@ -5,6 +5,11 @@ build/
 __pycache__/
 *.pyc
 local.properties
+
+# signing material never enters the repository
+*.jks
+*.keystore
+keystore.properties
 .idea/
 
 # the Apple Watch app: what swift and XcodeGen make

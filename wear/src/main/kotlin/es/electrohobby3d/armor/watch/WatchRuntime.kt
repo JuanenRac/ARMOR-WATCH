@@ -18,9 +18,10 @@ import kotlinx.coroutines.flow.asStateFlow
  * What the Android parts share: one [WatchSession] behind a lock (the service of the Data Layer and the screen are on different threads) and the screen model as a flow that the
  * Compose screen collects. No Android class is used here, so it is tested on a computer.
  */
-class WatchRuntime(link: PhoneLink, bindSender: Boolean = false, now: () -> Long) {
+class WatchRuntime(link: PhoneLink, bindSender: Boolean = false, boundSender: String? = null, private val onBoundSender: (String?) -> Unit = {}, now: () -> Long) {
     private val lock = Any()
-    private val session = WatchSession(link, now).also { it.bindSender = bindSender }
+    private val session = WatchSession(link, now).also { it.bindSender = bindSender; it.restoreBoundSender(boundSender) }
+    private var keptSender = boundSender
     private val state = MutableStateFlow<WatchScreen>(WatchScreen.Off)
 
     /** Whether only the phone that switched the alerts on is listened to (the setting `bindSender` of the contract). */
@@ -39,6 +40,10 @@ class WatchRuntime(link: PhoneLink, bindSender: Boolean = false, now: () -> Long
     private fun publish() {
         state.value = session.screen()
         sun.value = session.solar()
+        if (session.boundSender != keptSender) {
+            keptSender = session.boundSender
+            onBoundSender(keptSender)
+        }
     }
 
     /** A text from the phone on [path]; true when the screen changed. */
@@ -62,9 +67,14 @@ class WatchRuntime(link: PhoneLink, bindSender: Boolean = false, now: () -> Long
     fun refresh() = synchronized(lock) { publish() }
 
     /** The person pressed the confirm button of [alertId]. It waits for the Data Layer, so it is not called on the main thread. */
-    fun confirm(alertId: String): ConfirmResult = synchronized(lock) {
-        val result = session.confirm(alertId)
-        publish()
-        result
+    fun confirm(alertId: String): ConfirmResult {
+        // the lock is not held while the link works: the screen asks for it every second on the main thread
+        val ack = synchronized(lock) { session.beginConfirm(alertId).also { publish() } } ?: return ConfirmResult.NOTHING_TO_CONFIRM
+        if (session.deliver(ack)) return ConfirmResult.SENT
+        synchronized(lock) {
+            session.failedConfirm(alertId)
+            publish()
+        }
+        return ConfirmResult.LINK_DOWN
     }
 }

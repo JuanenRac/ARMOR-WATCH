@@ -44,7 +44,7 @@ def validate(message, contract: dict | None = None) -> bool:
     """True when `message` (a dictionary) is a message of the contract."""
     contract = contract or load()
     limits = contract["limits"]
-    if not isinstance(message, dict) or len(json.dumps(message, ensure_ascii=False)) > limits["rawMax"]:
+    if not isinstance(message, dict) or _length(json.dumps(message, ensure_ascii=False)) > limits["rawMax"]:
         return False
     kind = message.get("type")
     if kind not in contract["types"]["toWatch"] + contract["types"]["toPhone"]:
@@ -67,11 +67,16 @@ def validate(message, contract: dict | None = None) -> bool:
     return _texts_and_ttl(message, limits)
 
 
+def _length(text: str) -> int:
+    """The length as the watches count it: in UTF-16 units (an emoji is two)."""
+    return len(text.encode("utf-16-le", "surrogatepass")) // 2
+
+
 def _texts_and_ttl(message: dict, limits: dict) -> bool:
     title, text = message.get("title"), message.get("text")
-    if not isinstance(title, str) or not title.strip() or len(title) > limits["titleMax"]:
+    if not isinstance(title, str) or not title.strip() or _length(title) > limits["titleMax"]:
         return False
-    if not isinstance(text, str) or not text.strip() or len(text) > limits["textMax"]:
+    if not isinstance(text, str) or not text.strip() or _length(text) > limits["textMax"]:
         return False
     ttl = message.get("ttlSeconds")
     low, high = limits["ttlSeconds"]

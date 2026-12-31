@@ -53,8 +53,11 @@ object WatchRuntimeHolder {
 
     fun get(context: Context): WatchRuntime =
         instance ?: synchronized(this) {
-            val bound = context.applicationContext.getSharedPreferences(SETTINGS, Context.MODE_PRIVATE).getBoolean("bind_sender", false)
-            instance ?: WatchRuntime(DataLayerPhoneLink(context), bound) { SystemClock.elapsedRealtime() / 1000 }.also { instance = it }
+            val settings = context.applicationContext.getSharedPreferences(SETTINGS, Context.MODE_PRIVATE)
+            val keep: (String?) -> Unit = { sender -> settings.edit().putString("bound_sender", sender).apply() }
+            instance ?: WatchRuntime(DataLayerPhoneLink(context), settings.getBoolean("bind_sender", false), settings.getString("bound_sender", null), keep) {
+                SystemClock.elapsedRealtime() / 1000
+            }.also { instance = it }
         }
 
     /** The person's choice, kept on the watch: off (any phone in reach may send) is the default. */
