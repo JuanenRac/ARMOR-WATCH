@@ -26,8 +26,8 @@ GPL-3.0-or-later - see LICENSE
 <p align="center">
   <img src="https://img.shields.io/badge/License-GPL%203.0--or--later-blue.svg" alt="GPL 3.0 or later">
   <img src="https://img.shields.io/badge/Wear OS-Kotlin-7f52ff.svg" alt="Wear OS">
-  <img src="https://img.shields.io/badge/Tests-213%20passing-2ea44f.svg" alt="Tests">
-  <img src="https://img.shields.io/badge/Version-0.0.8-0f6cbd.svg" alt="Version">
+  <img src="https://img.shields.io/badge/Tests-218%20passing-2ea44f.svg" alt="Tests">
+  <img src="https://img.shields.io/badge/Version-0.0.9-0f6cbd.svg" alt="Version">
   <img src="https://img.shields.io/badge/Maturity-scaffolding-FFB020.svg" alt="Maturity">
 </p>
 
@@ -41,11 +41,11 @@ GPL-3.0-or-later - see LICENSE
 
 | | |
 |---|---|
-| 版本 | `0.0.8` |
+| 版本 | `0.0.9` |
 | 成熟度 | 雏形 |
 | 角色 | A.R.M.O.R. 的极简手表客户端（家族：Clients，上级：ARMOR-ANDROID-CONTROL） |
 | 技术栈 | Kotlin（JVM 核心和使用 Compose 的 Wear OS 应用，Gradle），Swift（核心和使用 SwiftUI 的 Apple Watch 应用）；检查用 Python 3.11+ |
-| 测试 | 213 个（Python 中 97 个（`python -m unittest discover -s tests`）和 Kotlin 中 131 个（`./gradlew test`）） |
+| 测试 | 218 个（Python 中 99 个（`python -m unittest discover -s tests`）和 Kotlin 中 134 个（`./gradlew test`）） |
 | 消息 | 转发开关、一条警报、警报的清除以及回传的确认 |
 | 运行于 | 任何装有 JDK 21 的电脑（Kotlin 核心）或 Mac（Swift 核心）；Wear OS 3+ 手表或与手机配对的 Apple Watch（应用在 CI 中构建；Wear OS 版已在手表上试过） |
 | 真实硬件 | Wear OS 应用已在真实手表上试过；Apple Watch 应用尚未 |
@@ -63,7 +63,7 @@ GPL-3.0-or-later - see LICENSE
 | 领域 | 状态 | 在这里的含义 |
 |---|---|---|
 | 软件 | 🟡 | Kotlin 和 Swift 核心读取并检查每条消息，并把警报保存在内存中；Wear OS 应用、Apple Watch 应用以及 Android 和 iPhone 应用中的发送端已编写。 |
-| 测试 | 🟡 | 97 个 Python 测试和 Kotlin 测试运行契约中相同的被接受和被拒绝示例；Kotlin 测试在 CI 中运行。 |
+| 测试 | 🟡 | 99 个 Python 测试和 Kotlin 测试运行契约中相同的被接受和被拒绝示例；Kotlin 测试在 CI 中运行。 |
 | 硬件 | 🟠 | Wear OS 应用已在真实手表上运行；另一个应用尚未在任何 Apple Watch 上运行。模拟孪生体（`tools/watch_simulation.py`）还可在内存中运行整个对话。 |
 | 文档 | 🟡 | 八种语言、协议说明和契约均已编写并保持最新。 |
 
@@ -129,14 +129,14 @@ python -I tools/armor_ci_validate.py
 
 | 测试文件 | 测试数 | 覆盖内容 |
 |---|---|---|
-| `test_watch_contract.py` | 13 | 契约的每个示例、限制、Kotlin 常量和协议说明 |
-| `test_watch_simulation.py` | 16 | 手机与手表之间带链路故障的模拟对话（与 Kotlin 相同的场景） |
+| `test_watch_contract.py` | 16 | 契约的每个示例、限制、Kotlin 常量和协议说明 |
+| `test_watch_simulation.py` | 20 | 手机与手表之间带链路故障的模拟对话（与 Kotlin 相同的场景） |
 | `WatchProtocolTest.kt` | 6 | 针对 Kotlin 解析器的相同示例、限制和确认 |
-| `AlertInboxTest.kt` | 10 | 默认关闭、顺序、替换、过期、清除、仅一次确认、八条上限 |
-| `WatchSessionTest.kt` | 11 | 手表一端与仅存在于内存中的手机之间的对话 |
-| `SimulatedPairTest.kt` | 14 | 带有意设置故障的模拟手机、链路和手表，运行在由测试推进的时钟上 |
-| `WatchRuntimeTest.kt` | 5 | Wear OS 应用的共享会话、警报路径和按钮 |
-| `ArmorWatchCoreTests.swift` | 18 | Apple Watch 应用的 Swift 核心,对照契约的同一批示例 |
+| `AlertInboxTest.kt` | 12 | 默认关闭、顺序、替换、过期、清除、仅一次确认、八条上限 |
+| `WatchSessionTest.kt` | 14 | 手表一端与仅存在于内存中的手机之间的对话 |
+| `SimulatedPairTest.kt` | 18 | 带有意设置故障的模拟手机、链路和手表，运行在由测试推进的时钟上 |
+| `WatchRuntimeTest.kt` | 8 | Wear OS 应用的共享会话、警报路径和按钮 |
+| `ArmorWatchCoreTests.swift` | 27 | Apple Watch 应用的 Swift 核心,对照契约的同一批示例 |
 
 Kotlin 测试在 CI 中运行；没有任何测试在手表或模拟器上运行过。模拟孪生体（`tools/watch_simulation.py`）在内存中运行整个对话，并在链路上注入故障。
 
