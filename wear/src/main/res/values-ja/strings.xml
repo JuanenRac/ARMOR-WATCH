@@ -5,6 +5,8 @@
     <string name="no_alerts">アラートはありません</string>
     <string name="confirm">確認</string>
     <string name="confirmed">スマホに送信しました</string>
+    <string name="result_done">完了しました</string>
+    <string name="result_failed">実行できませんでした</string>
     <string name="phone_out_of_reach">スマートフォンが圏外です</string>
     <string name="bind_sender_off">どのスマートフォンからも受信します。タップすると1台だけに限定します</string>
     <string name="bind_sender_on">1台のみ受信します。タップするとどのスマートフォンも受信します</string>

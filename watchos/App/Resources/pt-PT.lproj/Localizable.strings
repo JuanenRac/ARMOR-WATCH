@@ -4,3 +4,5 @@
 "confirm" = "Confirmar";
 "confirmed" = "Enviado para o telemóvel";
 "phone_out_of_reach" = "iPhone fora de alcance";
+"result_done" = "Feito";
+"result_failed" = "Não foi feito";

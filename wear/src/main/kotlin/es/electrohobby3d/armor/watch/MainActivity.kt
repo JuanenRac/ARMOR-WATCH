@@ -152,8 +152,9 @@ private fun AlertList(lines: List<AlertLine>, solar: SolarSummary?, runtime: Wat
                 if (line.service) Text(stringResource(R.string.service_tag), color = CYAN, textAlign = TextAlign.Center)
                 Text(line.title, color = colourOf(line.severity), textAlign = TextAlign.Center)
                 Text(line.text, textAlign = TextAlign.Center)
+                if (line.outcome == false) Text(stringResource(R.string.result_failed), color = AMBER, textAlign = TextAlign.Center)
                 if (line.confirmed) {
-                    Text(stringResource(R.string.confirmed), color = CYAN)
+                    Text(stringResource(if (line.outcome == true) R.string.result_done else R.string.confirmed), color = CYAN, textAlign = TextAlign.Center)
                 } else if (line.canConfirm) {
                     Button(onClick = {
                         // the Data Layer is waited for: never on the main thread

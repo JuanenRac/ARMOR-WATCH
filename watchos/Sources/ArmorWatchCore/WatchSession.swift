@@ -21,6 +21,8 @@ public struct AlertLine: Equatable, Sendable {
     public let confirmed: Bool
     /// An event of the battery service mode: it only warns, so it has no confirm button.
     public let service: Bool
+    /// What the phone answered to the confirmation: true done, false not done, nil no answer (yet).
+    public let outcome: Bool?
 }
 
 /// What the screen of the watch shows. It carries no logic: the session decides, the screen only draws.
@@ -82,7 +84,7 @@ public final class WatchSession {
         if pending.isEmpty { return .quiet }
         return .alerts(pending.map { alert in
             let confirmed = inbox.isAcknowledged(alert.alertId)
-            return AlertLine(alertId: alert.alertId, severity: alert.severity, title: alert.title, text: alert.text, canConfirm: alert.needsAck && !confirmed && !ServiceNotice.isService(alert), confirmed: confirmed, service: ServiceNotice.isService(alert))
+            return AlertLine(alertId: alert.alertId, severity: alert.severity, title: alert.title, text: alert.text, canConfirm: alert.needsAck && !confirmed && !ServiceNotice.isService(alert), confirmed: confirmed, service: ServiceNotice.isService(alert), outcome: inbox.outcome(alert.alertId))
         })
     }
 

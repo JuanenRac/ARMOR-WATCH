@@ -5,6 +5,8 @@
     <string name="no_alerts">Sin alertas</string>
     <string name="confirm">Confirmar</string>
     <string name="confirmed">Enviado al teléfono</string>
+    <string name="result_done">Hecho</string>
+    <string name="result_failed">No se ha hecho</string>
     <string name="phone_out_of_reach">Teléfono fuera de alcance</string>
     <string name="bind_sender_off">Cualquier móvil puede enviar: toca para escuchar solo a uno</string>
     <string name="bind_sender_on">Solo un móvil: toca para escuchar a cualquiera</string>

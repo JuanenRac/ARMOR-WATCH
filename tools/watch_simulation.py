@@ -115,13 +115,26 @@ class Watch:
         if kind == "alert" and self.enabled:
             self._expire()
             self.entries.pop(message["alertId"], None)
-            self.entries[message["alertId"]] = {"alert": message, "expires": self.clock() + message["ttlSeconds"], "confirmed": False}
+            self.entries[message["alertId"]] = {"alert": message, "expires": self.clock() + message["ttlSeconds"], "confirmed": False, "outcome": None}
             while len(self.entries) > LIMITS["pendingMax"]:
                 victim = next((k for k, e in self.entries.items() if e["alert"]["severity"] != "critical"), next(iter(self.entries)))
                 del self.entries[victim]
             return True
         if kind == "alert_clear" and self.enabled:
+            if self.entries.get(message["alertId"], {}).get("outcome") is True:
+                return False  # a confirmation that was carried out stays a moment to be read
             return self.entries.pop(message["alertId"], None) is not None
+        if kind == "alert_result" and self.enabled:
+            self._expire()
+            entry = self.entries.get(message["alertId"])
+            if entry is None or not entry["confirmed"] or entry["outcome"] is True:
+                return False
+            entry["outcome"] = message["done"]
+            if message["done"]:
+                entry["expires"] = self.clock() + LIMITS["resultShownSeconds"]
+            else:
+                entry["confirmed"] = False
+            return True
         return False
 
     def _expire(self) -> None:
@@ -149,6 +162,7 @@ class Watch:
             return "NOTHING_TO_CONFIRM"
         entry = self.entries[alert_id]
         entry["confirmed"] = True
+        entry["outcome"] = None
         text = json.dumps({"type": "alert_ack", "protocolVersion": CONTRACT["protocolVersion"], "alertId": alert_id})
         if self.link.send(PATH_TO_PHONE, text):
             return "SENT"
@@ -209,12 +223,24 @@ class Phone:
             return self._refuse("expired")
         # a locked phone acknowledges nothing when the person asked for the unlock, and keeps the alert: the alarm stays open
         if self.unlock_required and self.locked:
+            self._answer(message["alertId"], False)
             return self._refuse("locked")
         del self.sent[message["alertId"]]  # one confirmation only: a repeat finds nothing
         if not self.server.acknowledge(alarm_id):
+            self._answer(message["alertId"], False)
             return self._refuse("server")
         self.acknowledged_for_watch.append(alarm_id)
+        self._answer(message["alertId"], True)
         return True
+
+    def _answer(self, alert_id: str, done: bool) -> None:
+        """What became of the confirmation; after a success the alert is over too."""
+        self.to_watch_result(alert_id, done)
+        if done:
+            self.clear(alert_id)
+
+    def to_watch_result(self, alert_id: str, done: bool) -> None:
+        self.channel.send(PATH_TO_WATCH, json.dumps({"type": "alert_result", "protocolVersion": CONTRACT["protocolVersion"], "alertId": alert_id, "done": done}))
 
     def _refuse(self, reason: str) -> bool:
         self.refusals.append(reason)

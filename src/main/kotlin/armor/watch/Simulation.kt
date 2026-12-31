@@ -169,11 +169,24 @@ class SimulatedPhoneRelay(
             return refuse("expired")
         }
         // the person asked for the phone to be unlocked before an alarm is confirmed (the default of both phone apps): a locked phone acknowledges nothing and keeps the alert, the alarm stays open
-        if (unlockRequired && locked) return refuse("locked")
+        if (unlockRequired && locked) {
+            answer(ack.alertId, false)
+            return refuse("locked")
+        }
         sent.remove(ack.alertId) // one confirmation only: a repeat finds nothing
-        if (!server.acknowledge(entry.alarmId)) return refuse("server")
+        if (!server.acknowledge(entry.alarmId)) {
+            answer(ack.alertId, false)
+            return refuse("server")
+        }
         acknowledgedForWatch += entry.alarmId
+        answer(ack.alertId, true)
         return true
+    }
+
+    /** The phone says what became of the confirmation; after a success it also says the alert is over. */
+    private fun answer(alertId: String, done: Boolean) {
+        channel.send(WatchProtocol.PATH_TO_WATCH, JSONObject().put("type", "alert_result").put("protocolVersion", WatchProtocol.VERSION).put("alertId", alertId).put("done", done).toString())
+        if (done) clear(alertId)
     }
 
     private fun refuse(reason: String): Boolean {

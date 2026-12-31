@@ -23,6 +23,32 @@ class SimulatedPairTest {
         pair.phone.notice(alarmId, alarmId, severity, "Intrusion", "Radar 1 saw movement")
     }
 
+    private fun line(id: String) = (pair.watch.screen() as? WatchScreen.Alerts)?.lines?.firstOrNull { it.alertId == id }
+
+    @Test
+    fun theWatchShowsThatTheOrderWasCarriedOutForAShortWhile() {
+        pair.phone.setOption(true)
+        raise("al-1")
+        assertEquals(ConfirmResult.SENT, pair.watch.confirm("al-1"))
+        assertEquals(true, line("al-1")?.outcome)
+        pair.advance(WatchProtocol.RESULT_SHOWN_SECONDS.toLong())
+        assertEquals(WatchScreen.Quiet, pair.watch.screen())
+    }
+
+    @Test
+    fun theWatchShowsThatTheOrderFailedAndGivesTheButtonBack() {
+        pair.phone.setOption(true)
+        raise("al-1")
+        pair.phone.locked = true
+        assertEquals(ConfirmResult.SENT, pair.watch.confirm("al-1"))
+        assertEquals(false, line("al-1")?.outcome)
+        assertEquals(true, line("al-1")?.canConfirm)
+        pair.phone.locked = false
+        assertEquals(ConfirmResult.SENT, pair.watch.confirm("al-1"))
+        assertEquals(true, line("al-1")?.outcome)
+        assertEquals(listOf("al-1"), pair.server.acknowledged)
+    }
+
     @Test
     fun nothingReachesTheWatchWhileTheOptionIsOff() {
         pair.server.raise("al-1")
@@ -39,8 +65,9 @@ class SimulatedPairTest {
         assertEquals(ConfirmResult.SENT, pair.watch.confirm("al-1"))
         assertEquals(listOf("al-1"), pair.server.acknowledged)
         assertEquals(listOf("al-1"), pair.phone.acknowledgedForWatch)
-        // the phone then tells the watch the alert is over
-        pair.phone.clear("al-1")
+        // the phone answered that it was done: the line stays a moment to be read, then goes
+        assertEquals(true, line("al-1")?.outcome)
+        pair.advance(WatchProtocol.RESULT_SHOWN_SECONDS.toLong())
         assertEquals(WatchScreen.Quiet, pair.watch.screen())
         // a second tap finds nothing, and a repeated message from the watch is not acted on again
         assertEquals(ConfirmResult.NOTHING_TO_CONFIRM, pair.watch.confirm("al-1"))

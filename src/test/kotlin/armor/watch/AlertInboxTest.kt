@@ -132,4 +132,21 @@ class SolarSummaryTest {
         inbox.accept(RelayState(true))
         assertNull(inbox.solar())
     }
+
+    @Test
+    fun onlyAnAlertThatWasConfirmedTakesAnAnswerAndASuccessIsNotTakenBack() {
+        var clock = 0L
+        val inbox = AlertInbox { clock }
+        inbox.accept(RelayState(true))
+        inbox.accept(Alert("a", Severity.WARNING, "t", "x", needsAck = true, ttlSeconds = 120))
+        assertEquals(false, inbox.accept(AlertResult("a", true)))
+        assertEquals(false, inbox.accept(AlertResult("unknown", true)))
+        inbox.acknowledge("a")
+        assertEquals(true, inbox.accept(AlertResult("a", true)))
+        assertEquals(false, inbox.accept(AlertResult("a", false)))
+        assertEquals(false, inbox.accept(AlertClear("a")))
+        assertEquals(true, inbox.outcome("a"))
+        clock = WatchProtocol.RESULT_SHOWN_SECONDS.toLong()
+        assertEquals(emptyList<Alert>(), inbox.pending())
+    }
 }

@@ -12,7 +12,7 @@ package armor.watch
  * dropped; when the phone switches it off again, what was pending is dropped too. `now` is a clock in seconds that never goes back.
  */
 class AlertInbox(private val now: () -> Long) {
-    private class Entry(val alert: Alert, val expiresAt: Long, var acknowledged: Boolean = false)
+    private class Entry(val alert: Alert, var expiresAt: Long, var acknowledged: Boolean = false, var outcome: Boolean? = null)
 
     private val entries = LinkedHashMap<String, Entry>()
     private var sun: Pair<SolarSummary, Long>? = null
@@ -32,6 +32,9 @@ class AlertInbox(private val now: () -> Long) {
 
     /** True when the person has already confirmed this alert from the watch (the confirmation was handed over). */
     fun isAcknowledged(alertId: String): Boolean = entries[alertId]?.acknowledged == true
+
+    /** What the phone answered to the confirmation of this alert: true carried out, false not carried out, null no answer (yet). */
+    fun outcome(alertId: String): Boolean? = entries[alertId]?.outcome
 
     /** Takes a message from the phone. Returns true when the screen has something new to show or to remove. */
     fun accept(message: WatchMessage): Boolean = when (message) {
@@ -63,8 +66,20 @@ class AlertInbox(private val now: () -> Long) {
             sun = message to now() + message.ttlSeconds
             changed
         }
-        is AlertClear -> enabled && entries.remove(message.alertId) != null
+        // a confirmation that was carried out stays a moment to be read: the clear that follows its answer does not take it away
+        is AlertClear -> enabled && entries[message.alertId]?.outcome != true && entries.remove(message.alertId) != null
+        is AlertResult -> enabled && answer(message)
         is AlertAck -> false // only the watch sends this one
+    }
+
+    /** Only an alert this watch confirmed takes an answer. A failure gives the button back; a success keeps the line for a short while. */
+    private fun answer(result: AlertResult): Boolean {
+        dropExpired()
+        val entry = entries[result.alertId] ?: return false
+        if (!entry.acknowledged || entry.outcome == true) return false
+        entry.outcome = result.done
+        if (result.done) entry.expiresAt = now() + WatchProtocol.RESULT_SHOWN_SECONDS else entry.acknowledged = false
+        return true
     }
 
     /**
@@ -77,6 +92,7 @@ class AlertInbox(private val now: () -> Long) {
         // the events of the battery service mode only warn: the watch never offers to confirm them, whatever the message says
         if (!entry.alert.needsAck || entry.acknowledged || ServiceNotice.isService(entry.alert)) return null
         entry.acknowledged = true
+        entry.outcome = null
         return AlertAck(alertId)
     }
 

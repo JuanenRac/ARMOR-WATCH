@@ -4,3 +4,5 @@
 "confirm" = "確認";
 "confirmed" = "スマホに送信しました";
 "phone_out_of_reach" = "iPhone が圏外です";
+"result_done" = "完了しました";
+"result_failed" = "実行できませんでした";

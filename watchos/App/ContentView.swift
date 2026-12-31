@@ -30,8 +30,11 @@ struct ContentView: View {
                     VStack(spacing: 4) {
                         Text(line.title).font(.headline).foregroundColor(colour(line.severity)).multilineTextAlignment(.center)
                         Text(line.text).font(.footnote).multilineTextAlignment(.center)
+                        if line.outcome == false {
+                            Text("result_failed").font(.footnote).foregroundColor(colour(.warning)).multilineTextAlignment(.center)
+                        }
                         if line.confirmed {
-                            Text("confirmed").font(.footnote).foregroundColor(colour(.info))
+                            Text(LocalizedStringKey(line.outcome == true ? "result_done" : "confirmed")).font(.footnote).foregroundColor(colour(.info))
                         } else if line.canConfirm {
                             Button("confirm") { model.confirm(line.alertId) }
                         }

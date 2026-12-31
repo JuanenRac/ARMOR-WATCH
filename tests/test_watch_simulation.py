@@ -32,6 +32,28 @@ class Scenarios(unittest.TestCase):
     def ids(self):
         return self.pair.watch.screen()[1]
 
+    def test_the_watch_shows_that_the_order_was_carried_out_for_a_short_while(self):
+        pair = sim.Pair()
+        pair.phone.set_option(True)
+        pair.raise_alarm("al-1")
+        self.assertEqual(pair.watch.confirm("al-1"), "SENT")
+        self.assertIs(pair.watch.entries["al-1"]["outcome"], True)
+        pair.advance(sim.LIMITS["resultShownSeconds"])
+        self.assertEqual(pair.watch.screen(), ("quiet", []))
+
+    def test_the_watch_shows_that_the_order_failed_and_gives_the_button_back(self):
+        pair = sim.Pair()
+        pair.phone.set_option(True)
+        pair.raise_alarm("al-1")
+        pair.phone.locked = True
+        self.assertEqual(pair.watch.confirm("al-1"), "SENT")
+        self.assertIs(pair.watch.entries["al-1"]["outcome"], False)
+        self.assertTrue(pair.watch.can_confirm("al-1"))
+        pair.phone.locked = False
+        self.assertEqual(pair.watch.confirm("al-1"), "SENT")
+        self.assertIs(pair.watch.entries["al-1"]["outcome"], True)
+        self.assertEqual(pair.server.acknowledged, ["al-1"])
+
     def test_nothing_reaches_the_watch_while_the_option_is_off(self):
         self.pair.server.raise_alarm("al-1")
         self.assertFalse(self.pair.phone.notice("al-1", "al-1", "high", "Intrusion", "Radar 1"))
@@ -44,7 +66,8 @@ class Scenarios(unittest.TestCase):
         self.assertEqual(self.ids(), ["al-1"])
         self.assertEqual(self.pair.watch.confirm("al-1"), "SENT")
         self.assertEqual(self.pair.server.acknowledged, ["al-1"])
-        self.pair.phone.clear("al-1")
+        self.assertIs(self.pair.watch.entries["al-1"]["outcome"], True)
+        self.pair.advance(sim.LIMITS["resultShownSeconds"])
         self.assertEqual(self.pair.watch.screen()[0], "quiet")
         self.assertEqual(self.pair.watch.confirm("al-1"), "NOTHING_TO_CONFIRM")
         self.assertFalse(self.pair.phone.on_watch_message(sim.PATH_TO_PHONE, ack("al-1")))
