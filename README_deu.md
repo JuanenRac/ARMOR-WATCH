@@ -45,7 +45,7 @@ GPL-3.0-or-later - see LICENSE
 | Reifegrad | Gerüst |
 | Rolle | Der minimale Uhren-Client von A.R.M.O.R. (Familie: Clients, Eltern: ARMOR-ANDROID-CONTROL) |
 | Stack | Kotlin (JVM-Kern und die Wear-OS-App mit Compose, Gradle), Swift (Kern und die Apple-Watch-App mit SwiftUI); Python 3.11+ für die Prüfungen |
-| Tests | 218 (99 in Python (`python -m unittest discover -s tests`) und 134 in Kotlin (`./gradlew test`)) |
+| Tests | 218 (84 in Python (`python -m unittest discover -s tests`) und 134 in Kotlin (`./gradlew test`)) |
 | Nachrichten | Der Schalter des Relays, ein Alarm, das Löschen eines Alarms und die Bestätigung zurück |
 | Läuft auf | Jeder Computer mit JDK 21 (Kotlin-Kern) oder ein Mac (Swift-Kern); eine Uhr mit Wear OS 3+ oder eine mit dem Telefon gekoppelte Apple Watch (Apps in der CI gebaut; die Wear-OS-App auf einer Uhr erprobt) |
 | Auf echter Hardware | Die Wear-OS-App auf einer echten Uhr; die Apple-Watch-App noch nicht |
@@ -63,7 +63,7 @@ Jede Zeile ist ein Teil dieses Repositorys, und die Ampel sagt, wie weit er heut
 | Bereich | Stand | Was das hier bedeutet |
 |---|---|---|
 | Software | 🟡 | Die Kotlin- und Swift-Kerne lesen und prüfen jede Nachricht und halten die Alarme im Speicher; die Wear-OS-App, die Apple-Watch-App und die Sender in den Android- und iPhone-Apps sind geschrieben. |
-| Tests | 🟡 | 99 Python-Tests und die Kotlin-Tests führen dieselben angenommenen und abgelehnten Beispiele des Vertrags aus; die Kotlin-Tests laufen in der CI. |
+| Tests | 🟡 | 84 Python-Tests und die Kotlin-Tests führen dieselben angenommenen und abgelehnten Beispiele des Vertrags aus; die Kotlin-Tests laufen in der CI. |
 | Hardware | 🟠 | Die Wear-OS-App lief auf einer echten Uhr; auf keiner Apple Watch lief die andere. Außerdem spielt ein simulierter Zwilling (`tools/watch_simulation.py`) die ganze Unterhaltung im Speicher durch. |
 | Dokumentation | 🟡 | Acht Sprachen, die Protokollnotizen und der Vertrag sind geschrieben und aktuell. |
 

@@ -45,7 +45,7 @@ GPL-3.0-or-later - see LICENSE
 | 成熟度 | 雏形 |
 | 角色 | A.R.M.O.R. 的极简手表客户端（家族：Clients，上级：ARMOR-ANDROID-CONTROL） |
 | 技术栈 | Kotlin（JVM 核心和使用 Compose 的 Wear OS 应用，Gradle），Swift（核心和使用 SwiftUI 的 Apple Watch 应用）；检查用 Python 3.11+ |
-| 测试 | 218 个（Python 中 99 个（`python -m unittest discover -s tests`）和 Kotlin 中 134 个（`./gradlew test`）） |
+| 测试 | 218 个（Python 中 84 个（`python -m unittest discover -s tests`）和 Kotlin 中 134 个（`./gradlew test`）） |
 | 消息 | 转发开关、一条警报、警报的清除以及回传的确认 |
 | 运行于 | 任何装有 JDK 21 的电脑（Kotlin 核心）或 Mac（Swift 核心）；Wear OS 3+ 手表或与手机配对的 Apple Watch（应用在 CI 中构建；Wear OS 版已在手表上试过） |
 | 真实硬件 | Wear OS 应用已在真实手表上试过；Apple Watch 应用尚未 |
@@ -63,7 +63,7 @@ GPL-3.0-or-later - see LICENSE
 | 领域 | 状态 | 在这里的含义 |
 |---|---|---|
 | 软件 | 🟡 | Kotlin 和 Swift 核心读取并检查每条消息，并把警报保存在内存中；Wear OS 应用、Apple Watch 应用以及 Android 和 iPhone 应用中的发送端已编写。 |
-| 测试 | 🟡 | 99 个 Python 测试和 Kotlin 测试运行契约中相同的被接受和被拒绝示例；Kotlin 测试在 CI 中运行。 |
+| 测试 | 🟡 | 84 个 Python 测试和 Kotlin 测试运行契约中相同的被接受和被拒绝示例；Kotlin 测试在 CI 中运行。 |
 | 硬件 | 🟠 | Wear OS 应用已在真实手表上运行；另一个应用尚未在任何 Apple Watch 上运行。模拟孪生体（`tools/watch_simulation.py`）还可在内存中运行整个对话。 |
 | 文档 | 🟡 | 八种语言、协议说明和契约均已编写并保持最新。 |
 

@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Fixed
+
+- README: the Python test count is the 84 the runner prints.
+
 ## [0.0.9] - The watch shows what happened with an order
 
 ### Added
