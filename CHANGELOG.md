@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.0.8] - Confirming from far away and stricter version checks
+
 ### Fixed
 
 - **Confirming with the phone far away no longer freezes the screen** of the Wear OS watch.
@@ -11,9 +13,7 @@ All notable changes to this project are documented here.
 - **The contract check counts the length of a text as the watches do,** so an emoji counts twice.
 - **The version code check fails when the published version cannot be read,** instead of passing.
 - **Building:** the Gradle download is checked against its hash, signing files are ignored by Git, a pull request now builds the Wear OS app and tests the Swift core, and the Apple Watch build number is written once.
-
 - **The watch no longer says "Confirmed" when it only sent the answer:** it says it was sent to the phone, because the phone may still refuse it (locked, server down or alert expired).
-
 - **What has been proven on real hardware:** the manifest says bench evidence: the Wear OS app has been tried on a real watch; the Apple Watch app has not.
 
 ## [0.0.7] - Gap tests of the watch core, the author header on every code file and the standard build-test launchers
