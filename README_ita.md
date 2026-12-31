@@ -26,7 +26,7 @@ GPL-3.0-or-later - see LICENSE
 <p align="center">
   <img src="https://img.shields.io/badge/License-GPL%203.0--or--later-blue.svg" alt="GPL 3.0 o successiva">
   <img src="https://img.shields.io/badge/Wear OS-Kotlin-7f52ff.svg" alt="Wear OS">
-  <img src="https://img.shields.io/badge/Tests-210%20passing-2ea44f.svg" alt="Test">
+  <img src="https://img.shields.io/badge/Tests-213%20passing-2ea44f.svg" alt="Test">
   <img src="https://img.shields.io/badge/Version-0.0.8-0f6cbd.svg" alt="Versione">
   <img src="https://img.shields.io/badge/Maturity-scaffolding-FFB020.svg" alt="Maturità">
 </p>
@@ -45,7 +45,7 @@ GPL-3.0-or-later - see LICENSE
 | Maturità | Impalcatura |
 | Ruolo | Il client orologio minimale di A.R.M.O.R. (famiglia: Clients, genitore: ARMOR-ANDROID-CONTROL) |
 | Stack | Kotlin (nucleo JVM e app Wear OS con Compose, Gradle), Swift (nucleo e app Apple Watch con SwiftUI); Python 3.11+ per i controlli |
-| Test | 210 (96 in Python (`python -m unittest discover -s tests`) e 129 in Kotlin (`./gradlew test`)) |
+| Test | 213 (97 in Python (`python -m unittest discover -s tests`) e 131 in Kotlin (`./gradlew test`)) |
 | Messaggi | L'interruttore del relay, un avviso, la cancellazione di un avviso e la conferma di ritorno |
 | Funziona su | Qualsiasi computer con JDK 21 (core Kotlin) o un Mac (core Swift); un orologio Wear OS 3+ o un Apple Watch abbinato al telefono (app compilate in CI; quella Wear OS provata su un orologio) |
 | Su hardware reale | L'app Wear OS su un orologio reale; quella per Apple Watch non ancora |
@@ -63,7 +63,7 @@ Ogni riga è una parte di questo repository e il semaforo dice a che punto è og
 | Area | Stato | Cosa significa qui |
 |---|---|---|
 | Software | 🟡 | I nuclei Kotlin e Swift leggono e controllano ogni messaggio e tengono gli avvisi in memoria; l'app Wear OS, l'app Apple Watch e i mittenti delle app Android e iPhone sono scritti. |
-| Test | 🟡 | 96 test Python e i test Kotlin eseguono gli stessi esempi accettati e rifiutati del contratto; i test Kotlin girano in CI. |
+| Test | 🟡 | 97 test Python e i test Kotlin eseguono gli stessi esempi accettati e rifiutati del contratto; i test Kotlin girano in CI. |
 | Hardware | 🟠 | L'app Wear OS è girata su un orologio reale; nessun Apple Watch ha eseguito l'altra. Inoltre un gemello simulato (`tools/watch_simulation.py`) esegue l'intera conversazione in memoria. |
 | Documentazione | 🟡 | Otto lingue, le note del protocollo e il contratto sono scritti e aggiornati. |
 

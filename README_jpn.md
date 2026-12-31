@@ -26,7 +26,7 @@ GPL-3.0-or-later - see LICENSE
 <p align="center">
   <img src="https://img.shields.io/badge/License-GPL%203.0--or--later-blue.svg" alt="GPL 3.0 or later">
   <img src="https://img.shields.io/badge/Wear OS-Kotlin-7f52ff.svg" alt="Wear OS">
-  <img src="https://img.shields.io/badge/Tests-210%20passing-2ea44f.svg" alt="Tests">
+  <img src="https://img.shields.io/badge/Tests-213%20passing-2ea44f.svg" alt="Tests">
   <img src="https://img.shields.io/badge/Version-0.0.8-0f6cbd.svg" alt="Version">
   <img src="https://img.shields.io/badge/Maturity-scaffolding-FFB020.svg" alt="Maturity">
 </p>
@@ -45,7 +45,7 @@ GPL-3.0-or-later - see LICENSE
 | 成熟度 | 足場段階 |
 | 役割 | A.R.M.O.R. の最小ウォッチクライアント（ファミリー：Clients、親：ARMOR-ANDROID-CONTROL） |
 | スタック | Kotlin（JVM コアと Compose の Wear OS アプリ、Gradle）、Swift（コアと SwiftUI の Apple Watch アプリ）。検査は Python 3.11+ |
-| テスト | 210 件（Python に 96 件（`python -m unittest discover -s tests`）と Kotlin に 129 件（`./gradlew test`）） |
+| テスト | 213 件（Python に 97 件（`python -m unittest discover -s tests`）と Kotlin に 131 件（`./gradlew test`）） |
 | メッセージ | リレーのスイッチ、アラート、アラートの解除、返信の確認 |
 | 動作環境 | JDK 21 を備えたコンピューター（Kotlin コア）または Mac（Swift コア）。Wear OS 3 以降の時計、またはスマホとペアリングした Apple Watch（アプリは CI でビルド。Wear OS 版は時計で試験済み） |
 | 実機での動作 | Wear OS アプリは実機の時計で確認。Apple Watch アプリは未確認 |
@@ -63,7 +63,7 @@ GPL-3.0-or-later - see LICENSE
 | 領域 | 状態 | ここでの意味 |
 |---|---|---|
 | ソフトウェア | 🟡 | Kotlin と Swift のコアはすべてのメッセージを読み取って検査し、アラートをメモリ上に保持します。Wear OS アプリ、Apple Watch アプリ、Android と iPhone アプリの送信側は実装済みです。 |
-| テスト | 🟡 | Python テスト 96 件と Kotlin テストが、契約の同じ受理例・拒否例を実行します。Kotlin テストは CI で動きます。 |
+| テスト | 🟡 | Python テスト 97 件と Kotlin テストが、契約の同じ受理例・拒否例を実行します。Kotlin テストは CI で動きます。 |
 | ハードウェア | 🟠 | Wear OS アプリは実機の時計で動作しました。もう一方のアプリは Apple Watch で動かしていません。シミュレーションの双子（`tools/watch_simulation.py`）も、やり取り全体をメモリ上で実行します。 |
 | ドキュメント | 🟡 | 8 言語、プロトコルの説明、契約が書かれ、最新です。 |
 
